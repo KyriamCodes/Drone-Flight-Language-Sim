@@ -1,0 +1,24 @@
+grammar Aeroscript;
+
+expression:
+    '--'expression 
+    | expression op expression
+    | 'random' range?
+    | 'point' point
+    | n
+    | '('expression')'
+    ;
+    
+    
+range: '['expression','expression']'
+    ;
+
+point: '('expression','expression')
+    ;
+
+op: '+'
+    |'-'
+    |'*'
+    ;
+
+;
