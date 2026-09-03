@@ -5,7 +5,7 @@ expression:
     | expression op expression
     | 'random' range?
     | 'point' point
-    | n
+    | FLOAT
     | '('expression')'
     ;
     
@@ -13,7 +13,7 @@ expression:
 range: '['expression','expression']'
     ;
 
-point: '('expression','expression')
+point: '('expression','expression')'
     ;
 
 op: '+'
@@ -21,6 +21,9 @@ op: '+'
     |'*'
     ;
 
-;
+NUMBER: INT | FLOAT ; //Defines int and float
+//as undercategories of number.
 
-n: [1-9][0-9]* |[0] . [0-9]* + [1-9] ;
+INT : DIGIT+' ;
+FLOAT : DIGIT+ '.' DIGIT+ ;
+DIGIT : [0-9] ; 
