@@ -39,7 +39,7 @@ expression:
     | expression op expression
     | 'random' range?
     | 'point' point
-    | FLOAT
+    | NUMBER
     | '('expression')'
     ;
     
