@@ -1,5 +1,7 @@
 package no.uio.aeroscript.ast.expr;
 
+import java.util.Random;
+
 public class OperationNode extends Node {
     private final String operation;
     private final Node left;
@@ -13,6 +15,27 @@ public class OperationNode extends Node {
 
     @Override
     public Object evaluate() {
-        // Implement method to evaluate the various expressions
+        Float leftNumber = (float) left.evaluate();     //turns the nodes into usable numbers for us to do the operations
+        Float rightNumber  = (float) right.evaluate();
+
+        switch (this.operation) {       //switches the operation to something java understands
+            case "PLUS":
+                return leftNumber + rightNumber;
+
+            case "MINUS":
+                return leftNumber - rightNumber;
+
+            case "TIMES":
+                return leftNumber * rightNumber;
+
+            case "NEG":
+                return leftNumber* (-1);
+
+            case "RANDOM":
+                return new Random().nextFloat(leftNumber, rightNumber);
+
+            default:
+                return null;
+        }
     }
 }
