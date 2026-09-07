@@ -32,16 +32,16 @@ NUMBER: [0-9]+('.'[0-9]+)?;
 // Entry point
 program : (expression)* EOF;
 
+point : LPAREN expression COMMA expression RPAREN;
+range : LSQUARE expression COMMA expression RSQUARE;
+
+op : PLUS
+| MINUS
+| TIMES ;
+
 expression:  NEG expression
-| expression OP expression
+| expression op expression
 | RANDOM range
 | POINT point
 | NUMBER
 | '(' expression ')';
-
-point : LSQUARE expression COMMA expression RSQUARE;
-range : LPAREN expression COMMA expression RPAREN   ;
-
-OP : PLUS
-| MINUS
-| TIMES ;
