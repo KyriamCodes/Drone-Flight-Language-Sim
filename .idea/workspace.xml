@@ -5,11 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b14224f2-c5bf-416d-a783-2539ea57751d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/NumberNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/NumberNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/Node.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/Node.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,14 +64,31 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.InterpreterTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHELLCHECK.PATH": "I do mind",
     "git-widget-placeholder": "numberNode",
     "settings.editor.selected.configurable": "configurable.group.appearance"
   }
 }]]></component>
   <component name="RunManager">
+    <configuration name="InterpreterTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="aeroscript.test" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="no.uio.aeroscript.runtime.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="no.uio.aeroscript.runtime" />
+      <option name="MAIN_CLASS_NAME" value="no.uio.aeroscript.runtime.InterpreterTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="aeroscript" />
       <method v="2">
@@ -119,6 +134,11 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <method v="2" />
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.InterpreterTest" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
