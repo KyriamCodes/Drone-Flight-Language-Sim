@@ -1,15 +1,15 @@
 package no.uio.aeroscript.ast.expr;
 
 public class NumberNode extends Node {
-    private final Node NUMBER;
+    private final Float NUMBER;
 
-    public NumberNode(Node num) {
-        NUMBER = num;
+    public NumberNode(Float number) {
+        this.NUMBER = number;
     }
 
     @Override
     public Float evaluate() {
-        Float floatnumber = (float) NUMBER;
+        return NUMBER;
     }
 }
 

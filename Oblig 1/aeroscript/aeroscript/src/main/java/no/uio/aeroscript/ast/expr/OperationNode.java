@@ -3,22 +3,22 @@ package no.uio.aeroscript.ast.expr;
 import java.util.Random;
 
 public class OperationNode extends Node {
-    private final String operation;
-    private final Node left;
-    private final Node right;
+    private final String OPERATION;
+    private final Node LEFT;
+    private final Node RIGHT;
 
     public OperationNode(String operation, Node left, Node right) {
-        this.operation = operation;
-        this.left = left;
-        this.right = right;
+        this.OPERATION = operation;
+        this.LEFT = left;
+        this.RIGHT = right;
     }
 
     @Override
     public Object evaluate() {
-        Float leftNumber = (float) left.evaluate();     //turns the nodes into usable numbers for us to do the operations
-        Float rightNumber  = (float) right.evaluate();
+        Float leftNumber = (float) LEFT.evaluate();     //turns the nodes into usable numbers for us to do the operations
+        Float rightNumber  = (float) RIGHT.evaluate();
 
-        switch (this.operation) {       //switches the operation to something java understands
+        switch (this.OPERATION) {       //switches the operation to something java understands
             case "PLUS":
                 return leftNumber + rightNumber;
 
@@ -35,7 +35,7 @@ public class OperationNode extends Node {
                 return new Random().nextFloat(leftNumber, rightNumber);
 
             default:
-                return null;
+                throw new IllegalArgumentException("Invalid operation: " + OPERATION);
         }
     }
 }

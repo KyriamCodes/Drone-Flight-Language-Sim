@@ -19,7 +19,7 @@ RPAREN  : ')';
 SEMI    : ';';
 COMMA   : ',';
 
-NEG     : '--';
+NEG     : 'neg';
 PLUS    : '+';
 MINUS   : '-';
 TIMES   : '*';
