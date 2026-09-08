@@ -1,5 +1,8 @@
 package no.uio.aeroscript.ast.expr;
 
+import no.uio.aeroscript.type.Point;
+import no.uio.aeroscript.type.Range;
+
 import java.util.Random;
 
 public class OperationNode extends Node {
@@ -32,7 +35,10 @@ public class OperationNode extends Node {
                 return leftNumber* (-1);
 
             case "RANDOM":
-                return new Random().nextFloat(leftNumber, rightNumber);
+                return new Range(leftNumber, rightNumber).randomRange();
+
+            case "POINT":
+                return new Point(leftNumber, rightNumber);
 
             default:
                 throw new IllegalArgumentException("Invalid operation: " + OPERATION);

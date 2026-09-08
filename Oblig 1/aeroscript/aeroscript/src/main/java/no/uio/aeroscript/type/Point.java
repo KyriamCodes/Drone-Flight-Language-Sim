@@ -1,5 +1,19 @@
 package no.uio.aeroscript.type;
 
 public class Point {
-    // Implement the class for the type Point
+    public final float pointX;
+    public final float pointY;
+
+    public Point(float pointX, float pointY) {
+        this.pointX = pointX;
+        this.pointY = pointY;
+    }
+
+    public Float getX() {
+        return pointX;
+    }
+
+    public Float getY() {
+        return pointY;
+    }
 }
