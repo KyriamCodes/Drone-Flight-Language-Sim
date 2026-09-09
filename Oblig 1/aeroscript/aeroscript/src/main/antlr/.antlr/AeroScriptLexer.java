@@ -42,7 +42,7 @@ public class AeroScriptLexer extends Lexer {
 	private static String[] makeLiteralNames() {
 		return new String[] {
 			null, null, null, null, "'{'", "'}'", "'['", "']'", "'('", "')'", "';'", 
-			"','", "'--'", "'+'", "'-'", "'*'", "'random'", "'point'"
+			"','", "'neg'", "'+'", "'-'", "'*'", "'random'", "'point'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
