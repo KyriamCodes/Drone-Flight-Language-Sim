@@ -41,7 +41,7 @@ op : PLUS
 
 expression:  NEG expression
 | expression op expression
-| RANDOM range
+| RANDOM range?
 | POINT point
 | NUMBER
 | '(' expression ')';
