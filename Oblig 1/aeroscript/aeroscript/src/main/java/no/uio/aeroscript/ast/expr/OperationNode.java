@@ -1,5 +1,7 @@
 package no.uio.aeroscript.ast.expr;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.type.Point;
+import no.uio.aeroscript.type.Range;
 
 
 public class OperationNode extends Node {
