@@ -3,7 +3,6 @@ package no.uio.aeroscript.ast.expr;
 import no.uio.aeroscript.type.Point;
 import no.uio.aeroscript.type.Range;
 
-import java.util.Random;
 
 public class OperationNode extends Node {
     private final String OPERATION;

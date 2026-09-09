@@ -33,7 +33,9 @@ NUMBER: [0-9]+('.'[0-9]+)?;
 program : (expression)* EOF;
 
 point : LPAREN expression COMMA expression RPAREN;
-range : LSQUARE expression COMMA expression RSQUARE;
+range
+: LSQUARE expression COMMA expression RSQUARE
+| LSQUARE expression RSQUARE;
 
 op : PLUS
 | MINUS
@@ -41,7 +43,7 @@ op : PLUS
 
 expression:  NEG expression
 | expression op expression
-| RANDOM range
+| RANDOM range?
 | POINT point
 | NUMBER
 | '(' expression ')';
