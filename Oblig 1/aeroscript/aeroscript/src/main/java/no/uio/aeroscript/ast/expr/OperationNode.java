@@ -27,6 +27,10 @@ public class OperationNode extends Node {
     @Override
     public Object evaluate() {
         Float leftNumber = (float) LEFT.evaluate();     //turns the nodes into usable numbers for us to do the operations
+
+        //We do this before right number is evaluated to avoid evaluating null.
+        switch (this.OPERATION) {case "NEG": return leftNumber * (-1);}
+
         Float rightNumber  = (float) RIGHT.evaluate();
 
         switch (this.OPERATION) {       //switches the operation to something java understands
@@ -38,9 +42,6 @@ public class OperationNode extends Node {
 
             case "TIMES":
                 return leftNumber * rightNumber;
-
-            case "NEG":
-                return leftNumber* (-1);
 
             case "RANDOM":
                 return new Range(leftNumber, rightNumber).randomRange();

@@ -17,6 +17,11 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
 
+        if (ctx.NEG() != null){
+            return new OperationNode("NEG",
+                    visitExpression(ctx.expression(0)));
+        }
+
         //For operasjoner:
         if (ctx.op() != null) {
             Node left = visitExpression(ctx.expression(0));
