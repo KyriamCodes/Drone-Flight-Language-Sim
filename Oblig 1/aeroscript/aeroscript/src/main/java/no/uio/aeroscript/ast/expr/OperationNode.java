@@ -1,7 +1,5 @@
 package no.uio.aeroscript.ast.expr;
-
-import no.uio.aeroscript.type.Point;
-import no.uio.aeroscript.type.Range;
+import no.uio.aeroscript.antlr.AeroScriptParser;
 
 
 public class OperationNode extends Node {
@@ -9,11 +7,20 @@ public class OperationNode extends Node {
     private final Node LEFT;
     private final Node RIGHT;
 
+    //For general use:
     public OperationNode(String operation, Node left, Node right) {
         this.OPERATION = operation;
         this.LEFT = left;
         this.RIGHT = right;
     }
+
+    //For Neg:
+    public OperationNode(String operation, Node left) {
+        this.OPERATION = operation;
+        this.LEFT = left;
+        this.RIGHT = null;
+    }
+
 
     @Override
     public Object evaluate() {

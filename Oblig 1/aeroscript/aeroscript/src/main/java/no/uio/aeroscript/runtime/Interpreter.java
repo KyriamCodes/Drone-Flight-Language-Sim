@@ -3,14 +3,64 @@ package no.uio.aeroscript.runtime;
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.expr.Node;
+import no.uio.aeroscript.ast.expr.NumberNode;
+import no.uio.aeroscript.ast.expr.OperationNode;
 
-//public class Interpreter extends AeroScriptBaseVisitor<Object> {
-//
-//
-////    @Override
-////    public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
-//////        AeroScriptParser.ExpressionContext expr = ctx.expression();
-//////
-//////        return visit(expr);
-////    }
-////}
+public class Interpreter extends AeroScriptBaseVisitor<Object> {
+
+    @Override
+    public Node visitProgram(AeroScriptParser.ProgramContext ctx){
+        AeroScriptParser.ExpressionContext expr = ctx.expression(0);
+        return visitExpression(expr);
+    }
+
+    @Override
+    public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
+
+        //For operasjoner:
+        if (ctx.op() != null) {
+            Node left = visitExpression(ctx.expression(0));
+            Node right = visitExpression(ctx.expression(1));
+            return new OperationNode((String) visitOp(ctx.op()), left, right);
+        }
+
+
+        if (ctx.LPAREN() != null) {
+            visitExpression(ctx.expression(0));
+        }
+
+        if (ctx.POINT() != null) {
+            return new OperationNode("POINT",
+                    visitExpression(ctx.expression(0)),
+                    visitExpression(ctx.expression(1)));
+        }
+
+        if (ctx.RANDOM() != null) {
+            return new OperationNode("RANDOM",
+                    visitExpression(ctx.expression(0)),
+                    visitExpression(ctx.expression(1)));
+        }
+
+        if (ctx.NUMBER() != null) {
+            return new NumberNode(Float.parseFloat(ctx.NUMBER().getText()));
+        }
+
+
+
+        //If expressions fits nothing.
+        System.out.println("Found no matching expression.\n" +
+                "Error in: 'Interpreter.java'");
+        return null;
+    }
+
+
+    @Override
+    public Object visitOp(AeroScriptParser.OpContext ctx){
+        if(ctx.PLUS() != null){return "PLUS";}
+        if(ctx.MINUS() != null){return "MINUS";}
+        if(ctx.TIMES() != null){return "TIMES";}
+        //SKAL IKKE SKJE?
+        return null;
+    }
+
+}
