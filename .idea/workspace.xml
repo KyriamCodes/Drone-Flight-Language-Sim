@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b14224f2-c5bf-416d-a783-2539ea57751d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/type/Range.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/type/Range.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +71,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHELLCHECK.PATH": "I do mind",
-    "git-widget-placeholder": "random",
+    "git-widget-placeholder": "importProblems",
     "settings.editor.selected.configurable": "configurable.group.appearance"
   }
 }]]></component>
@@ -131,8 +130,6 @@
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -152,8 +149,6 @@
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
-      <option name="RUN_TOOL" value="" />
       <method v="2" />
     </configuration>
     <list>
@@ -164,7 +159,6 @@
       <list>
         <item itemvalue="JUnit.OperationNodeTest" />
         <item itemvalue="JUnit.InterpreterTest" />
-        <item itemvalue="Gradle.C:/Users/drago/IdeaProjects/IN2031-Prosject/Oblig 1/aeroscript/aeroscript" />
       </list>
     </recent_temporary>
   </component>

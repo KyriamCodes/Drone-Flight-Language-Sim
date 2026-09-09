@@ -59,8 +59,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if(ctx.PLUS() != null){return "PLUS";}
         if(ctx.MINUS() != null){return "MINUS";}
         if(ctx.TIMES() != null){return "TIMES";}
-        //SKAL IKKE SKJE?
-        return null;
-    }
 
+        //if we get another argument that is not valid
+        throw new IllegalArgumentException("Argument not valid");
+    }
 }
