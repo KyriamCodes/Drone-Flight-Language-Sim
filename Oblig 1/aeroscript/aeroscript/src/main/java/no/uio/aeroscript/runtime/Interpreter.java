@@ -6,6 +6,8 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 
+import java.util.Random;
+
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
@@ -69,12 +71,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
 
-    //Separate tree for printing (to make it easier). Might integrate into one tree later
-    public String visitProgramString(AeroScriptParser.ProgramContext ctx){
-        AeroScriptParser.ExpressionContext expr = ctx.expression(0);        //gets the first element of the list
-        return visitExpressionString(expr);
-    }
-
     public String visitExpressionString(AeroScriptParser.ExpressionContext ctx) {
         if (ctx.NEG() != null){
             return "neg" +
@@ -122,10 +118,5 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         //if we get another argument that is not valid
         throw new IllegalArgumentException("Argument not valid");
-    }
-
-
-    public String prettyPrint(AeroScriptParser.ProgramContext ctx) {
-        return visitProgramString(ctx);
     }
 }

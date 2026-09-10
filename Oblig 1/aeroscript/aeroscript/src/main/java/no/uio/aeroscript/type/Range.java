@@ -30,4 +30,8 @@ public class Range {
 
         return new Random().nextFloat(lowEnd, highEnd);
     }
+
+    public String printRange() {
+        return ("[" + lowEnd + ", " + "]");
+    }
 }
