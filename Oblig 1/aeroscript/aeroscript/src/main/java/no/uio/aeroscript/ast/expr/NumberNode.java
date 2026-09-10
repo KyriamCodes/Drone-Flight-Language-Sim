@@ -11,5 +11,10 @@ public class NumberNode extends Node {
     public Float evaluate() {
         return NUMBER;
     }
+
+    @Override
+    public String toString() {
+        return NUMBER.toString();
+    }
 }
 
