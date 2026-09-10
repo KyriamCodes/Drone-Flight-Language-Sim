@@ -5,8 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b14224f2-c5bf-416d-a783-2539ea57751d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/ast/expr/OperationNode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/java/no/uio/aeroscript/runtime/Interpreter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,19 +65,20 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Main.executor": "Debug",
     "Gradle.C:/Users/drago/IdeaProjects/IN2031-Prosject/Oblig 1/aeroscript/aeroscript.executor": "Run",
     "Gradle.OperationNodeTest.executor": "Run",
-    "JUnit.InterpreterTest.executor": "Run",
+    "JUnit.InterpreterTest.executor": "Debug",
     "JUnit.OperationNodeTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHELLCHECK.PATH": "I do mind",
-    "git-widget-placeholder": "importProblems",
-    "settings.editor.selected.configurable": "configurable.group.appearance"
+    "git-widget-placeholder": "readProgram",
+    "settings.editor.selected.configurable": "preferences.keymap"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.OperationNodeTest">
+  <component name="RunManager">
     <configuration name="InterpreterTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="aeroscript.test" />
       <extension name="coverage">
@@ -106,59 +109,14 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="IN2031-Prosject" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="IN2031-Prosject" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
-      <module name="IN2031-Prosject" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Tox" factoryName="Tox">
-      <module name="IN2031-Prosject" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <method v="2" />
-    </configuration>
     <list>
       <item itemvalue="JUnit.OperationNodeTest" />
       <item itemvalue="JUnit.InterpreterTest" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.OperationNodeTest" />
         <item itemvalue="JUnit.InterpreterTest" />
+        <item itemvalue="JUnit.OperationNodeTest" />
       </list>
     </recent_temporary>
   </component>
