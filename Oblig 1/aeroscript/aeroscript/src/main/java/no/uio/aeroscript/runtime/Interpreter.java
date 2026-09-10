@@ -6,7 +6,6 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 
-import java.util.Random;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
@@ -28,8 +27,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.op() != null) {
             Node left = visitExpression(ctx.expression(0));
             Node right = visitExpression(ctx.expression(1));
-            return new OperationNode((String) visitOp(ctx.op()), left, right);
-        }
+            return new OperationNode(((String) visitOp(ctx.op())), left, right);
+        }   //turns the operator into a string and sends that into operation node
 
 
         if (ctx.LPAREN() != null) {
@@ -66,55 +65,5 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         //if we get an operator that is not valid
         throw new IllegalArgumentException("Found no matching operator.\n" +
                 "Error in: 'Interpreter.java'");
-    }
-
-
-    public String visitExpressionString(AeroScriptParser.ExpressionContext ctx) {
-        if (ctx.NEG() != null){
-            return "neg" +
-                    visitExpressionString(ctx.expression(0));
-        }
-
-        //For operations:
-        if (ctx.op() != null) {
-            return visitExpressionString(ctx.expression(0)) +
-                    visitOpString(ctx.op()) +
-                    visitExpressionString(ctx.expression(1));
-        }
-
-        if (ctx.LPAREN() != null) {
-            return "( " +visitExpressionString(ctx.expression(0)) + " )";
-        }
-
-        if (ctx.POINT() != null) {
-            return ("POINT (" +
-                    visitExpressionString(ctx.expression(0)) + ", " +
-                    visitExpressionString(ctx.expression(1)) + ")");
-        }
-
-        if (ctx.RANDOM() != null) {
-            return ("RANDOM [" +
-                    visitExpressionString(ctx.expression(0)) + ", " +
-                    visitExpressionString(ctx.expression(1)) + "]");
-        }
-
-        if (ctx.NUMBER() != null) {
-            return ctx.NUMBER().toString();
-        }
-
-
-        //If expressions fits nothing.
-        System.out.println("Found no matching expression.\n" +
-                "Error in: 'Interpreter.java'");
-        return null;
-    }
-
-    public Object visitOpString(AeroScriptParser.OpContext ctx){
-        if(ctx.PLUS() != null){return "+";}
-        if(ctx.MINUS() != null){return "-";}
-        if(ctx.TIMES() != null){return "*";}
-
-        //if we get another argument that is not valid
-        throw new IllegalArgumentException("Argument not valid");
     }
 }

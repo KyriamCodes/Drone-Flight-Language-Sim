@@ -2,41 +2,60 @@ package no.uio.aeroscript;
 
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.runtime.Interpreter;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.io.*;
+import java.nio.file.Files;
 
 
 public class Main {
     public static void main(String[] args) {
-        ArrayList<String> listedExpressions = new ArrayList<String>();
+        String filePath = "C:\\Users\\Kany\\AndroidStudioProjects\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero";
 
-        File expressions = new File("C:\\Users\\Kany\\AndroidStudioProjects\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero");
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
 
-        try (Scanner reader = new Scanner(expressions)) {
-            while (reader.hasNextLine()) {
-                String data = reader.nextLine();
+            while ((line = reader.readLine()) != null) {
 
-                listedExpressions.add(data);
+                String expression = line.trim();
+
+                if (expression.isEmpty()) {
+                    continue;
+                }
+
+                System.out.println("Line: " + line);
+
+                try {
+                    evaluateLine(expression);
+                } catch (Exception e) {
+                    System.err.println(
+                            "Error while reading files: " + e.getMessage()
+                    );
+                }
             }
-            //scanner closes automatically
-
-        } catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
+        } catch (IOException e) {
+                System.err.println("error while reading: " + filePath);
+            }
         }
 
-        for (String line : listedExpressions) {
-            AeroScriptLexer lexer = new AeroScriptLexer(CharStreams.fromString(line));
+        private static void evaluateLine(String input) {
+            AeroScriptLexer lexer = new AeroScriptLexer(
+                    CharStreams.fromString(input)
+            );
+
             CommonTokenStream tokens = new CommonTokenStream(lexer);
             AeroScriptParser parser = new AeroScriptParser(tokens);
 
+            AeroScriptParser.ProgramContext programContext = parser.program();
+
             Interpreter interpreter = new Interpreter();
-            System.out.println(interpreter.visitExpressionString(parser.expression()));
+            Node node = interpreter.visitProgram(programContext);
+
+            Object result = node.evaluate();
+
+            System.out.println("AST:    " + node);
+            System.out.println("Result: " + result);
         }
     }
-}

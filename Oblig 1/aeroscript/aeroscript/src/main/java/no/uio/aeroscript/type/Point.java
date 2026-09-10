@@ -16,4 +16,9 @@ public class Point {
     public Float getY() {
         return pointY;
     }
+
+    @Override
+    public String toString() {
+        return "Point(" + pointX + ", " + pointY + ")";
+    }
 }

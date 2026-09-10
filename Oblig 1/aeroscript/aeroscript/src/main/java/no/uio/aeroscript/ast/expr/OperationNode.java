@@ -1,5 +1,4 @@
 package no.uio.aeroscript.ast.expr;
-import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.type.Point;
 import no.uio.aeroscript.type.Range;
 
@@ -26,31 +25,54 @@ public class OperationNode extends Node {
 
     @Override
     public Object evaluate() {
-        Float leftNumber = (float) LEFT.evaluate();     //turns the nodes into usable numbers for us to do the operations
+        switch (OPERATION) {
+            case "NEG":
+                return -asNumber(LEFT.evaluate());
 
-        //We do this before right number is evaluated to avoid evaluating null.
-        switch (this.OPERATION) {case "NEG": return leftNumber * (-1);}
-
-        Float rightNumber  = (float) RIGHT.evaluate();
-
-        switch (this.OPERATION) {       //switches the operation to something java understands
             case "PLUS":
-                return leftNumber + rightNumber;
+                return asNumber(LEFT.evaluate()) + asNumber(RIGHT.evaluate());
 
             case "MINUS":
-                return leftNumber - rightNumber;
+                return asNumber(LEFT.evaluate()) - asNumber(RIGHT.evaluate());
 
             case "TIMES":
-                return leftNumber * rightNumber;
+                return asNumber(LEFT.evaluate()) * asNumber(RIGHT.evaluate());
 
             case "RANDOM":
-                return new Range(leftNumber, rightNumber).randomRange();
+                return new Range(
+                        asNumber(LEFT.evaluate()),
+                        asNumber(RIGHT.evaluate())
+                ).randomRange();
 
             case "POINT":
-                return new Point(leftNumber, rightNumber);
+                return new Point(
+                        asNumber(LEFT.evaluate()),
+                        asNumber(RIGHT.evaluate())
+                );
 
             default:
-                throw new IllegalArgumentException("Invalid operation: " + OPERATION);
+                throw new IllegalStateException(
+                        "UNknown operation: " + OPERATION
+                );
         }
+    }
+
+    private float asNumber(Object value) {
+        if (!(value instanceof Number)) {
+            throw new IllegalArgumentException(
+                    "Expected a number, but got: " + value
+            );
+        }
+
+        return ((Number) value).floatValue();
+    }
+
+    @Override       //uses the toString class to print out the expression for convenience
+    public String toString() {  //now we don't have to create new variables or functions everywhere
+        if (OPERATION.equals("NEG")) {
+            return "-" + LEFT;
+        }
+
+        return LEFT + " " + OPERATION + " " + RIGHT;
     }
 }
