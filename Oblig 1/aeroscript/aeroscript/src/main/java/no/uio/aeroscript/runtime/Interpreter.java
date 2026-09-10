@@ -50,12 +50,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             return new NumberNode(Float.parseFloat(ctx.NUMBER().getText()));
         }
 
-
-
-        //If expressions fits nothing.
-        System.out.println("Found no matching expression.\n" +
+        //if we get an argument that is not valid
+        throw new IllegalArgumentException("Found no matching expression.\n" +
                 "Error in: 'Interpreter.java'");
-        return null;
     }
 
 
@@ -65,7 +62,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if(ctx.MINUS() != null){return "MINUS";}
         if(ctx.TIMES() != null){return "TIMES";}
 
-        //if we get another argument that is not valid
-        throw new IllegalArgumentException("Argument not valid");
+        //if we get an operator that is not valid
+        throw new IllegalArgumentException("Found no matching operator.\n" +
+                "Error in: 'Interpreter.java'");
     }
 }
