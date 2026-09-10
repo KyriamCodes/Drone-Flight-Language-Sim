@@ -77,21 +77,25 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     public String visitExpressionString(AeroScriptParser.ExpressionContext ctx) {
         if (ctx.NEG() != null){
-            return "neg";
+            return "neg" +
+                    visitExpressionString(ctx.expression(0));
         }
 
         //For operations:
         if (ctx.op() != null) {
-            return visitOpString(ctx.op())
-                    + visitExpressionString(ctx.expression(0)) +
+            return visitExpressionString(ctx.expression(0)) +
+                    visitOpString(ctx.op()) +
                     visitExpressionString(ctx.expression(1));
         }
 
+        if (ctx.LPAREN() != null) {
+            return "( " +visitExpressionString(ctx.expression(0)) + " )";
+        }
 
         if (ctx.POINT() != null) {
             return ("POINT (" +
-                    visitExpression(ctx.expression(0)) + ", " +
-                    visitExpression(ctx.expression(1)) + ")");
+                    visitExpressionString(ctx.expression(0)) + ", " +
+                    visitExpressionString(ctx.expression(1)) + ")");
         }
 
         if (ctx.RANDOM() != null) {

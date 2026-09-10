@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<String> listedExpressions = new ArrayList<String>();
 
-        File expressions = new File("src/main/resources/expressions.aero");
+        File expressions = new File("C:\\Users\\Kany\\AndroidStudioProjects\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero");
 
         try (Scanner reader = new Scanner(expressions)) {
             while (reader.hasNextLine()) {

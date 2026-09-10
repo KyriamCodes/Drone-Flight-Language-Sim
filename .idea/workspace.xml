@@ -65,7 +65,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.Main.executor": "Debug",
+    "Application.Main.executor": "Run",
     "Gradle.C:/Users/drago/IdeaProjects/IN2031-Prosject/Oblig 1/aeroscript/aeroscript.executor": "Run",
     "Gradle.OperationNodeTest.executor": "Run",
     "JUnit.InterpreterTest.executor": "Debug",
