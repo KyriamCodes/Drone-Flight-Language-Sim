@@ -18,6 +18,32 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
 
+        if (ctx == null){
+            throw new IllegalArgumentException("Ctx is null; Expected a valid argument but got null.");
+        }
+
+
+        if (ctx.RANDOM() != null) {
+
+            //For no range provided into random
+            if (ctx.expression().isEmpty()) {
+                return new OperationNode("RANDOM");
+            }
+
+            //For 1 bound provided into random
+            if (ctx.expression().size() == 1) {
+                return new OperationNode("RANDOM",
+                        visitExpression(ctx.expression(0)));
+            }
+
+            //For 2 bounds provided into random
+            if (ctx.expression().size() == 2) {
+                return new OperationNode("RANDOM",
+                        visitExpression(ctx.expression(0)),
+                        visitExpression(ctx.expression(1)));
+            }
+        }
+
         if (ctx.NEG() != null){
             return new OperationNode("NEG",
                     visitExpression(ctx.expression(0)));
@@ -32,17 +58,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.LPAREN() != null) {
-            visitExpression(ctx.expression(0));
+            return visitExpression(ctx.expression(0));
         }
+
 
         if (ctx.POINT() != null) {
             return new OperationNode("POINT",
-                    visitExpression(ctx.expression(0)),
-                    visitExpression(ctx.expression(1)));
-        }
-
-        if (ctx.RANDOM() != null) {
-            return new OperationNode("RANDOM",
                     visitExpression(ctx.expression(0)),
                     visitExpression(ctx.expression(1)));
         }
