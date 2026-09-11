@@ -56,6 +56,6 @@ public class Main {
             Object result = node.evaluate();
 
             System.out.println("AST:    " + node);
-            System.out.println("Result: " + result);
+            System.out.println("Result: " + result + "\n");
         }
     }
