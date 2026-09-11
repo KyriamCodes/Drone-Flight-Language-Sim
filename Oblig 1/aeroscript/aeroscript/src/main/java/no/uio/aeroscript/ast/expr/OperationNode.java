@@ -15,17 +15,45 @@ public class OperationNode extends Node {
         this.RIGHT = right;
     }
 
-    //For Neg:
+    //For Neg and 1 arg Random:
     public OperationNode(String operation, Node left) {
         this.OPERATION = operation;
         this.LEFT = left;
         this.RIGHT = null;
     }
 
+    //For no arg Random
+    public OperationNode(String operation) {
+        this.OPERATION = operation;
+        this.LEFT = null;
+        this.RIGHT = null;
+    }
+
 
     @Override
     public Object evaluate() {
+
+        //For 2 arguments in RANDOM
+        if(this.LEFT != null && this.RIGHT != null && this.OPERATION.equals("RANDOM")){
+            return new Range(
+                    asNumber(LEFT.evaluate()),
+                    asNumber(RIGHT.evaluate())
+            ).randomRange();
+        }
+
+        //For 1 argument in RANDOM
+        if(this.LEFT != null && this.OPERATION.equals("RANDOM")){
+            return new Range(
+                asNumber(LEFT.evaluate())
+            ).randomRange();
+        }
+        //For no arguments in RANDOM
+        if(this.OPERATION.equals("RANDOM")) {
+            return new Range().randomRange();
+        }
+
         switch (OPERATION) {
+
             case "NEG":
                 return -asNumber(LEFT.evaluate());
 
@@ -37,12 +65,6 @@ public class OperationNode extends Node {
 
             case "TIMES":
                 return asNumber(LEFT.evaluate()) * asNumber(RIGHT.evaluate());
-
-            case "RANDOM":
-                return new Range(
-                        asNumber(LEFT.evaluate()),
-                        asNumber(RIGHT.evaluate())
-                ).randomRange();
 
             case "POINT":
                 return new Point(
