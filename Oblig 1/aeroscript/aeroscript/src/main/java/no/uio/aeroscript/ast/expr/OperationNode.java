@@ -47,6 +47,7 @@ public class OperationNode extends Node {
                 asNumber(LEFT.evaluate())
             ).randomRange();
         }
+
         //For no arguments in RANDOM
         if(this.OPERATION.equals("RANDOM")) {
             return new Range().randomRange();
@@ -55,9 +56,11 @@ public class OperationNode extends Node {
         switch (OPERATION) {
 
             case "NEG":
+                assert LEFT != null;
                 return -asNumber(LEFT.evaluate());
 
             case "LPAREN":
+                assert this.RIGHT != null;
                 return "(" + this.RIGHT.evaluate();
 
             case "RPAREN":
@@ -65,15 +68,23 @@ public class OperationNode extends Node {
                 else {return ")" + this.RIGHT.evaluate();}
 
             case "PLUS":
+                assert LEFT != null;
+                assert RIGHT != null;
                 return asNumber(LEFT.evaluate()) + asNumber(RIGHT.evaluate());
 
             case "MINUS":
+                assert LEFT != null;
+                assert RIGHT != null;
                 return asNumber(LEFT.evaluate()) - asNumber(RIGHT.evaluate());
 
             case "TIMES":
+                assert LEFT != null;
+                assert RIGHT != null;
                 return asNumber(LEFT.evaluate()) * asNumber(RIGHT.evaluate());
 
             case "POINT":
+                assert LEFT != null;
+                assert RIGHT != null;
                 return new Point(
                         asNumber(LEFT.evaluate()),
                         asNumber(RIGHT.evaluate())
@@ -100,6 +111,20 @@ public class OperationNode extends Node {
     public String toString() {  //now we don't have to create new variables or functions everywhere
         if (OPERATION.equals("NEG")) {
             return "-" + LEFT;
+        }
+
+        if (OPERATION.equals("RANDOM")){
+
+            //For 2 arguments in RANDOM
+            if(this.LEFT != null && this.RIGHT != null ){
+                return OPERATION + " [" + LEFT + ", " + RIGHT + "] ";
+            }
+            //For 1 argument in RANDOM
+            if(this.LEFT != null ){
+                return OPERATION + " [" + LEFT + "]";
+            }
+            //For no arguments in RANDOM
+            return OPERATION;
         }
 
         return LEFT + " " + OPERATION + " " + RIGHT;
