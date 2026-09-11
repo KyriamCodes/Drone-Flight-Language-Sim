@@ -57,6 +57,13 @@ public class OperationNode extends Node {
             case "NEG":
                 return -asNumber(LEFT.evaluate());
 
+            case "LPAREN":
+                return "(" + this.RIGHT.evaluate();
+
+            case "RPAREN":
+                if(this.RIGHT == null){return ")";}
+                else {return ")" + this.RIGHT.evaluate();}
+
             case "PLUS":
                 return asNumber(LEFT.evaluate()) + asNumber(RIGHT.evaluate());
 
@@ -74,7 +81,7 @@ public class OperationNode extends Node {
 
             default:
                 throw new IllegalStateException(
-                        "UNknown operation: " + OPERATION
+                        "Unknown operation: " + OPERATION
                 );
         }
     }

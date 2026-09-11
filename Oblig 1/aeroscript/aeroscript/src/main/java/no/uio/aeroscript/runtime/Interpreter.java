@@ -6,6 +6,8 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 
+import java.sql.SQLOutput;
+
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
@@ -26,18 +28,21 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.RANDOM() != null) {
 
             //For no range provided into random
-            if (ctx.expression().isEmpty()) {
+            if (ctx.range().expression() == null){
+                System.out.println("No bound: " + ctx.getText());
                 return new OperationNode("RANDOM");
             }
 
             //For 1 bound provided into random
-            if (ctx.expression().size() == 1) {
+            if (ctx.range().expression().size() == 1) {
+                System.out.println("1 bound: " + ctx.expression(0).getText());
                 return new OperationNode("RANDOM",
                         visitExpression(ctx.expression(0)));
             }
 
             //For 2 bounds provided into random
-            if (ctx.expression().size() == 2) {
+            if (ctx.range().expression().size() == 2) {
+                System.out.println("2 bounds: " + ctx.expression(0).getText());
                 return new OperationNode("RANDOM",
                         visitExpression(ctx.expression(0)),
                         visitExpression(ctx.expression(1)));
@@ -62,6 +67,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         }
 
 
+
+
         if (ctx.POINT() != null) {
             return new OperationNode("POINT",
                     visitExpression(ctx.expression(0)),
@@ -73,8 +80,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         }
 
         //if we get an argument that is not valid
-        throw new IllegalArgumentException("Found no matching expression.\n" +
-                "Error in: 'Interpreter.java'");
+        throw new IllegalArgumentException("\nFound no matching expression.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java'  visitExpression()\n");
     }
 
     @Override
@@ -84,7 +92,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if(ctx.TIMES() != null){return "TIMES";}
 
         //if we get an operator that is not valid
-        throw new IllegalArgumentException("Found no matching operator.\n" +
-                "Error in: 'Interpreter.java'");
+        throw new IllegalArgumentException("\nFound no matching expression.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java  visitOP()'\n");
     }
 }
