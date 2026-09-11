@@ -20,32 +20,31 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
 
-        if (ctx == null){
-            throw new IllegalArgumentException("Ctx is null; Expected a valid argument but got null.");
-        }
-
-
         if (ctx.RANDOM() != null) {
 
             //For no range provided into random
-            if (ctx.range().expression() == null){
-                System.out.println("No bound: " + ctx.getText());
+            if (ctx.range() == null){
+                System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
+
                 return new OperationNode("RANDOM");
             }
 
             //For 1 bound provided into random
             if (ctx.range().expression().size() == 1) {
-                System.out.println("1 bound: " + ctx.expression(0).getText());
+                System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.range().expression(0).getText() + " ---");
+
                 return new OperationNode("RANDOM",
-                        visitExpression(ctx.expression(0)));
+                        visitExpression(ctx.range().expression(0)));
             }
 
             //For 2 bounds provided into random
             if (ctx.range().expression().size() == 2) {
-                System.out.println("2 bounds: " + ctx.expression(0).getText());
+                System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.range().expression(0).getText()
+                 + " and UPPER BOUND: " + ctx.range().expression(1).getText() + " ---");
+
                 return new OperationNode("RANDOM",
-                        visitExpression(ctx.expression(0)),
-                        visitExpression(ctx.expression(1)));
+                        visitExpression(ctx.range().expression(0)),
+                        visitExpression(ctx.range().expression(1)));
             }
         }
 
@@ -65,8 +64,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.LPAREN() != null) {
             return visitExpression(ctx.expression(0));
         }
-
-
 
 
         if (ctx.POINT() != null) {

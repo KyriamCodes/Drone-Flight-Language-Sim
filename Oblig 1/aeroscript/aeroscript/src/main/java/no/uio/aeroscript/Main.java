@@ -25,7 +25,7 @@ public class Main {
                     continue;
                 }
 
-                System.out.println("Line: " + line);
+                System.out.println("Line:   " + line);
 
                 try {
                     evaluateLine(expression);
