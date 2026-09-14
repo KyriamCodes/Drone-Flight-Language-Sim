@@ -46,4 +46,4 @@ expression:  NEG expression
 | RANDOM range?
 | POINT point
 | NUMBER
-| '(' expression ')';
+| LPAREN expression RPAREN;

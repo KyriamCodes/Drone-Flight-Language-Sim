@@ -12,7 +12,7 @@ import java.nio.file.Files;
 
 public class Main {
     public static void main(String[] args) {
-        String filePath = "C:\\Users\\drago\\IdeaProjects\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero";
+        String filePath = "C:\\Users\\Mika_\\Documents\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero";
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
