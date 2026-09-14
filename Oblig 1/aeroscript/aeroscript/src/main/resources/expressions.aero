@@ -1,11 +1,12 @@
-2 + 3
-4 * 5
-5 - 1
-neg 3
+2 + 3.1
+(4 * 5)
+5.003 - 1
+neg3
 2 + (14 - (neg 3 + 5))
-6 * (20 - 30) -2
 (2)
 3
 random [4, 10]
-random [3]
+(4+7) - random [9, 17]
 random
+1 + random
+random - (2 * random)
