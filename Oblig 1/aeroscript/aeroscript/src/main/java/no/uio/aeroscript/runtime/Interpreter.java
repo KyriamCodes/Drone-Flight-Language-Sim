@@ -6,7 +6,6 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 
-import java.sql.SQLOutput;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
