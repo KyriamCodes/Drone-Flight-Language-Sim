@@ -11,14 +11,14 @@ import java.io.*;
 
 public class Main {
     public static void main(String[] args) {
-        if (args.length < 1) {
-            System.out.println("Please specify the filename when running the program");
+//        if (args.length < 1) {
+//            System.out.println("Please specify the filename when running the program");
+//
+//            System.exit(1);
+//        }
 
-            System.exit(1);
-        }
-
-        String filePath = args[0];
-
+        //String filePath = args[0];
+        String filePath = "Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero";
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
