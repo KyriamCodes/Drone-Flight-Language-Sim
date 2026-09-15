@@ -7,12 +7,18 @@ import no.uio.aeroscript.runtime.Interpreter;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import java.io.*;
-import java.nio.file.Files;
 
 
 public class Main {
     public static void main(String[] args) {
-        String filePath = "C:\\Users\\drago\\IdeaProjects\\IN2031-Prosject\\Oblig 1\\aeroscript\\aeroscript\\src\\main\\resources\\expressions.aero";
+        if (args.length < 1) {
+            System.out.println("Please specify the filename when running the program");
+
+            System.exit(1);
+        }
+
+        String filePath = args[0];
+
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
