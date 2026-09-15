@@ -10,3 +10,4 @@ random [4, 10]
 random
 1 + random
 random - (2 * random)
+point(2,2)
