@@ -25,7 +25,7 @@ public class Main {
                     continue;
                 }
 
-                System.out.println("Line: " + line);
+                System.out.println("Line:   " + line);
 
                 try {
                     evaluateLine(expression);
@@ -56,6 +56,6 @@ public class Main {
             Object result = node.evaluate();
 
             System.out.println("AST:    " + node);
-            System.out.println("Result: " + result);
+            System.out.println("Result: " + result + "\n");
         }
     }
