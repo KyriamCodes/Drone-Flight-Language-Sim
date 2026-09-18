@@ -6,7 +6,6 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 
-import java.sql.SQLOutput;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
@@ -68,8 +67,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if (ctx.POINT() != null) {
             return new OperationNode("POINT",
-                    visitExpression(ctx.expression(0)),
-                    visitExpression(ctx.expression(1)));
+                    visitExpression(ctx.point().expression(0)),
+                    visitExpression(ctx.point().expression(1)));
         }
 
         if (ctx.NUMBER() != null) {
