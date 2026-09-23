@@ -6,7 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="b14224f2-c5bf-416d-a783-2539ea57751d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" beforeDir="false" afterPath="$PROJECT_DIR$/Oblig 1/aeroscript/aeroscript/src/main/antlr/AeroScript.g4" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,11 +72,11 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHELLCHECK.PATH": "I do mind",
-    "git-widget-placeholder": "#16 on fixRandomV2",
+    "git-widget-placeholder": "expandAeroscript",
     "settings.editor.selected.configurable": "preferences.keymap"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.OperationNodeTest">
     <configuration name="InterpreterTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="aeroscript.test" />
       <extension name="coverage">
