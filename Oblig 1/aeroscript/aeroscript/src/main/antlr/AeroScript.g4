@@ -28,11 +28,12 @@ POINT   : 'point';
 
 // Keywords
 NUMBER: [0-9]+('.'[0-9]+)?;
+ID: [a-zA-Z]+;      //defines ID here to keep it organized
 
 // Entry point
-program : (expression)* EOF;
+program : (execution)+ EOF;
 
-point : LPAREN expression COMMA expression RPAREN;
+point : POINT LPAREN expression COMMA expression RPAREN;
 range
 : LSQUARE expression COMMA expression RSQUARE
 | LSQUARE expression RSQUARE;
@@ -44,6 +45,27 @@ op : PLUS
 expression:  NEG expression
 | expression op expression
 | RANDOM range?
-| POINT point
+| point
 | NUMBER
 | LPAREN expression RPAREN;
+
+STARTSIGN: '->';
+
+execution: STARTSIGN? ID LCURL (statement*)?
+ RCURL (STARTSIGN ID)?;
+
+statement: action;
+
+action:  (acDock | acMove | acTurn | acAscend | acDecend)
+('for' expression 'sec'
+| 'at' 'speed' expression )
+?;
+
+acMove: 'move'
+ ('to' point
+ | 'by' expression);
+
+ acDock: 'return' 'to' 'base';
+ acTurn: 'turn' LPAREN ('right' | 'left') RPAREN? 'by' expression;
+ acAscend: 'ascend' 'by' expression;
+ acDecend: ('descend' 'by' expression) | 'descend' 'to' 'ground';
