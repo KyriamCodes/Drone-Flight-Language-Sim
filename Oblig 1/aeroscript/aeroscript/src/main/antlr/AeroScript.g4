@@ -31,7 +31,9 @@ NUMBER: [0-9]+('.'[0-9]+)?;
 ID: [a-zA-Z]+;      //defines ID here to keep it organized
 
 // Entry point
-program : (execution)+ EOF;
+program : ((expression)+
+|(execution)+
+) EOF;
 
 point : POINT LPAREN expression COMMA expression RPAREN;
 range
