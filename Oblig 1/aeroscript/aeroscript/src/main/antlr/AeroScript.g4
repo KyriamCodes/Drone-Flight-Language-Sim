@@ -53,7 +53,7 @@ expression:  NEG expression
 
 STARTSIGN: '->';
 
-execution: STARTSIGN? ID LCURL (statement*)?
+execution: STARTSIGN? ID LCURL (statement*)
  RCURL (STARTSIGN ID)?;
 
 statement: action;
@@ -68,6 +68,6 @@ acMove: 'move'
  | 'by' expression);
 
  acDock: 'return' 'to' 'base';
- acTurn: 'turn' LPAREN ('right' | 'left') RPAREN? 'by' expression;
+ acTurn: 'turn' LPAREN? ('right' | 'left') RPAREN? 'by' expression;
  acAscend: 'ascend' 'by' expression;
  acDecend: ('descend' 'by' expression) | 'descend' 'to' 'ground';
