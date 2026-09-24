@@ -5,7 +5,7 @@ import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
-
+import no.uio.aeroscript.ast.expr.PointNode;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
@@ -66,7 +66,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.POINT() != null) {
-            return new OperationNode("POINT",
+            return new PointNode(
                     visitExpression(ctx.point().expression(0)),
                     visitExpression(ctx.point().expression(1)));
         }

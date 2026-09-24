@@ -1,5 +1,4 @@
 package no.uio.aeroscript.ast.expr;
-import no.uio.aeroscript.type.Point;
 import no.uio.aeroscript.type.Range;
 
 
@@ -82,13 +81,6 @@ public class OperationNode extends Node {
                 assert RIGHT != null;
                 return asNumber(LEFT.evaluate()) * asNumber(RIGHT.evaluate());
 
-            case "POINT":
-                assert LEFT != null;
-                assert RIGHT != null;
-                return new Point(
-                        asNumber(LEFT.evaluate()),
-                        asNumber(RIGHT.evaluate())
-                );
 
             default:
                 throw new IllegalStateException(
