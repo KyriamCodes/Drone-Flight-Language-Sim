@@ -9,9 +9,7 @@ public class Point {
         this.pointY = pointY;
     }
 
-    public Float getX() {
-        return pointX;
-    }
+    public Float getX() { return pointX; }
 
     public Float getY() {
         return pointY;
