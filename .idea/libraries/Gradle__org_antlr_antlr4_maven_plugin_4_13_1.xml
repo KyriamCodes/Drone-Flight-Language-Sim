@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.antlr:antlr4-maven-plugin:4.13.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.antlr" artifactId="antlr4-maven-plugin" version="4.13.1" baseVersion="4.13.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-maven-plugin/4.13.1/a2f8a3c3922aa7a67265048201f1b0addbde5d6c/antlr4-maven-plugin-4.13.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-maven-plugin/4.13.1/2e64476d772d7a4ac382939ca3b35ecde8b8d56c/antlr4-maven-plugin-4.13.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-maven-plugin/4.13.1/e0897ddb9c04953f0f033a577318c02b5959d044/antlr4-maven-plugin-4.13.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

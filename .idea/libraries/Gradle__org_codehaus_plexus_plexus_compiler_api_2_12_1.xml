@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.codehaus.plexus:plexus-compiler-api:2.12.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.codehaus.plexus" artifactId="plexus-compiler-api" version="2.12.1" baseVersion="2.12.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-compiler-api/2.12.1/5c805287660cbb677ba602cf3b4044d442bc3d92/plexus-compiler-api-2.12.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-compiler-api/2.12.1/72286092ee8642c19484a25ea13d13942ce8897e/plexus-compiler-api-2.12.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-compiler-api/2.12.1/1d7f33a24a4cc6a2b701b89e2e6cb9b304b8a7ce/plexus-compiler-api-2.12.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
