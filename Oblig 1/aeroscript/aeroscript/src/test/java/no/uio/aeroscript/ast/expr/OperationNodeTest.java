@@ -42,9 +42,10 @@ class OperationNodeTest {
 
     @Test
     void evaluatePoint() {
-        Node node = new OperationNode("POINT", left, right);
+        Node node = new PointNode(left, right);
         Point point = (Point) node.evaluate();
         assertEquals(2.0f, point.getX());
         assertEquals(3.0f, point.getY());
     }
+
 }
