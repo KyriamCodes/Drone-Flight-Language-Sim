@@ -54,6 +54,15 @@ public class OperationNode extends Node {
                 assert RIGHT != null;
                 return asNumber(LEFT.evaluate()) * asNumber(RIGHT.evaluate());
 
+            case "DIVIDE":
+                assert LEFT != null;
+                assert RIGHT != null;
+                return asNumber(LEFT.evaluate()) / asNumber(RIGHT.evaluate());
+
+            case "MODULO":
+                assert LEFT != null;
+                assert RIGHT != null;
+                return asNumber(LEFT.evaluate()) % asNumber(RIGHT.evaluate());
 
             default:
                 throw new IllegalStateException(
