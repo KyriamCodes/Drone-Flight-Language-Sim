@@ -17,10 +17,17 @@ public class PointNode extends Node {
     public Object evaluate() {
         Object leftVal = this.LEFT.evaluate();
         Object rightVal = this.RIGHT.evaluate();
+
+        //If left value and right value in the point are numbers:
         if (leftVal instanceof Float f1 && rightVal instanceof Float f2){
             return new Point(f1,f2);
         }
-        else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
+        //If left value and right value in the point are points:
+        else if ((leftVal instanceof PointNode) && (rightVal instanceof PointNode)) {
+
+            return new Point(leftVal.getX() + rightVal.getX(), leftVal.getY() + rightVal.getY());
+
+        } else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
     }
 
 
