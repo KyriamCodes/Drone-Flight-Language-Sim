@@ -19,32 +19,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
 
+
         if (ctx.RANDOM() != null) {
-
-            //For no range provided into random
-            if (ctx.range() == null){
-                System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
-
-                return new OperationNode("RANDOM");
-            }
-
-            //For 1 bound provided into random
-            if (ctx.range().expression().size() == 1) {
-                System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.range().expression(0).getText() + " ---");
-
-                return new OperationNode("RANDOM",
-                        visitExpression(ctx.range().expression(0)));
-            }
-
-            //For 2 bounds provided into random
-            if (ctx.range().expression().size() == 2) {
-                System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.range().expression(0).getText()
-                 + " and UPPER BOUND: " + ctx.range().expression(1).getText() + " ---");
-
-                return new OperationNode("RANDOM",
-                        visitExpression(ctx.range().expression(0)),
-                        visitExpression(ctx.range().expression(1)));
-            }
+            return new RangeNode(visitRange(ctx.range()));
         }
 
         if (ctx.NEG() != null){
@@ -81,6 +58,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitExpression()\n");
     }
 
+
     @Override
     public Object visitOp(AeroScriptParser.OpContext ctx){
         if(ctx.PLUS() != null){return "PLUS";}
@@ -91,5 +69,37 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         throw new IllegalArgumentException("\nFound no matching expression.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java  visitOP()'\n");
+    }
+
+    @Override
+    public Object visitRange(AeroScriptParser.RangeContext ctx){
+        //For no range provided into random
+        if (ctx.expression().isEmpty()){
+            System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
+
+            return new OperationNode("RANDOM");
+        }
+
+        //For 1 bound provided into random
+        if (ctx.expression().size() == 1) {
+            System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.expression(0).getText() + " ---");
+
+            return new OperationNode("RANDOM",
+                    visitExpression(ctx.expression(0)));
+        }
+
+        //For 2 bounds provided into random
+        if (ctx.expression().size() == 2) {
+            System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.expression(0).getText()
+                    + " and UPPER BOUND: " + ctx.expression(1).getText() + " ---");
+
+            return new OperationNode("RANDOM",
+                    visitExpression(ctx.expression(0)),
+                    visitExpression(ctx.expression(1)));
+        }
+
+        throw new IllegalArgumentException("\nFound no matching expression.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java  visitRange()'\n");
     }
 }
