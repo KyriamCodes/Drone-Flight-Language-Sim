@@ -66,9 +66,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.point() != null) {
-            return new PointNode(
-                    visitExpression(ctx.point().expression(0)),
-                    visitExpression(ctx.point().expression(1)));
+            Node left = visitExpression(ctx.expression(0));
+            Node right = visitExpression(ctx.expression(1));
+            return new PointNode(left, right);
         }
 
         if (ctx.NUMBER() != null) {

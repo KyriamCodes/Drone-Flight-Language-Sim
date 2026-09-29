@@ -7,7 +7,6 @@ public class PointNode extends Node {
     private final Node RIGHT;
 
 
-
     //For general use:
     public PointNode(Node left, Node right) {
         this.LEFT = left;
@@ -24,26 +23,6 @@ public class PointNode extends Node {
         else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
     }
 
-
-
-        /*
-    @Override
-    public Object evaluate() {
-
-        if (OPERATION.equals("POINT")) {
-            assert LEFT != null;
-            assert RIGHT != null;
-            return new Point(
-                    asNumber(LEFT.evaluate()),
-                    asNumber(RIGHT.evaluate())
-            );
-        }
-        throw new IllegalStateException(
-                "Unknown operation: " + OPERATION
-        );
-    }
-*/
-
         private float asNumber(Object value) {
             if (!(value instanceof Number)) {
                 throw new IllegalArgumentException(
@@ -54,10 +33,6 @@ public class PointNode extends Node {
             return ((Number) value).floatValue();
         }
 
-        //The logic of how points are treated by operators.
-        public Point pointMath(){
-
-        }
 
         @Override       //uses the toString class to print out the expression for convenience
         public String toString() {  //now we don't have to create new variables or functions everywhere
