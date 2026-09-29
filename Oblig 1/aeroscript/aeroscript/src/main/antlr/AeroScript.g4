@@ -23,6 +23,8 @@ NEG     : 'neg';
 PLUS    : '+';
 MINUS   : '-';
 TIMES   : '*';
+DIVIDE  : '/';
+MODULO  : '%';
 RANDOM  : 'random';
 POINT   : 'point';
 
@@ -42,7 +44,10 @@ range
 
 op : PLUS
 | MINUS
-| TIMES ;
+| TIMES
+| DIVIDE
+| MODULO
+;
 
 expression:  NEG expression
 | expression op expression

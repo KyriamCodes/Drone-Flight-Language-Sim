@@ -63,6 +63,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if(ctx.PLUS() != null){return "PLUS";}
         if(ctx.MINUS() != null){return "MINUS";}
         if(ctx.TIMES() != null){return "TIMES";}
+        if(ctx.DIVIDE() != null){return "DIVIDE";}
+        if(ctx.MODULO() != null){return "MODULO";}
 
         //if we get an operator that is not valid
         throw new IllegalArgumentException("\nFound no matching expression.\n" +
