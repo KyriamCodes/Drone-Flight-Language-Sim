@@ -54,6 +54,11 @@ public class PointNode extends Node {
             return ((Number) value).floatValue();
         }
 
+        //The logic of how points are treated by operators.
+        public Point pointMath(){
+
+        }
+
         @Override       //uses the toString class to print out the expression for convenience
         public String toString() {  //now we don't have to create new variables or functions everywhere
             return new Point(
