@@ -23,21 +23,11 @@ public class PointNode extends Node {
         else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
     }
 
-        private float asNumber(Object value) {
-            if (!(value instanceof Number)) {
-                throw new IllegalArgumentException(
-                        "Expected a number, but got: " + value
-                );
-            }
 
-            return ((Number) value).floatValue();
-        }
-
-
-        @Override       //uses the toString class to print out the expression for convenience
-        public String toString() {  //now we don't have to create new variables or functions everywhere
-            return new Point(
-                asNumber(LEFT.evaluate()), 
+    @Override       //uses the toString class to print out the expression for convenience
+    public String toString() {  //now we don't have to create new variables or functions everywhere
+        return new Point(
+                asNumber(LEFT.evaluate()),
                 asNumber(RIGHT.evaluate())
             ).toString();
         }

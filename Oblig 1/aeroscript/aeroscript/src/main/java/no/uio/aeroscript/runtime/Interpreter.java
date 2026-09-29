@@ -2,10 +2,7 @@ package no.uio.aeroscript.runtime;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
-import no.uio.aeroscript.ast.expr.Node;
-import no.uio.aeroscript.ast.expr.NumberNode;
-import no.uio.aeroscript.ast.expr.OperationNode;
-import no.uio.aeroscript.ast.expr.PointNode;
+import no.uio.aeroscript.ast.expr.*;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
@@ -21,7 +18,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.RANDOM() != null) {
-            return new RangeNode(visitRange(ctx.range()));
+            return (Node) visitRange(ctx.range());
         }
 
         if (ctx.NEG() != null){
@@ -43,9 +40,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.point() != null) {
-            Node left = visitExpression(ctx.expression(0));
-            Node right = visitExpression(ctx.expression(1));
-            return new PointNode(left, right);
+            return (Node) visitPoint(ctx.point());
         }
 
         if (ctx.NUMBER() != null) {
@@ -71,20 +66,20 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
                 ctx.getText() + "\nError in: 'Interpreter.java  visitOP()'\n");
     }
 
-    @Override
+
     public Object visitRange(AeroScriptParser.RangeContext ctx){
         //For no range provided into random
-        if (ctx.expression().isEmpty()){
+        if (ctx == null){
             System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
 
-            return new OperationNode("RANDOM");
+            return new RangeNode();
         }
 
         //For 1 bound provided into random
         if (ctx.expression().size() == 1) {
             System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.expression(0).getText() + " ---");
 
-            return new OperationNode("RANDOM",
+            return new RangeNode(
                     visitExpression(ctx.expression(0)));
         }
 
@@ -93,7 +88,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.expression(0).getText()
                     + " and UPPER BOUND: " + ctx.expression(1).getText() + " ---");
 
-            return new OperationNode("RANDOM",
+            return new RangeNode(
                     visitExpression(ctx.expression(0)),
                     visitExpression(ctx.expression(1)));
         }
@@ -101,5 +96,14 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         throw new IllegalArgumentException("\nFound no matching expression.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java  visitRange()'\n");
+    }
+
+    @Override
+    public Object visitPoint(AeroScriptParser.PointContext ctx){
+        Node left = visitExpression(ctx.expression(0));
+        Node right = visitExpression(ctx.expression(1));
+        return new PointNode(left, right);
+
+
     }
 }

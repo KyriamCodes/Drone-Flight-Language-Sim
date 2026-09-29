@@ -21,36 +21,9 @@ public class OperationNode extends Node {
         this.RIGHT = null;
     }
 
-    //For no arg Random
-    public OperationNode(String operation) {
-        this.OPERATION = operation;
-        this.LEFT = null;
-        this.RIGHT = null;
-    }
-
-
     @Override
     public Object evaluate() {
 
-        //For 2 arguments in RANDOM
-        if(this.LEFT != null && this.RIGHT != null && this.OPERATION.equals("RANDOM")){
-            return new Range(
-                    asNumber(LEFT.evaluate()),
-                    asNumber(RIGHT.evaluate())
-            ).randomRange();
-        }
-
-        //For 1 argument in RANDOM
-        if(this.LEFT != null && this.OPERATION.equals("RANDOM")){
-            return new Range(
-                asNumber(LEFT.evaluate())
-            ).randomRange();
-        }
-
-        //For no arguments in RANDOM
-        if(this.OPERATION.equals("RANDOM")) {
-            return new Range().randomRange();
-        }
 
         switch (OPERATION) {
 
@@ -89,34 +62,11 @@ public class OperationNode extends Node {
         }
     }
 
-    private float asNumber(Object value) {
-        if (!(value instanceof Number)) {
-            throw new IllegalArgumentException(
-                    "Expected a number, but got: " + value
-            );
-        }
-
-        return ((Number) value).floatValue();
-    }
 
     @Override       //uses the toString class to print out the expression for convenience
     public String toString() {  //now we don't have to create new variables or functions everywhere
         if (OPERATION.equals("NEG")) {
             return "-" + LEFT;
-        }
-
-        if (OPERATION.equals("RANDOM")){
-
-            //For 2 arguments in RANDOM
-            if(this.LEFT != null && this.RIGHT != null ){
-                return OPERATION + " [" + LEFT + ", " + RIGHT + "] ";
-            }
-            //For 1 argument in RANDOM
-            if(this.LEFT != null ){
-                return OPERATION + " [" + LEFT + "]";
-            }
-            //For no arguments in RANDOM
-            return OPERATION;
         }
 
         return LEFT + " " + OPERATION + " " + RIGHT;
