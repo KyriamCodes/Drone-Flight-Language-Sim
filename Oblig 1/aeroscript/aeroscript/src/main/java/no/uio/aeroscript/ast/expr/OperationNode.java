@@ -14,7 +14,7 @@ public class OperationNode extends Node {
         this.RIGHT = right;
     }
 
-    //For Neg and 1 arg Random:
+    //For Neg (negatives):
     public OperationNode(String operation, Node left) {
         this.OPERATION = operation;
         this.LEFT = left;

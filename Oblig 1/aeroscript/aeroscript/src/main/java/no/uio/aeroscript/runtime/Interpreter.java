@@ -32,8 +32,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             Node right = visitExpression(ctx.expression(1));
 
             if((left instanceof PointNode) || right instanceof PointNode){
-                System.out.println("\n\n\n\n\n\n\nSHIT\n\n\n");
-                return new PointNode(left, right);
+                return new PointNode(((String) visitOp(ctx.op())),left, right);
 
             }else {return new OperationNode(((String) visitOp(ctx.op())), left, right);}
         }   //turns the operator into a string and sends that into operation node
