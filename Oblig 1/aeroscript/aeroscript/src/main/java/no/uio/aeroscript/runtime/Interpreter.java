@@ -1,7 +1,11 @@
 package no.uio.aeroscript.runtime;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.expr.Execution;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
@@ -9,11 +13,34 @@ import no.uio.aeroscript.ast.expr.PointNode;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
+    private HashMap<String, Execution> executionTable = new HashMap<>();
 
+    /*
     @Override
     public Node visitProgram(AeroScriptParser.ProgramContext ctx){
         AeroScriptParser.ExpressionContext expr = ctx.expression(0);
         return visitExpression(expr);
+    }
+    */
+
+    @Override 
+    public ArrayList<Execution> visitProgram(AeroScriptParser.ProgramContext ctx){
+        ArrayList<Execution> executions = new ArrayList<Execution>();
+
+        for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
+            Execution execution = (Execution) visitExecution(executionContext);
+            executions.add(execution);
+
+            if (execution.getStartID() != null) {
+                executionTable.put(execution.getStartID(), execution);
+            }
+
+            if (execution.getEndID() != null) {
+                executionTable.put(execution.getEndID(), execution);
+            }
+        }
+        
+        return executions;
     }
 
     @Override

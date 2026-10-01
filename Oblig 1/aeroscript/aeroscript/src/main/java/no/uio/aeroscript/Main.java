@@ -2,11 +2,13 @@ package no.uio.aeroscript;
 
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.expr.Execution;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.runtime.Interpreter;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import java.io.*;
+import java.util.ArrayList;
 
 
 public class Main {
@@ -57,11 +59,20 @@ public class Main {
             AeroScriptParser.ProgramContext programContext = parser.program();
 
             Interpreter interpreter = new Interpreter();
-            Node node = interpreter.visitProgram(programContext);
+            //Node node = interpreter.visitProgram(programContext);
+            ArrayList<Execution> executions = interpreter.visitProgram(programContext); 
 
-            Object result = node.evaluate();
+            //Object result = node.evaluate();
 
+            for (Execution  execution: executions) {
+                Object result = execution.evaluate();
+
+                System.out.println("AST:    " + execution);
+                System.out.println("Result: " + result + "\n");
+            }
+            /*
             System.out.println("AST:    " + node);
             System.out.println("Result: " + result + "\n");
+            */
         }
     }

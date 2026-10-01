@@ -1,6 +1,9 @@
 package no.uio.aeroscript.ast.expr;
 
 import java.util.List;
+
+import no.uio.aeroscript.ast.stmt.Statement;
+
 import java.util.ArrayList;
 
 public class Execution extends Node{
@@ -16,6 +19,18 @@ public class Execution extends Node{
 
     public void addStatement(Statement statement){
         statements.add(statement);
+    }
+
+    public String getStartID(){
+        return startID;
+    }
+
+    public String getEndID(){
+        return endID;
+    }
+
+    public List<Statement> getStatements(){
+        return statements;
     }
 
     @Override
