@@ -18,7 +18,7 @@ public class Main {
 //        }
 
         //String filePath = args[0];
-        String filePath = "Oblig 1/aeroscript/aeroscript/src/main/resources/expressions.aero";
+        String filePath = "src/main/resources/expressions.aero";
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
