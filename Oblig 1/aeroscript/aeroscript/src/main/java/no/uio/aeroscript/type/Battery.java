@@ -1,4 +1,4 @@
-package main.java.no.uio.aeroscript.type;
+package no.uio.aeroscript.type;
 
 //todo: how to tackle the point and how we define the coordinates (ie. how we
 

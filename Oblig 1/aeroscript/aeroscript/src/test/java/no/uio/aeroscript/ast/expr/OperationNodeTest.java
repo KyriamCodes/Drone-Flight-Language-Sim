@@ -35,7 +35,7 @@ class OperationNodeTest {
 
     @Test
     void evaluateRandom() {
-        Node node = new OperationNode("RANDOM", left, right);
+        Node node = new RangeNode(left, right);
         float value = (Float) node.evaluate();
         assertTrue(value >= 2.0f && value <= 3.0f);
     }
