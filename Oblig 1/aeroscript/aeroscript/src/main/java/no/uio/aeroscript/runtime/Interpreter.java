@@ -5,11 +5,12 @@ import java.util.HashMap;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
-import no.uio.aeroscript.ast.expr.Execution;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 import no.uio.aeroscript.ast.expr.PointNode;
+import no.uio.aeroscript.ast.stmt.Execution;
+import no.uio.aeroscript.ast.stmt.Statement;
 
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
@@ -24,23 +25,35 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     */
 
     @Override 
-    public ArrayList<Execution> visitProgram(AeroScriptParser.ProgramContext ctx){
+    public ArrayList<Execution> visitProgram(AeroScriptParser.ProgramContext ctx) {
         ArrayList<Execution> executions = new ArrayList<Execution>();
 
         for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
             Execution execution = (Execution) visitExecution(executionContext);
             executions.add(execution);
 
-            if (execution.getStartID() != null) {
-                executionTable.put(execution.getStartID(), execution);
-            }
-
-            if (execution.getEndID() != null) {
-                executionTable.put(execution.getEndID(), execution);
-            }
+            executionTable.put(execution.getId(), execution);
         }
         
         return executions;
+    }
+
+    @Override
+    public Execution visitExecution(AeroScriptParser.ExecutionContext ctx) {
+        String id = ctx.ID(0).getText();
+        String nextId = null;
+
+        if (((HashMap<String,Execution>) ctx.ID(0)).size() > 1) {
+            nextId = ctx.ID(1).getText();
+        }
+        
+        Execution execution = new Execution(id, nextId);
+        for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
+            Statement statement = (Statement) visitStatement(statementContext);
+            execution.addStatement(statement);
+        }
+
+        return execution;
     }
 
     @Override

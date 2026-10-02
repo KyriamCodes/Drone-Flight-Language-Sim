@@ -2,8 +2,8 @@ package no.uio.aeroscript;
 
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
-import no.uio.aeroscript.ast.expr.Execution;
 import no.uio.aeroscript.ast.expr.Node;
+import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.runtime.Interpreter;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -65,10 +65,9 @@ public class Main {
             //Object result = node.evaluate();
 
             for (Execution  execution: executions) {
-                Object result = execution.evaluate();
+                execution.execute();
 
                 System.out.println("AST:    " + execution);
-                System.out.println("Result: " + result + "\n");
             }
             /*
             System.out.println("AST:    " + node);
