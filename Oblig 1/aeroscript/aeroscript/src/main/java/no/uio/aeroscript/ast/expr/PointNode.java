@@ -36,7 +36,6 @@ public class PointNode extends Node {
         else if ((leftVal instanceof Point p1) && (rightVal instanceof Point p2)) {
 
 
-
             NumberNode xLeft = new NumberNode(p1.getX()) ;
             NumberNode xRight = new NumberNode(p2.getX());
             NumberNode yLeft = new NumberNode(p1.getY());
