@@ -2,6 +2,7 @@ package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.PointNode;
+import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
 import java.util.Objects;
@@ -9,6 +10,9 @@ import java.util.Objects;
 public class ActionNode extends Node {
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
+    private Battery ownBattery = new Battery();
+
+    //Imagine that wherever the "face" of the drone is looking at first is 0 degrees.
     private float lookingTowards = 0;
     private float totalDistanceTraveled = 0;
     private float altitude = 0;
@@ -23,11 +27,15 @@ public class ActionNode extends Node {
     }
 
     public void acDock(){
-        //TODO:
+        System.out.println(totalDistanceTraveled);
+        System.out.println(ownBattery.getBatteryLevel());
+
+        reset();
+        ownBattery.dockUsage();
+
     }
 
     public void acMovePoint(Point newCoords){
-        //TODO: Kyriam
         float newX = newCoords.getX();
         float newY = newCoords.getY();
         float oldX = newCoords.getX();
@@ -43,6 +51,7 @@ public class ActionNode extends Node {
                                 - (2 * origoToCurrent * origoToNew * Math.cos(angle)));
 
         totalDistanceTraveled += currentToNew;
+        ownBattery.moveUsage(currentToNew);
         lookingTowards += angle;
 
         System.out.println("Distance traveled: " + Float.toString((float) Math.round(currentToNew
@@ -56,12 +65,15 @@ public class ActionNode extends Node {
             currentCoordinate = new Point(newXVal,currentCoordinate.getY());
 
             totalDistanceTraveled+= meters;
+            ownBattery.moveUsage(meters);
+
         }
         else if(XorY.equalsIgnoreCase ("Y")) {
             float newYVal = currentCoordinate.getY() + meters;
             currentCoordinate = new Point(currentCoordinate.getX(),newYVal);
 
             totalDistanceTraveled+= meters;
+            ownBattery.moveUsage(meters);
 
         }else{
             throw new IllegalArgumentException("Invalid arguments to acMoveMeter operation");
@@ -70,19 +82,27 @@ public class ActionNode extends Node {
     }
 
     //Turns the drone n degrees from its current angle.
-    public void acTurn(float n){
-        lookingTowards += n;
+    public void acTurn(float degrees){
+        lookingTowards += degrees;
     }
 
-    public void acAscend(float n){
-        altitude += n;
+    public void acAscend(float meters){
+        altitude += meters;
+        totalDistanceTraveled += meters;
+        ownBattery.moveUsage(meters);
 
     }
 
     public void acDescend(){
+        totalDistanceTraveled += altitude;
+        ownBattery.descendToGround();
         altitude = 0;
     }
 
-
+    public void reset(){
+        lookingTowards = 0;
+        totalDistanceTraveled = 0;
+        altitude = 0;
+    }
 
 }
