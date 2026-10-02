@@ -1,8 +1,17 @@
 package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.expr.Node;
+import no.uio.aeroscript.ast.expr.PointNode;
+import no.uio.aeroscript.type.Point;
+
+import java.util.Objects;
 
 public class ActionNode extends Node {
+    //Starts up with coordinates set to x=0, y=0 as default:
+    private Point currentCoordinate = new Point(0,0);
+    private float lookingTowards = 0;
+    private float totalDistanceTraveled = 0;
+    private float altitude = 0;
 
 
     @Override
@@ -17,24 +26,61 @@ public class ActionNode extends Node {
         //TODO:
     }
 
-    public void acMove(){
-        //TODO:
+    public void acMovePoint(Point newCoords){
+        //TODO: Kyriam
+        float newX = newCoords.getX();
+        float newY = newCoords.getY();
+        float oldX = newCoords.getX();
+        float oldY = newCoords.getY();
+
+        float origoToCurrent = (float) Math.sqrt(Math.pow(newX,2) + Math.pow(newY,2));
+        float origoToNew = (float) Math.sqrt(Math.pow(oldX,2) + Math.pow(oldY,2));
+
+        float cross = oldX * newY - newX * oldY;
+        float dot = oldX * newX + oldY * newY;
+        float angle = (float) Math.atan2(cross, dot);
+        float currentToNew = (float) Math.sqrt((Math.pow(origoToCurrent,2) + Math.pow(origoToNew,2))
+                                - (2 * origoToCurrent * origoToNew * Math.cos(angle)));
+
+        totalDistanceTraveled += currentToNew;
+        lookingTowards += angle;
+
+        System.out.println("Distance traveled: " + Float.toString((float) Math.round(currentToNew
+                * 100) /100) + "m" );
 
     }
 
-    public void acTurn(){
-        //TODO:
+    public void acMoveMeter(String XorY,float meters){
+        if(XorY.equalsIgnoreCase("X")){
+            float newXVal = currentCoordinate.getX() + meters;
+            currentCoordinate = new Point(newXVal,currentCoordinate.getY());
+
+            totalDistanceTraveled+= meters;
+        }
+        else if(XorY.equalsIgnoreCase ("Y")) {
+            float newYVal = currentCoordinate.getY() + meters;
+            currentCoordinate = new Point(currentCoordinate.getX(),newYVal);
+
+            totalDistanceTraveled+= meters;
+
+        }else{
+            throw new IllegalArgumentException("Invalid arguments to acMoveMeter operation");
+        }
 
     }
 
-    public void acAscend(){
-        //TODO:
+    //Turns the drone n degrees from its current angle.
+    public void acTurn(float n){
+        lookingTowards += n;
+    }
+
+    public void acAscend(float n){
+        altitude += n;
 
     }
 
     public void acDescend(){
-        //TODO:
-
+        altitude = 0;
     }
 
 
