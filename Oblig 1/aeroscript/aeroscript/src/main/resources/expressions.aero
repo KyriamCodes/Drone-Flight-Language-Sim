@@ -11,3 +11,9 @@ random
 1 + random
 random - (2 * random)
 point(2,2)
+point(1,4) * point(3,2)
+point(1,4) + point(3,2)
+point(1,4) - point(3,2)
+point(random,random[2, 9]) + point(1, neg10)
+4 / 2
+3 % 2

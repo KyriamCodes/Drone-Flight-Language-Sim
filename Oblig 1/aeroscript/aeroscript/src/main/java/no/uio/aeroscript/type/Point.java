@@ -15,6 +15,7 @@ public class Point {
         return pointY;
     }
 
+
     @Override
     public String toString() {
         return "Point(" + pointX + ", " + pointY + ")";
