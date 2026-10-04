@@ -8,6 +8,9 @@ import no.uio.aeroscript.type.Point;
 import java.util.Objects;
 
 public class ActionNode extends Node {
+    //We should lowkey move this class to an "ActionClass" and make a new one for
+    //ActionNode that holds the 'this.LEFT' etc.
+
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
     private Battery ownBattery = new Battery();
