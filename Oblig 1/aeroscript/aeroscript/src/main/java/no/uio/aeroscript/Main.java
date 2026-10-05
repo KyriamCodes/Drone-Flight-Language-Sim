@@ -18,57 +18,57 @@ public class Main {
 //
 //            System.exit(1);
 //        }
-
-        //String filePath = args[0];
-        String filePath = "src/main/resources/expressions.aero";
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-
-                String expression = line.trim();
-
-                if (expression.isEmpty()) {
-                    continue;
-                }
-
-                System.out.println("Line:   " + line);
-
-                try {
-                    evaluateLine(expression);
-                } catch (Exception e) {
-                    System.err.println(
-                            "Error while reading files: " + e.getMessage()
-                    );
-                }
-            }
-        } catch (IOException e) {
-                System.err.println("error while reading: " + filePath);
-            }
-        }
-
-        private static void evaluateLine(String input) {
-            AeroScriptLexer lexer = new AeroScriptLexer(
-                    CharStreams.fromString(input)
-            );
-
-            CommonTokenStream tokens = new CommonTokenStream(lexer);
-            AeroScriptParser parser = new AeroScriptParser(tokens);
-
-            AeroScriptParser.ProgramContext programContext = parser.program();
-
-            Interpreter interpreter = new Interpreter();
-            //Node node = interpreter.visitProgram(programContext);
-            ArrayList<Execution> executions = interpreter.visitProgram(programContext); 
-
-            //Object result = node.evaluate();
-
-            for (Execution  execution: executions) {
-                execution.execute();
-
-                System.out.println("AST:    " + execution);
-            }
+//
+//        //String filePath = args[0];
+//        String filePath = "src/main/resources/expressions.aero";
+//
+//        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+//            String line;
+//
+//            while ((line = reader.readLine()) != null) {
+//
+//                String expression = line.trim();
+//
+//                if (expression.isEmpty()) {
+//                    continue;
+//                }
+//
+//                System.out.println("Line:   " + line);
+//
+//                try {
+//                    evaluateLine(expression);
+//                } catch (Exception e) {
+//                    System.err.println(
+//                            "Error while reading files: " + e.getMessage()
+//                    );
+//                }
+//            }
+//        } catch (IOException e) {
+//                System.err.println("error while reading: " + filePath);
+//            }
+//        }
+//
+//        private static void evaluateLine(String input) {
+//            AeroScriptLexer lexer = new AeroScriptLexer(
+//                    CharStreams.fromString(input)
+//            );
+//
+//            CommonTokenStream tokens = new CommonTokenStream(lexer);
+//            AeroScriptParser parser = new AeroScriptParser(tokens);
+//
+//            AeroScriptParser.ProgramContext programContext = parser.program();
+//
+//            Interpreter interpreter = new Interpreter();
+//            //Node node = interpreter.visitProgram(programContext);
+//            ArrayList<Execution> executions = interpreter.visitProgram(programContext);
+//
+//            //Object result = node.evaluate();
+//
+//            for (Execution  execution: executions) {
+//                execution.execute();
+//
+//                System.out.println("AST:    " + execution);
+//            }
             /*
             System.out.println("AST:    " + node);
             System.out.println("Result: " + result + "\n");
