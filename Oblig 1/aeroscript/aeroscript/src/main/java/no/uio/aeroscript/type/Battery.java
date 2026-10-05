@@ -125,14 +125,6 @@ public class Battery {
 
 
 
-    public void ascendUsage(float distance) {
-        float usage = (float) (distance * 0.6);
-
-        depleteBattery(usage);
-        altitude += distance;
-        travelledDistance += distance;
-    }
-
     public void ascendUsage(float distance, float time, float speed) {
         altitude += distance; //adds the distance traveled to altitude
         travelledDistance += distance;
