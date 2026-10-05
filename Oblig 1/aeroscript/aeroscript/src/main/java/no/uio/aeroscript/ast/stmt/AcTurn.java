@@ -9,6 +9,11 @@ class AcTurn extends Statement {
     private float time = 0;
     private float speed = 0;
 
+    public AcTurn(Battery battery, Node angleNode) {
+        super(battery);
+        this.angleNode = angleNode;
+    }
+
     public AcTurn(Battery battery, Node angleNode, Float time, Float speed) {
         super(battery);
         this.angleNode = angleNode;
