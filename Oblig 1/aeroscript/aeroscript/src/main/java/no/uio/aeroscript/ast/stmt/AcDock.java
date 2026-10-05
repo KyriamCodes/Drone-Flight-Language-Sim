@@ -2,8 +2,8 @@ package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.type.Battery;
 
-class DockStatement extends Statement {
-    public DockStatement(Battery battery) {
+class AcDock extends Statement {
+    public AcDock(Battery battery) {
         super(battery);
     }
 
