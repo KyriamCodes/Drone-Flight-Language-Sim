@@ -114,6 +114,16 @@ public class Battery {
 
 
 
+    public void ascendUsage(float distance) {
+        travelledDistance += travelledDistance;
+
+        float usage = (float) (distance * 0.6);
+
+        depleteBattery(usage);
+        alt += distance;
+        travelledDistance += distance;
+    }
+
     public void ascendUsage(float distance, float time, float speed) {
         travelledDistance += travelledDistance;
 
@@ -148,7 +158,7 @@ public class Battery {
 
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
         alt -= distance;
     }
 
@@ -156,7 +166,7 @@ public class Battery {
         float usage = (float) ((distance * 0.2));
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
         alt -= distance;
     }
 
