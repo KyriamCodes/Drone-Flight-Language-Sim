@@ -1,11 +1,11 @@
 package no.uio.aeroscript.type;
 
-import no.uio.aeroscript.type.Point;
-
 public class Battery {
     protected float batteryLevel = 100; //starts fully charges with 100%
-    protected float alt = 0;
+    protected float altitude = 0;
     protected float travelledDistance = 0;
+    protected Point currentPoint;
+    protected float lookingtowards = 0;
 
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
@@ -20,8 +20,8 @@ public class Battery {
         batteryLevel = newLevel;
     }
 
-    public float getAlt() {
-        return alt;
+    public float getAltitude() {
+        return altitude;
     }
 
     public float getTravelledDistance() {
@@ -47,25 +47,26 @@ public class Battery {
 
 
     public void dockUsage() {
-        depleteBattery(alt);
-        travelledDistance += alt;
+        depleteBattery(altitude);
+        travelledDistance += altitude;
 
-        //TODO: return to point (0,0) after point is implemented
         //resets the variables for the next trip:
         batteryLevel = 100;
-        alt = 0;
+        altitude = 0;
         travelledDistance = 0;
+
+        //Position gets reset to (0,0) in ActionNode
     }
 
 
     public void dockUsage(float time, float speed) {
-        float usage = (float) (alt + (time * 0.1) + speed);
+        float usage = (float) (altitude + (time * 0.1) + speed);
 
         depleteBattery(usage);
         
         //resets the variables for the next trip:
         batteryLevel = 100;
-        alt = 0;
+        altitude = 0;
         travelledDistance = 0;
     }
 
@@ -78,12 +79,24 @@ public class Battery {
     }
 
 
-    public void moveUsage(float distance) {
+    public void moveUsage(float distance, Point newPosition) {
         float usage = (float) ((distance * 0.5));
 
+        currentPoint = newPosition;
         depleteBattery(usage);
         travelledDistance += distance;
     }
+
+
+    public void moveUsage(float distance, Point newPosition, float angle) {
+        float usage = (float) ((distance * 0.5));
+
+        currentPoint = newPosition;
+        lookingtowards += angle;
+        travelledDistance += distance;
+        depleteBattery(usage);
+    }
+
 
 
     //move with point
@@ -91,79 +104,89 @@ public class Battery {
 
     }
 
-    public void moveUsage(Point point) {
-
-    }
-
 
     public void turnUsage(float angle, float time, float speed) {
         float usage = (float) ((angle * 0.3) + (time * 0.1) + speed);
 
+        lookingtowards += angle;
         depleteBattery(usage);
     }
 
 
     public void turnUsage(float angle) {
         float usage = (float) ((angle * 0.3));
-
+        lookingtowards += angle;
         depleteBattery(usage);
     }
 
 
 
     public void ascendUsage(float distance, float time, float speed) {
-        alt += distance; //adds the distance travelled to altitude
-        travelledDistance += travelledDistance;
+        altitude += distance; //adds the distance traveled to altitude
+        travelledDistance += distance;
 
         float usage = (float) ((distance * 0.6) + (time * 0.1) + speed);
 
         depleteBattery(usage);
-        alt += distance;
+        altitude += distance;
         travelledDistance += distance;
     }
 
 
+    public void ascendUsage(float distance) {
+        altitude += distance; //adds the distance traveled to altitude
+        travelledDistance += distance;
+
+        float usage = (float) (distance * 0.6);
+
+        depleteBattery(usage);
+    }
+
+
     public void descendToGround(float time, float speed) {
-        float usage = (float) ((alt * 0.2) + (time * 0.1) + speed);
+        float usage = (float) ((altitude * 0.2) + (time * 0.1) + speed);
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt = 0;    //goes to the ground, the alt resets because we are on ground
+        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
+        altitude = 0;    //goes to the ground, the alt resets because we are on ground
     }
 
     public void descendToGround() {
-        float usage = (float) ((alt * 0.2));
+        float usage = (float) ((altitude * 0.2));
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt = 0;    //goes to the ground, the alt resets because we are on ground
+        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
+        altitude = 0;    //goes to the ground, the alt resets because we are on ground
     }
 
 
-    //we will allow people to descend to heights lower than when they started
+    //we will (at some point) allow people to descend to heights lower than when they started
     public void descendInAir(float distance, float time, float speed) {
         float usage = (float) ((distance * 0.2) + (time * 0.1) + speed);
 
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt =- distance;
+        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
+        altitude =- distance;
     }
 
     public void descendInAir(float distance) {
         float usage = (float) ((distance * 0.2));
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt =- distance;
+        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
+        altitude =- distance;
     }
 
 
 
     @Override
     public String toString() {
-        return "Current altitute: " + alt +"m\n" +
-                "Distance travelled: " + travelledDistance + "m\n" +
-                "Current battery level: " + batteryLevel + "%\n";
+        return "Current altitute: " + altitude +"m\n" +
+                "Distance traveled: " + Float.toString((float) Math.round(travelledDistance
+                * 100) /100) + "m\n" +
+                "Current battery level: " + batteryLevel + "%\n" +
+                "Current position: " + currentPoint.toString() + "\n"
+                ;
     }
 }
