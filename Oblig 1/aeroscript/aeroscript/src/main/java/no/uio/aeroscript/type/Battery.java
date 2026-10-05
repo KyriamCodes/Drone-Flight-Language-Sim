@@ -6,7 +6,6 @@ public class Battery {
     protected float batteryLevel = 100; //starts fully charges with 100%
     protected float alt = 0;
     protected float travelledDistance = 0;
-
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
     //everything used will start off with default values which we can manually change if needed (rare tho)
@@ -17,6 +16,10 @@ public class Battery {
     }
 
     public void setBatteryLevel(float newLevel) {
+        if (newLevel > 100) {
+            throw new IndexOutOfBoundsException("Battery level can not be above 100%: " + newLevel);
+        }
+
         batteryLevel = newLevel;
     }
 
@@ -35,7 +38,7 @@ public class Battery {
             throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
         }
 
-        batteryLevel =- percent;
+        batteryLevel -= percent;
         if (batteryLevel <= 20) {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
         }
@@ -111,8 +114,17 @@ public class Battery {
 
 
 
+    public void ascendUsage(float distance) {
+        travelledDistance += travelledDistance;
+
+        float usage = (float) (distance * 0.6);
+
+        depleteBattery(usage);
+        alt += distance;
+        travelledDistance += distance;
+    }
+
     public void ascendUsage(float distance, float time, float speed) {
-        alt += distance; //adds the distance travelled to altitude
         travelledDistance += travelledDistance;
 
         float usage = (float) ((distance * 0.6) + (time * 0.1) + speed);
@@ -146,16 +158,16 @@ public class Battery {
 
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt =- distance;
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
+        alt -= distance;
     }
 
     public void descendInAir(float distance) {
         float usage = (float) ((distance * 0.2));
         depleteBattery(usage);
 
-        travelledDistance += alt; //we go from the height to 0, adds this to keep track
-        alt =- distance;
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
+        alt -= distance;
     }
 
 
