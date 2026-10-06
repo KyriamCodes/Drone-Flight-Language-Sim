@@ -1,3 +1,4 @@
+/*
 package no.uio.aeroscript.ast.stmt;
 
 import java.util.List;
@@ -47,3 +48,4 @@ public class ExecutionNode {
         return "Execution{" + "id='" + id +'\'' + ", statements=" + statements + ", nextId'" + nextId + '\'' + '}';
     }
 }
+ */

@@ -6,6 +6,10 @@ import java.util.List;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.expr.Node;
+import no.uio.aeroscript.ast.expr.NumberNode;
+import no.uio.aeroscript.ast.expr.OperationNode;
+import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.stmt.ExecutionNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.ast.stmt.ActionNode;
@@ -22,7 +26,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
     */
 
-    @Override 
+    @Override
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
         List<ExecutionNode> executions = new ArrayList<>();
 
@@ -30,7 +34,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             ExecutionNode execution = visitExecution(executionContext);
             executions.add(execution);
         }
-        
+
         return new ProgramNode(executions);
     }
 
@@ -39,7 +43,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         String id = ctx.ID(0).getText();
         String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
         boolean start = ctx.getChild(0).getText().equals("->");
-        
+
         ExecutionNode node = new ExecutionNode(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
             Statement statement = visitStatement(statementContext);

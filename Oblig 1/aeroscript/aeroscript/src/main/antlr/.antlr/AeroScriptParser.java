@@ -364,7 +364,7 @@ public class AeroScriptParser extends Parser {
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof AeroScriptListener ) ((AeroScriptListener)listener).exitRange(this);
+			if ( listener instanceof AeroScriptListener ) ((øAeroScriptListener)listener).exitRange(this);
 		}
 	}
 
