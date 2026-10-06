@@ -79,7 +79,7 @@ public class Battery {
         float usage = (float) ((distance * 0.5) + (time * 0.1) + speed);
 
         depleteBattery(usage);
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
     }
 
 
@@ -88,7 +88,7 @@ public class Battery {
 
         currentPoint = newPosition;
         depleteBattery(usage);
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
     }
 
 
@@ -97,7 +97,7 @@ public class Battery {
 
         currentPoint = newPosition;
         lookingtowards += angle;
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
         depleteBattery(usage);
     }
 
