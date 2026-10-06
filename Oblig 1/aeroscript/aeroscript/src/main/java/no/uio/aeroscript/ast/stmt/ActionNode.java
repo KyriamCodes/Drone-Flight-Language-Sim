@@ -16,15 +16,18 @@ public class ActionNode extends Statement {
     //Imagine that wherever the "face" of the drone is looking at first is 0 degrees.
 
 
-    private final String type;
+    private final String ACTION;
     private final List<Object> arguments;
     private Node duration;
     private Node speed;
 
     public ActionNode(String name, List<Object> arguments) {
-        this.type = name;
+        this.ACTION = name;
         this.arguments = arguments;
     }
+
+    @Override
+    public Object evaluate(){return null;}
 
     public List<Object> getArguments() {
         return arguments;
@@ -102,5 +105,6 @@ public class ActionNode extends Statement {
     public void acDescend(){
         ownBattery.descendToGround();
     }
+
 
 }

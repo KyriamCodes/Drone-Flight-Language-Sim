@@ -9,6 +9,4 @@ public abstract class Statement extends Node {
     protected Statement(Battery battery) {
         this.battery = battery;
     }
-public abstract class Statement {
-    public abstract void execute();
 }
