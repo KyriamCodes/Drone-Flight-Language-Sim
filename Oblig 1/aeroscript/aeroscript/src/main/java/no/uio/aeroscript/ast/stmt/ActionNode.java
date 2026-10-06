@@ -32,8 +32,8 @@ public class ActionNode extends Node {
     public void acMovePoint(Point newCoords){
         float newX = newCoords.getX();
         float newY = newCoords.getY();
-        float oldX = newCoords.getX();
-        float oldY = newCoords.getY();
+        float oldX = currentCoordinate.getX();
+        float oldY = currentCoordinate.getY();
 
         float origoToCurrent = (float) Math.sqrt(Math.pow(newX,2) + Math.pow(newY,2));
         float origoToNew = (float) Math.sqrt(Math.pow(oldX,2) + Math.pow(oldY,2));
@@ -48,6 +48,8 @@ public class ActionNode extends Node {
 
         System.out.println("Distance traveled: " + Float.toString((float) Math.round(currentToNew
                 * 100) /100) + "m" );
+        System.out.println("\n");
+
 
         currentCoordinate = newCoords;
 
@@ -88,4 +90,19 @@ public class ActionNode extends Node {
         ownBattery.descendToGround();
     }
 
+
+    //For test Functions:
+    public Point getPoint(){
+        return currentCoordinate;
+    }
+    public float getX(){
+        return currentCoordinate.getX();
+    }
+    public float getY(){
+        return currentCoordinate.getY();
+    }
+
+    public Battery getBattery(){
+        return ownBattery;
+    }
 }
