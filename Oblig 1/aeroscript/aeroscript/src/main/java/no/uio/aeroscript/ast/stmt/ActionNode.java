@@ -5,9 +5,10 @@ import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
+import java.util.List;
 import java.util.Objects;
 
-public class ActionNode extends Node {
+public class ActionNode extends Statement {
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
     private Battery ownBattery = new Battery();
@@ -17,13 +18,26 @@ public class ActionNode extends Node {
     private float totalDistanceTraveled = 0;
     private float altitude = 0;
 
+    private final String type;
+    private final List<Object> arguments;
+    private Node duration;
+    private Node speed;
 
-    @Override
-    public Object evaluate() {
+    public ActionNode(String name, List<Object> arguments) {
+        this.type = name;
+        this.arguments = arguments;
+    }
 
-        //TODO: Call on the different functions below
+    public List<Object> getArguments() {
+        return arguments;
+    }
 
-        return null;
+
+    public void setDuration(Node duration) {
+        this.duration = duration;
+    }
+    public void setSpeed(Node speed) {
+        this.speed = speed;
     }
 
     public void acDock(){
@@ -103,6 +117,24 @@ public class ActionNode extends Node {
         lookingTowards = 0;
         totalDistanceTraveled = 0;
         altitude = 0;
+    }
+
+    @Override
+    public void execute() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'execute'");
+    }
+
+    @Override
+    public String toString(){
+        String s = type + arguments;
+        if (duration != null) {
+            s += " for " + duration + "s";
+        }
+        if (speed != null) {
+            s += " at speed " + speed;
+        }
+        return s;
     }
 
 }

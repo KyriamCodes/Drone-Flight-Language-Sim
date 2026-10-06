@@ -3,15 +3,17 @@ package no.uio.aeroscript.ast.stmt;
 import java.util.List;
 import java.util.ArrayList;
 
-public class Execution {
+public class ExecutionNode {
     private final String id;
     private final String nextId;
     private final List<Statement> statements;
+    private final boolean start;
 
-    public Execution(String id, String nextId) {
+    public ExecutionNode(String id, String nextId, boolean start) {
         this.id = id;
         this.nextId = nextId;
         this.statements = new ArrayList<Statement>();
+        this.start = start;
     }
 
     public void addStatement(Statement statement) {
@@ -30,9 +32,18 @@ public class Execution {
         return statements;
     }
 
+    public boolean isStart() {
+        return start;
+    }
+
     public void execute(){
         for (Statement statement : statements) {
             statement.execute();
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Execution{" + "id='" + id +'\'' + ", statements=" + statements + ", nextId'" + nextId + '\'' + '}';
     }
 }

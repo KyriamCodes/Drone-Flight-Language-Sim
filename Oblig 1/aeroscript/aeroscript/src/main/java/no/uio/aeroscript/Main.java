@@ -3,7 +3,8 @@ package no.uio.aeroscript;
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.expr.Node;
-import no.uio.aeroscript.ast.stmt.Execution;
+import no.uio.aeroscript.ast.stmt.ExecutionNode;
+import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.runtime.Interpreter;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -20,8 +21,26 @@ public class Main {
 //        }
 
         //String filePath = args[0];
-        String filePath = "src/main/resources/expressions.aero";
+        String filePath = "src/main/resources/program.aero";
 
+        try {
+            AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
+            CommonTokenStream tokens = new CommonTokenStream(lexer);
+            AeroScriptParser parser = new AeroScriptParser(tokens);
+            AeroScriptParser.ProgramContext programContext = parser.program();
+
+            Interpreter interpreter = new Interpreter();
+            ProgramNode program = interpreter.visitProgram(programContext);
+            program.validate();
+
+            System.out.println("AST: ");
+            System.out.println(program);
+        } catch (Exception e) {
+            System.err.println("Error while parsing " + filePath);
+            e.printStackTrace();
+        }
+    
+        /*
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
 
@@ -65,10 +84,10 @@ public class Main {
             //Object result = node.evaluate();
 
             for (Execution  execution: executions) {
-                execution.execute();
 
                 System.out.println("AST:    " + execution);
             }
+            
             /*
             System.out.println("AST:    " + node);
             System.out.println("Result: " + result + "\n");
