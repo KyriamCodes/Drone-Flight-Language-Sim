@@ -17,8 +17,8 @@ public class Battery {
     }
 
     public void setBatteryLevel(float newLevel) {
-        if (newLevel > 100) {
-            throw new IndexOutOfBoundsException("Battery level can not be above 100%: " + newLevel);
+        if (newLevel > 100 || newLevel < 0) {
+            throw new IndexOutOfBoundsException("Battery level can not be above 100% or less than 0: " + newLevel);
         }
 
         batteryLevel = newLevel;
@@ -35,11 +35,11 @@ public class Battery {
 
     //action-functions
     public void depleteBattery(float percent) {
-        if (batteryLevel - percent < 0) {
+        if (batteryLevel - Math.abs(percent) < 0) {
             throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
         }
 
-        batteryLevel -= percent;
+        batteryLevel -= Math.abs(percent);
         if (batteryLevel <= 20) {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
         }
@@ -79,7 +79,7 @@ public class Battery {
         float usage = (float) ((distance * 0.5) + (time * 0.1) + speed);
 
         depleteBattery(usage);
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
     }
 
 
@@ -88,7 +88,7 @@ public class Battery {
 
         currentPoint = newPosition;
         depleteBattery(usage);
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
     }
 
 
@@ -97,7 +97,7 @@ public class Battery {
 
         currentPoint = newPosition;
         lookingtowards += angle;
-        travelledDistance += distance;
+        travelledDistance += Math.abs(distance);
         depleteBattery(usage);
     }
 

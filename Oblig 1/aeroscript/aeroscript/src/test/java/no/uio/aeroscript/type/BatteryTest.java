@@ -17,7 +17,7 @@ class BatteryTest {
     @Test
     void newBatteryStartsFullyCharged() {
         assertEquals(100, battery.getBatteryLevel());
-        assertEquals(0, battery.getAlt());
+        assertEquals(0, battery.getAltitude());
         assertEquals(0, battery.getTravelledDistance());
     }
 
@@ -45,7 +45,7 @@ class BatteryTest {
 
     @Test
     void moveTest() {
-        battery.moveUsage(10);
+        battery.moveUsage(10, 0, 0);
 
         assertEquals(95, battery.getBatteryLevel());
         assertEquals(10, battery.getTravelledDistance());
@@ -70,7 +70,7 @@ class BatteryTest {
     void ascendCheckVariables() {
         battery.ascendUsage(10);
 
-        assertEquals(10, battery.getAlt());
+        assertEquals(10, battery.getAltitude());
         assertEquals(10, battery.getTravelledDistance());
     }
 
@@ -79,10 +79,10 @@ class BatteryTest {
         battery.ascendUsage(100);
         battery.descendInAir(10);
 
-        assertEquals(90, battery.getAlt());
+        assertEquals(90, battery.getAltitude());
 
         battery.descendToGround();
-        assertEquals(0, battery.getAlt());
+        assertEquals(0, battery.getAltitude());
         assertEquals(200, battery.getTravelledDistance());
     }
 }
