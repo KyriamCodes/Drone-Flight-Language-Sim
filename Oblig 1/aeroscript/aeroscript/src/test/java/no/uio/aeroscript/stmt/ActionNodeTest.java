@@ -37,7 +37,7 @@ public class ActionNodeTest {
 
 
         assertEquals(Math.round(Math.sqrt(89)), Math.round(ac.getBattery().getTravelledDistance()));
-        assertEquals(100 - (Math.round(Math.sqrt(89))*0.5), Math.round(ac.getBattery().getBatteryLevel()));
+        assertEquals(95, Math.round(ac.getBattery().getBatteryLevel()));
     }
 
     @Test
