@@ -11,8 +11,16 @@ public class ActionNode extends Statement {
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
     private final Battery ownBattery = new Battery();
+
+    //vv I wanna change this at some point! vv
     private String action = null;
     protected List<Node> arguments = null;
+    private Node pointNode = null;
+    private Point moveTo = null;
+
+    //^^^ this is buns ^^^
+
+
     private Node duration = null;
     private Node speed = null;
 
@@ -23,6 +31,12 @@ public class ActionNode extends Statement {
     }
 
 
+    public ActionNode(String action, Node node) {
+        this.action = action;
+        this.pointNode = node;
+    }
+
+
     public ActionNode() {
     }
 
@@ -30,7 +44,12 @@ public class ActionNode extends Statement {
     @Override
     public Object evaluate() {
 
-        //TODO: Call on the different functions below
+        if(action == "Ascend"){
+            this.acAscend(asNumber(arguments.getFirst()));
+        } else if (action == "MoveTo") {
+            return "FUCK";
+
+        }
 
         return null;
     }
@@ -55,12 +74,6 @@ public class ActionNode extends Statement {
         float angle = (float) Math.atan2(cross, dot);
         float currentToNew = (float) Math.sqrt((Math.pow(origoToCurrent,2) + Math.pow(origoToNew,2))
                                 - (2 * origoToCurrent * origoToNew * Math.cos(angle)));
-
-
-
-        System.out.println("Distance traveled: " + Float.toString((float) Math.round(currentToNew
-                * 100) /100) + "m" );
-        System.out.println("\n");
 
 
         currentCoordinate = newCoords;
@@ -123,5 +136,11 @@ public class ActionNode extends Statement {
     }
     public void setSpeed(Node speed) {
         this.speed = speed;
+    }
+
+
+    @Override
+    public String toString() {
+        return ownBattery.toString();
     }
 }

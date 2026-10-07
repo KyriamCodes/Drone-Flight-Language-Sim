@@ -4,7 +4,7 @@ public class Battery {
     protected float batteryLevel = 100; //starts fully charges with 100%
     protected float altitude = 0;
     protected float travelledDistance = 0;
-    protected Point currentPoint;
+    protected Point currentPoint = new Point(0,0);
     protected float lookingtowards = 0;
 
     //defines the start variables.
@@ -99,6 +99,8 @@ public class Battery {
         lookingtowards += angle;
         travelledDistance += Math.abs(distance);
         depleteBattery(usage);
+
+
     }
 
 
