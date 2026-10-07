@@ -66,12 +66,13 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         else if (ctx.acTurn() != null)   node = visitAcTurn(ctx.acTurn());
         else if (ctx.acDecend() != null) node = visitAcDecend(ctx.acDecend());
         else if (ctx.acDock() != null)   node = visitAcDock(ctx.acDock());
+
         else throw new IllegalArgumentException("Unknown action: " + ctx.getText());
 
         if (ctx.expression() != null) {
             Node value = (Node) visit(ctx.expression());
             if (ctx.getText().contains("for")) node.setDuration(value);
-            else node.setSpeed(value);
+            if (ctx.getText().contains("speed")) node.setSpeed(value);
         }
         return node;
     }
@@ -86,7 +87,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public ActionNode visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
-            return new ActionNode("MoveTo", List.of(visitPoint(ctx.point())));
+            return new ActionNode("MoveTo", (PointNode) visitPoint(ctx.point()));
         }
         return new ActionNode("Move", List.of(visitExpression(ctx.expression())));
     }
