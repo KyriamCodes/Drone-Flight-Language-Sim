@@ -1,5 +1,7 @@
-/*
+
 package no.uio.aeroscript.ast.stmt;
+
+import no.uio.aeroscript.ast.expr.Node;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -7,17 +9,17 @@ import java.util.ArrayList;
 public class ExecutionNode {
     private final String id;
     private final String nextId;
-    private final List<Statement> statements;
+    private final List<Node> statements;
     private final boolean start;
 
     public ExecutionNode(String id, String nextId, boolean start) {
         this.id = id;
         this.nextId = nextId;
-        this.statements = new ArrayList<Statement>();
+        this.statements = new ArrayList<Node>();
         this.start = start;
     }
 
-    public void addStatement(Statement statement) {
+    public void addStatement(Node statement) {
         statements.add(statement);
     }
 
@@ -29,7 +31,7 @@ public class ExecutionNode {
         return nextId;
     }
 
-    public List<Statement> getStatements() {
+    public List<Node> getStatements() {
         return statements;
     }
 
@@ -38,8 +40,8 @@ public class ExecutionNode {
     }
 
     public void execute(){
-        for (Statement statement : statements) {
-            statement.execute();
+        for (Node statement : statements) {
+            statement.evaluate();
         }
     }
 
@@ -48,4 +50,3 @@ public class ExecutionNode {
         return "Execution{" + "id='" + id +'\'' + ", statements=" + statements + ", nextId'" + nextId + '\'' + '}';
     }
 }
- */

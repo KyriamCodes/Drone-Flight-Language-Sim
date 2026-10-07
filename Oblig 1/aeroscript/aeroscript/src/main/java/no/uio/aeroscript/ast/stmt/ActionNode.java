@@ -4,14 +4,16 @@ import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
+import org.antlr.v4.codegen.model.Action;
 
+import java.awt.*;
 import java.util.List;
 import java.util.Objects;
 
-public class ActionNode extends Statement {
+public class ActionNode extends Node {
+    private final Battery ownBattery = new Battery();
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
-    private final Battery ownBattery = new Battery();
 
     //Imagine that wherever the "face" of the drone is looking at first is 0 degrees.
 
@@ -21,13 +23,31 @@ public class ActionNode extends Statement {
     private Node duration;
     private Node speed;
 
-    public ActionNode(String name, List<Object> arguments) {
-        this.ACTION = name;
+    public ActionNode(String action, List<Object> arguments) {
+        this.ACTION = action;
         this.arguments = arguments;
     }
 
     @Override
-    public Object evaluate(){return null;}
+    public Object evaluate(){
+        switch(ACTION){
+
+            case "":
+
+                float distance = ownBattery.getTravelledDistance();
+                System.out.println("Ascending drone ...");
+                battery.ascendUsage(distance, time, speed);
+
+            return this;
+        }
+
+
+
+
+    }
+
+
+
 
     public List<Object> getArguments() {
         return arguments;
