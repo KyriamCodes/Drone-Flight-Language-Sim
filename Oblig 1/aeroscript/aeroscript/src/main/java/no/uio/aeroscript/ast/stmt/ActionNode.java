@@ -1,19 +1,31 @@
 package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.expr.Node;
-import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
-import java.util.Objects;
+import java.util.List;
 
-public class ActionNode extends Node {
+public class ActionNode extends Statement {
 
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
     private final Battery ownBattery = new Battery();
+    private String action = null;
+    protected List<Node> arguments = null;
+    private Node duration = null;
+    private Node speed = null;
 
-    //Imagine that wherever the "face" of the drone is looking at first is 0 degrees.
+
+    public ActionNode(String action, List<Node> arguments) {
+        this.action = action;
+        this.arguments = arguments;
+    }
+
+
+    public ActionNode() {
+    }
+
 
     @Override
     public Object evaluate() {
@@ -104,5 +116,12 @@ public class ActionNode extends Node {
 
     public Battery getBattery(){
         return ownBattery;
+    }
+
+    public void setDuration(Node duration) {
+        this.duration = duration;
+    }
+    public void setSpeed(Node speed) {
+        this.speed = speed;
     }
 }

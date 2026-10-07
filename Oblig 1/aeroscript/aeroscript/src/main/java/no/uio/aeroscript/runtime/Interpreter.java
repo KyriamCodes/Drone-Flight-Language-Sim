@@ -7,12 +7,121 @@ import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.expr.*;
+import no.uio.aeroscript.ast.stmt.ActionNode;
+import no.uio.aeroscript.ast.stmt.ExecutionNode;
+import no.uio.aeroscript.ast.stmt.ProgramNode;
+import no.uio.aeroscript.ast.stmt.Statement;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
+
+    /*
+    @Override
+    public Node visitProgram(AeroScriptParser.ProgramContext ctx){
+        AeroScriptParser.ExpressionContext expr = ctx.expression(0);
+        return visitExpression(expr);
+    }
+    */
+
+    @Override
+    public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
+        List<ExecutionNode> executions = new ArrayList<>();
+
+        for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
+            ExecutionNode execution = visitExecution(executionContext);
+            executions.add(execution);
+        }
+
+        return new ProgramNode(executions);
+    }
+
+    @Override
+    public ExecutionNode visitExecution(AeroScriptParser.ExecutionContext ctx) {
+        String id = ctx.ID(0).getText();
+        String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
+        boolean start = ctx.getChild(0).getText().equals("->");
+
+        ExecutionNode node = new ExecutionNode(id, nextId, start);
+        for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
+            Statement statement = visitStatement(statementContext);
+            node.addStatement(statement);
+        }
+
+        return node;
+    }
+
+    @Override
+    public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
+        return visitAction(ctx.action());
+    }
+
+    @Override
+    public Statement visitAction(AeroScriptParser.ActionContext ctx) {
+
+        ActionNode node;
+        if (ctx.acAscend() != null)      node = visitAcAscend(ctx.acAscend());
+        else if (ctx.acMove() != null)   node = visitAcMove(ctx.acMove());
+        else if (ctx.acTurn() != null)   node = visitAcTurn(ctx.acTurn());
+        else if (ctx.acDecend() != null) node = visitAcDecend(ctx.acDecend());
+        else if (ctx.acDock() != null)   node = visitAcDock(ctx.acDock());
+        else throw new IllegalArgumentException("Unknown action: " + ctx.getText());
+
+        if (ctx.expression() != null) {
+            Node value = (Node) visit(ctx.expression());
+            if (ctx.getText().contains("for")) node.setDuration(value);
+            else node.setSpeed(value);
+        }
+        return node;
+    }
+
+    @Override
+    public ActionNode visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
+        //Node amount = visitExpression(ctx.expression());
+        //System.out.println(amount);
+        return new ActionNode("Ascend", List.of(visitExpression(ctx.expression())));
+    }
+
+    @Override
+    public ActionNode visitAcMove(AeroScriptParser.AcMoveContext ctx) {
+        if (ctx.point() != null) {
+            return new ActionNode("MoveTo", List.of(visitPoint(ctx.point())));
+        }
+        return new ActionNode("Move", List.of(visitExpression(ctx.expression())));
+    }
+
+    @Override
+    public ActionNode visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
+        //Node amount = visitExpression(ctx.expression());
+        //System.out.println(amount);
+        String type;
+        if (ctx.getText().contains("right")) {
+            type = "TurnRight";
+        } else {
+            type = "TurnLeft";
+        }
+        return new ActionNode(type, List.of(visitExpression(ctx.expression())));
+    }
+
+    @Override
+    public ActionNode visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
+        //Node amount = visitExpression(ctx.expression());
+        //System.out.println(amount);
+        if (visitExpression(ctx.expression()) == null) {
+            return new ActionNode("DescendToGround", List.of());
+        }
+        return new ActionNode("Descend", List.of(visitExpression(ctx.expression())));
+    }
+
+    @Override
+    public ActionNode visitAcDock(AeroScriptParser.AcDockContext ctx) {
+        return new ActionNode("Dock", List.of());
+    }
+
+
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
-
-
         if (ctx.RANDOM() != null) {
             return (Node) visitRange(ctx.range());
         }
@@ -100,7 +209,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitPoint(AeroScriptParser.PointContext ctx){
+    public Node visitPoint(AeroScriptParser.PointContext ctx){
         Node left = visitExpression(ctx.expression(0));
         Node right = visitExpression(ctx.expression(1));
         return new PointNode(left, right);
