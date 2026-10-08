@@ -5,7 +5,7 @@ public class Battery {
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
-    protected float lookingtowards = 0;
+    protected float lookingTowards = 0;
 
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
@@ -96,7 +96,7 @@ public class Battery {
         float usage = (float) ((distance * 0.5));
 
         currentPoint = newPosition;
-        lookingtowards += angle;
+        lookingTowards += angle;
         travelledDistance += Math.abs(distance);
         depleteBattery(usage);
 
@@ -114,14 +114,14 @@ public class Battery {
     public void turnUsage(float angle, float time, float speed) {
         float usage = (float) ((angle * 0.3) + (time * 0.1) + speed);
 
-        lookingtowards += angle;
+        lookingTowards += angle;
         depleteBattery(usage);
     }
 
 
     public void turnUsage(float angle) {
         float usage = (float) ((angle * 0.3));
-        lookingtowards += angle;
+        lookingTowards += angle;
         depleteBattery(usage);
     }
 
@@ -172,16 +172,20 @@ public class Battery {
 
         depleteBattery(usage);
 
-        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
-        altitude =- distance;
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
+        altitude -= distance;
     }
 
     public void descendInAir(float distance) {
+        if (distance < 0) {
+            distance = Math.abs(distance);  //we allow for negative values, but only use positive ones
+        }
+        //since we allow for negative values, we do not check if it is positive
         float usage = (float) ((distance * 0.2));
         depleteBattery(usage);
 
-        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
-        altitude =- distance;
+        altitude -= distance;
+        travelledDistance += distance; //we go from the height to 0, adds this to keep track
     }
 
 
