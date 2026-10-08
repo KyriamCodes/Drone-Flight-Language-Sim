@@ -86,7 +86,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         throw new IllegalArgumentException("\nFound no matching actionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitAction()\n");
-
     }
 
 
