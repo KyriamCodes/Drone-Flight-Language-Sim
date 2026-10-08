@@ -12,6 +12,5 @@ public class AcDock extends Statement {
     public void execute() {
         System.out.println("Docking Drone ....\n");
         battery.dockUsage();
-        
     }
 }

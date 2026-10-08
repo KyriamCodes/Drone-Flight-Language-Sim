@@ -116,10 +116,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public AcTurn visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
-        //Node amount = visitExpression(ctx.expression());
-        //System.out.println(amount);
-        return new AcTurn(battery, ctx.getText(), (float) visitExpression(ctx.expression()));
+    public Statement visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
+        return new AcTurn(battery, ctx.getText(), visitExpression(ctx.expression()));
     }
 
     @Override
@@ -133,7 +131,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public AcDock visitAcDock(AeroScriptParser.AcDockContext ctx) {
+    public Statement visitAcDock(AeroScriptParser.AcDockContext ctx) {
         return new AcDock(battery);
     }
 

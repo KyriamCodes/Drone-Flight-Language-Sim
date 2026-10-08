@@ -2,8 +2,8 @@ package no.uio.aeroscript.ast.stmt.actions;
 
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
-
 import java.util.Objects;
+import no.uio.aeroscript.ast.expr.Node;
 
 public class AcTurn extends Statement {
     private float angle;
@@ -11,16 +11,18 @@ public class AcTurn extends Statement {
     private float speed = 0;
     private String leftOrRight;
 
-    public AcTurn(Battery battery, String leftOrRight, float angle) {
+    public AcTurn(Battery battery, String leftOrRight, Node angle) {
         super(battery);
-        if(Objects.equals(leftOrRight, "right")){this.angle = angle;}
-        else{this.angle = (-1) * angle;}
+        float angleNumber = angle.asNumber(angle.evaluate());
+        if(Objects.equals(leftOrRight, "right")){this.angle = angleNumber;}
+        else{this.angle = (float) ((-1) * angleNumber);}
     }
 
-    public AcTurn(Battery battery, float angle, String leftOrRight, Float time, Float speed) {
+    public AcTurn(Battery battery, Node angle, String leftOrRight, Float time, Float speed) {
         super(battery);
-        if(Objects.equals(leftOrRight, "right")){this.angle = angle;}
-        else{this.angle = (-1) * angle;}
+        float angleNumber = angle.asNumber(angle.evaluate());
+        if(Objects.equals(leftOrRight, "right")){this.angle = angleNumber;}
+        else{this.angle = (-1) * angleNumber;}
 
         this.time = time;
         this.speed = speed;
@@ -30,6 +32,7 @@ public class AcTurn extends Statement {
     public void execute() {
         System.out.println("Turning the drone " + Math.abs(angle) + " degrees "
                 + leftOrRight);
+        
         battery.turnUsage(angle, time, speed);
     }
 }
