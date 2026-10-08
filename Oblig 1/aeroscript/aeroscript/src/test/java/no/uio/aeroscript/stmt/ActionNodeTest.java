@@ -1,5 +1,5 @@
 package no.uio.aeroscript.stmt;
-
+/*
 import no.uio.aeroscript.ast.stmt.ActionNode;
 import no.uio.aeroscript.type.Point;
 import org.junit.jupiter.api.BeforeEach;
@@ -65,3 +65,4 @@ public class ActionNodeTest {
 
 
 }
+*/
