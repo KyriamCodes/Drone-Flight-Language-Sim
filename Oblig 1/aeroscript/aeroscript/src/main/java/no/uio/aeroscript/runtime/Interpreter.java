@@ -14,6 +14,7 @@ import no.uio.aeroscript.ast.stmt.actions.AcAscend;
 import no.uio.aeroscript.ast.stmt.actions.AcMoveDistance;
 import no.uio.aeroscript.ast.stmt.actions.AcMovePoint;
 import no.uio.aeroscript.ast.stmt.actions.AcTurn;
+import no.uio.aeroscript.ast.stmt.actions.AcDock;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
@@ -109,16 +110,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
     @Override
-    public AcTurn visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
-        //Node amount = visitExpression(ctx.expression());
-        //System.out.println(amount);
-        String type;
-        if (ctx.getText().contains("right")) {
-            type = "TurnRight";
-        } else {
-            type = "TurnLeft";
-        }
-        return new AcTurn(type, List.of(visitExpression(ctx.expression())));
+    public Statement visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
+        return new AcTurn(battery, ctx.getText(), visitExpression(ctx.expression()));
     }
 
     @Override
@@ -130,8 +123,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public ActionNode visitAcDock(AeroScriptParser.AcDockContext ctx) {
-        return new ActionNode("Dock", List.of());
+    public Statement visitAcDock(AeroScriptParser.AcDockContext ctx) {
+        return new AcDock(battery);
     }
 
 
