@@ -119,6 +119,7 @@ public class Battery {
         float usage = (float) ((angle * 0.3) + (time * 0.1) + speed);
 
         lookingTowards += angle;
+        lookingTowards %= 360;
         depleteBattery(usage);
     }
 
@@ -126,6 +127,7 @@ public class Battery {
     public void turnUsage(float angle) {
         float usage = (float) ((angle * 0.3));
         lookingTowards += angle;
+        lookingTowards %= 360;
         depleteBattery(usage);
     }
 

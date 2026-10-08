@@ -60,12 +60,6 @@ public class ActionNode extends Statement {
 
 
 
-    //Turns the drone n degrees from its current angle.
-    public void acTurn(float degrees){
-        battery.turnUsage(degrees);
-    }
-
-
 
     //For test Functions:
     public Point getPoint(){
