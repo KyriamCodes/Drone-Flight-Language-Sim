@@ -64,8 +64,8 @@ execution: STARTSIGN? ID LCURL (statement*)
 statement: action;
 
 action:  (acDock | acMove | acTurn | acAscend | acDecend)
-('for' expression 'seconds'
-| 'at' 'speed' expression )
+('for' time = expression 'seconds'
+| 'at' 'speed' speed = expression )
 ?;
 
 acMove: 'move'
