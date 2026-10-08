@@ -21,6 +21,13 @@ public class PointNode extends Node {
         this.RIGHT = right;
     }
 
+    //For PointMove
+    public PointNode(Point p) {
+        this.OPERATION = null;
+        this.LEFT = new NumberNode(p.getX());
+        this.RIGHT = new NumberNode(p.getY());
+    }
+
 
 
     @Override
@@ -51,7 +58,7 @@ public class PointNode extends Node {
         } else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
     }
 
-    public Object getPoint(){
+    public Object getPointObject(){
         return this.evaluate();
     }
 

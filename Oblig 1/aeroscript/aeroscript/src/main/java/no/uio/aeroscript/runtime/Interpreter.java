@@ -11,8 +11,11 @@ import no.uio.aeroscript.ast.stmt.ExecutionNode;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.ast.stmt.actions.AcAscend;
+import no.uio.aeroscript.ast.stmt.actions.AcMoveDistance;
+import no.uio.aeroscript.ast.stmt.actions.AcMovePoint;
 import no.uio.aeroscript.ast.stmt.actions.AcTurn;
 import no.uio.aeroscript.type.Battery;
+import no.uio.aeroscript.type.Point;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,11 +110,11 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public ActionNode visitAcMove(AeroScriptParser.AcMoveContext ctx) {
+    public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
-            return new ActionNode("MoveTo", (PointNode) visitPoint(ctx.point()));
+            return new AcMovePoint(battery, (Point) visitPoint(ctx.point()));
         }
-        return new ActionNode("Move", List.of(visitExpression(ctx.expression())));
+        return new AcMoveDistance(battery, visitExpression(ctx.expression()));
     }
 
     @Override
@@ -174,7 +177,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.point() != null) {
-            return (Node) visitPoint(ctx.point());
+            return new PointNode(visitPoint(ctx.point()));
         }
 
         if (ctx.NUMBER() != null) {
@@ -234,10 +237,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Node visitPoint(AeroScriptParser.PointContext ctx){
+    public Point visitPoint(AeroScriptParser.PointContext ctx){
         Node left = visitExpression(ctx.expression(0));
         Node right = visitExpression(ctx.expression(1));
-        return new PointNode(left, right);
+        return new Point(left.asNumber(left), right.asNumber(right));
 
 
     }
