@@ -26,6 +26,11 @@ public class AcMoveDistance extends Statement {
         this.XorY = XorY;
     }
 
+    //For interpreter
+    public AcMoveDistance(Battery battery, Node node) {
+        super(battery);
+    }
+
     @Override
     public void execute() {
         battery.moveUsage(distance, time, speed);

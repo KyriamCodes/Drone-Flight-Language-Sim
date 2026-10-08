@@ -108,14 +108,17 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         //System.out.println(amount);
         return new AcAscend("Ascend", List.of(visitExpression(ctx.expression())));
     }
-
+ 7
     @Override
     public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
             return new AcMovePoint(battery, (Point) visitPoint(ctx.point()));
         }
+
+
         return new AcMoveDistance(battery, visitExpression(ctx.expression()));
     }
+
 
     @Override
     public AcTurn visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
