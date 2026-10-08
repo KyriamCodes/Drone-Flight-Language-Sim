@@ -3,7 +3,7 @@ package no.uio.aeroscript.ast.stmt.actions;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 
-class AcAscend extends Statement {
+public class AcAscend extends Statement {
     private float distance;
     protected float time = 0;
     protected float speed = 0;

@@ -6,7 +6,7 @@ import no.uio.aeroscript.type.Battery;
 
 import java.util.Objects;
 
-class AcTurn extends Statement {
+public class AcTurn extends Statement {
     private float angle;
     private float time = 0;
     private float speed = 0;
