@@ -39,7 +39,7 @@ public class ExecutionNode {
 
     public void execute(){
         for (Statement statement : statements) {
-            statement.evaluate();
+            statement.execute();
         }
     }
 

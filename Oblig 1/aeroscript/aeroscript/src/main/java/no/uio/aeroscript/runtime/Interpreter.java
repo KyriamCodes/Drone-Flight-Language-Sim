@@ -7,10 +7,11 @@ import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.expr.*;
-import no.uio.aeroscript.ast.stmt.ActionNode;
 import no.uio.aeroscript.ast.stmt.ExecutionNode;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.ast.stmt.Statement;
+import no.uio.aeroscript.ast.stmt.actions.AcAscend;
+import no.uio.aeroscript.ast.stmt.actions.AcTurn;
 import no.uio.aeroscript.type.Battery;
 
 import java.util.ArrayList;
@@ -19,13 +20,6 @@ import java.util.List;
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery = new Battery();
 
-    /*
-    @Override
-    public Node visitProgram(AeroScriptParser.ProgramContext ctx){
-        AeroScriptParser.ExpressionContext expr = ctx.expression(0);
-        return visitExpression(expr);
-    }
-    */
 
     @Override
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
@@ -61,29 +55,55 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
+        if(ctx != null){
+            if (ctx.acDock() != null){
+                return visitAcDock(ctx.acDock());
 
-        ActionNode node;
-        if (ctx.acAscend() != null)      node = visitAcAscend(ctx.acAscend());
-        else if (ctx.acMove() != null)   node = visitAcMove(ctx.acMove());
-        else if (ctx.acTurn() != null)   node = visitAcTurn(ctx.acTurn());
-        else if (ctx.acDecend() != null) node = visitAcDecend(ctx.acDecend());
-        else if (ctx.acDock() != null)   node = visitAcDock(ctx.acDock());
+            } else if (ctx.acMove() != null){
+                if(ctx.acMove().point() != null){
+                    //THisones for point:
+                    return visitAcMove(ctx.acMove());
 
-        else throw new IllegalArgumentException("Unknown action: " + ctx.getText());
+                } else if (ctx.acMove().expression() != null){
+                    //This one for meter
+                    return visitAcMove(ctx.acMove());
 
-        if (ctx.expression() != null) {
-            Node value = (Node) visit(ctx.expression());
-            if (ctx.getText().contains("for")) node.setDuration(value);
-            if (ctx.getText().contains("speed")) node.setSpeed(value);
+                }
+
+
+            }else if (ctx.acTurn() != null){
+                return visitAcTurn(ctx.acTurn());
+
+            }
+            else if (ctx.acAscend() != null){
+                return visitAcAscend(ctx.acAscend());
+
+            }
+            else if (ctx.acDecend() != null){
+                //For meter descend:
+                if(ctx.acDecend().expression() != null){
+                    return visitAcDecend(ctx.acDecend());
+
+                }else{
+                    return visitAcDecend(ctx.acDecend());
+
+                }
+
+            }else{
+                throw new IllegalArgumentException("\nFound no matching actionCTX.\n" +
+                        "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                        ctx.getText() + "\nError in: 'Interpreter.java'  visitAction()\n");
+            }
+
         }
-        return node;
+
     }
 
     @Override
-    public ActionNode visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
+    public AcAscend visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
         //Node amount = visitExpression(ctx.expression());
         //System.out.println(amount);
-        return new ActionNode("Ascend", List.of(visitExpression(ctx.expression())));
+        return new AcAscend("Ascend", List.of(visitExpression(ctx.expression())));
     }
 
     @Override
@@ -95,7 +115,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public ActionNode visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
+    public AcTurn visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
         //Node amount = visitExpression(ctx.expression());
         //System.out.println(amount);
         String type;
@@ -104,7 +124,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         } else {
             type = "TurnLeft";
         }
-        return new ActionNode(type, List.of(visitExpression(ctx.expression())));
+        return new AcTurn(type, List.of(visitExpression(ctx.expression())));
     }
 
     @Override
@@ -123,6 +143,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
 
+
+    //oblig 1 interpreter
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
         if (ctx.RANDOM() != null) {

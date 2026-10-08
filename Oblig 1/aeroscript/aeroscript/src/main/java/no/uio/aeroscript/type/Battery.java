@@ -32,6 +32,12 @@ public class Battery {
         return travelledDistance;
     }
 
+    public Point getCoordinate() {
+        return currentPoint;
+    }
+
+    public void setCoordinate(Point newPoint) {currentPoint = newPoint;}
+
 
     //action-functions
     public void depleteBattery(float percent) {
@@ -83,19 +89,17 @@ public class Battery {
     }
 
 
-    public void moveUsage(float distance, Point newPosition) {
+    public void moveUsage(float distance) {
         float usage = (float) ((distance * 0.5));
 
-        currentPoint = newPosition;
         depleteBattery(usage);
         travelledDistance += Math.abs(distance);
     }
 
 
-    public void moveUsage(float distance, Point newPosition, float angle) {
+    public void moveUsage(float distance, float angle) {
         float usage = (float) ((distance * 0.5));
 
-        currentPoint = newPosition;
         lookingTowards += angle;
         travelledDistance += Math.abs(distance);
         depleteBattery(usage);
@@ -115,6 +119,7 @@ public class Battery {
         float usage = (float) ((angle * 0.3) + (time * 0.1) + speed);
 
         lookingTowards += angle;
+        lookingTowards %= 360;
         depleteBattery(usage);
     }
 
@@ -122,6 +127,7 @@ public class Battery {
     public void turnUsage(float angle) {
         float usage = (float) ((angle * 0.3));
         lookingTowards += angle;
+        lookingTowards %= 360;
         depleteBattery(usage);
     }
 

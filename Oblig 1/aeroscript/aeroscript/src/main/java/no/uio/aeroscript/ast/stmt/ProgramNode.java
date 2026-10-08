@@ -26,7 +26,7 @@ public class ProgramNode {
     public void execute() {
         ExecutionNode current = executions.stream()
                 .filter(ExecutionNode::isStart).findFirst()
-                .orElse(executions.get(0));
+                .orElse(executions.getFirst());
         while (current != null) {
             current.execute();
             current = current.getNextId() == null ? null : executionTable.get(current.getNextId());
