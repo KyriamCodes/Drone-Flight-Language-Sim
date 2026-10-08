@@ -91,7 +91,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
-        return new AcAscend(battery, visitExpression(ctx.expression());
+        return new AcAscend(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
     }
 
 
@@ -119,9 +119,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
         if (visitExpression(ctx.expression()) != null) {         //don't  know how i will differentiate the different functions
-            return new AcDescendAir(battery, visitExpression(ctx.expression());
+            return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
         }
-        return new AcDescendAir(battery, visitExpression(ctx.expression());
+        return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
     }
 
     @Override
