@@ -11,11 +11,13 @@ import no.uio.aeroscript.ast.stmt.ActionNode;
 import no.uio.aeroscript.ast.stmt.ExecutionNode;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.ast.stmt.Statement;
+import no.uio.aeroscript.type.Battery;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
+    Battery battery = new Battery();
 
     /*
     @Override
