@@ -10,15 +10,19 @@ public class ActionNode extends Statement {
 
     //Starts up with coordinates set to x=0, y=0 as default:
     private Point currentCoordinate = new Point(0,0);
-    private final Battery ownBattery = new Battery();
+    public Battery battery;
 
     //vv I wanna change this at some point! vv
     private String action = null;
     protected List<Node> arguments = null;
     private Node pointNode = null;
     private Point moveTo = null;
-
     //^^^ this is buns ^^^
+
+
+    public ActionNode(Battery battery) {
+        this.battery = battery;
+    }
 
 
     private Node duration = null;
@@ -55,7 +59,7 @@ public class ActionNode extends Statement {
     }
 
     public void acDock(){
-        ownBattery.dockUsage();
+        battery.dockUsage();
 
         currentCoordinate = new Point(0,0);
     }
@@ -78,7 +82,7 @@ public class ActionNode extends Statement {
 
         currentCoordinate = newCoords;
 
-        ownBattery.moveUsage(currentToNew, currentCoordinate, angle);
+        battery.moveUsage(currentToNew, currentCoordinate, angle);
     }
 
     public void acMoveMeter(String XorY,float meters){
@@ -86,14 +90,14 @@ public class ActionNode extends Statement {
             float newXVal = currentCoordinate.getX() + meters;
             currentCoordinate = new Point(newXVal,currentCoordinate.getY());
 
-            ownBattery.moveUsage(meters, currentCoordinate);
+            battery.moveUsage(meters, currentCoordinate);
 
         }
         else if(XorY.equalsIgnoreCase ("Y")) {
             float newYVal = currentCoordinate.getY() + meters;
             currentCoordinate = new Point(currentCoordinate.getX(),newYVal);
 
-            ownBattery.moveUsage(meters, currentCoordinate);
+            battery.moveUsage(meters, currentCoordinate);
 
         }else{
             throw new IllegalArgumentException("Invalid arguments to acMoveMeter operation");
@@ -103,16 +107,16 @@ public class ActionNode extends Statement {
 
     //Turns the drone n degrees from its current angle.
     public void acTurn(float degrees){
-        ownBattery.turnUsage(degrees);
+        battery.turnUsage(degrees);
     }
 
     public void acAscend(float meters){
-        ownBattery.ascendUsage(meters);
+        battery.ascendUsage(meters);
 
     }
 
     public void acDescend(){
-        ownBattery.descendToGround();
+        battery.descendToGround();
     }
 
 
@@ -128,7 +132,7 @@ public class ActionNode extends Statement {
     }
 
     public Battery getBattery(){
-        return ownBattery;
+        return battery;
     }
 
     public void setDuration(Node duration) {
@@ -141,6 +145,6 @@ public class ActionNode extends Statement {
 
     @Override
     public String toString() {
-        return ownBattery.toString();
+        return battery.toString();
     }
 }
