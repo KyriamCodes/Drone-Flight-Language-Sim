@@ -172,18 +172,6 @@ public class Battery {
         altitude -= distance;
     }
 
-    public void descendInAir(float distance) {
-        if (distance < 0) {
-            distance = Math.abs(distance);  //we allow for negative values, but only use positive ones
-        }
-        //since we allow for negative values, we do not check if it is positive
-        float usage = (float) ((distance * 0.2));
-        depleteBattery(usage);
-
-        altitude -= distance;
-        travelledDistance += distance; //we go from the height to 0, adds this to keep track
-    }
-
 
 
     @Override

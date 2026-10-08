@@ -76,7 +76,7 @@ class BatteryTest {
     @Test
     void checkDescending() {
         battery.ascendUsage(100, 0, 0);
-        battery.descendInAir(10);
+        battery.descendInAir(10, 0, 0);
 
         assertEquals(90, battery.getAltitude());
 
@@ -88,7 +88,7 @@ class BatteryTest {
     @Test
     void descendNegativeDistance() {
         battery.ascendUsage(10, 0, 0);
-        battery.descendInAir(20);
+        battery.descendInAir(20, 0, 0);
 
         assertEquals(-10, battery.getAltitude());
         assertEquals(30, battery.getTravelledDistance());
