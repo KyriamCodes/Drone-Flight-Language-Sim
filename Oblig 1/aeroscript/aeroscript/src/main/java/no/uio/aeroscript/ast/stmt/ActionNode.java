@@ -110,10 +110,6 @@ public class ActionNode extends Statement {
         battery.turnUsage(degrees);
     }
 
-    public void acAscend(float meters){
-        battery.ascendUsage(meters);
-
-    }
 
     public void acDescend(){
         battery.descendToGround();
