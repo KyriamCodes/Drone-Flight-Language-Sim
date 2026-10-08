@@ -1,8 +1,9 @@
-package no.uio.aeroscript.ast.stmt;
+package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 
-class AcDescendGround extends Statement {
+public class AcDescendGround extends Statement {
     protected float time;
     protected float speed;
 
