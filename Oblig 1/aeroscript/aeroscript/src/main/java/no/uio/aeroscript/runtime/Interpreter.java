@@ -58,57 +58,45 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
-        if(ctx != null){
-            if (ctx.acDock() != null){
+        if(ctx != null) {
+
+            if (ctx.acDock() != null) {
                 return visitAcDock(ctx.acDock());
 
-            } else if (ctx.acMove() != null){
-                if(ctx.acMove().point() != null){
+            } else if (ctx.acMove() != null) {
+                if (ctx.acMove().point() != null) {
                     //THisones for point:
                     return visitAcMove(ctx.acMove());
 
-                } else if (ctx.acMove().expression() != null){
+                } else if (ctx.acMove().expression() != null) {
                     //This one for meter
                     return visitAcMove(ctx.acMove());
 
                 }
 
-
-            }else if (ctx.acTurn() != null){
+            } else if (ctx.acTurn() != null) {
                 return visitAcTurn(ctx.acTurn());
 
-            }
-            else if (ctx.acAscend() != null){
+            } else if (ctx.acAscend() != null) {
                 return visitAcAscend(ctx.acAscend());
 
+            } else if (ctx.acDecend() != null) {
+                return visitAcDecend(ctx.acDecend());
             }
-            else if (ctx.acDecend() != null){
-                //For meter descend:
-                if(ctx.acDecend().expression() != null){
-                    return visitAcDecend(ctx.acDecend());
-
-                }else{
-                    return visitAcDecend(ctx.acDecend());
-
-                }
-
-            }else{
-                throw new IllegalArgumentException("\nFound no matching actionCTX.\n" +
-                        "CTX: " + ctx + "\nIN TEXT FORMAT: " +
-                        ctx.getText() + "\nError in: 'Interpreter.java'  visitAction()\n");
-            }
-
         }
 
+        throw new IllegalArgumentException("\nFound no matching actionCTX.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java'  visitAction()\n");
     }
 
+
     @Override
-    public AcAscend visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
-        //Node amount = visitExpression(ctx.expression());
-        //System.out.println(amount);
-        return new AcAscend("Ascend", List.of(visitExpression(ctx.expression())));
+    public Statement visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
+        return new AcAscend(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
     }
- 7
+
+
     @Override
     public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
@@ -134,13 +122,11 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public ActionNode visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
-        //Node amount = visitExpression(ctx.expression());
-        //System.out.println(amount);
-        if (visitExpression(ctx.expression()) == null) {
-            return new ActionNode("DescendToGround", List.of());
+    public Statement visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
+        if (visitExpression(ctx.expression()) != null) {         //don't  know how i will differentiate the different functions
+            return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
         }
-        return new ActionNode("Descend", List.of(visitExpression(ctx.expression())));
+        return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
     }
 
     @Override
@@ -247,6 +233,4 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
     }
-
-
 }
