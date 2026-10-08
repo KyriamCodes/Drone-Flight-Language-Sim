@@ -58,52 +58,7 @@ public class ActionNode extends Statement {
         return null;
     }
 
-    public void acDock(){
-        battery.dockUsage();
 
-        currentCoordinate = new Point(0,0);
-    }
-
-    public void acMovePoint(Point newCoords){
-        float newX = newCoords.getX();
-        float newY = newCoords.getY();
-        float oldX = currentCoordinate.getX();
-        float oldY = currentCoordinate.getY();
-
-        float origoToCurrent = (float) Math.sqrt(Math.pow(newX,2) + Math.pow(newY,2));
-        float origoToNew = (float) Math.sqrt(Math.pow(oldX,2) + Math.pow(oldY,2));
-
-        float cross = oldX * newY - newX * oldY;
-        float dot = oldX * newX + oldY * newY;
-        float angle = (float) Math.atan2(cross, dot);
-        float currentToNew = (float) Math.sqrt((Math.pow(origoToCurrent,2) + Math.pow(origoToNew,2))
-                                - (2 * origoToCurrent * origoToNew * Math.cos(angle)));
-
-
-        currentCoordinate = newCoords;
-
-        battery.moveUsage(currentToNew, currentCoordinate, angle);
-    }
-
-    public void acMoveMeter(String XorY,float meters){
-        if(XorY.equalsIgnoreCase("X")){
-            float newXVal = currentCoordinate.getX() + meters;
-            currentCoordinate = new Point(newXVal,currentCoordinate.getY());
-
-            battery.moveUsage(meters, currentCoordinate);
-
-        }
-        else if(XorY.equalsIgnoreCase ("Y")) {
-            float newYVal = currentCoordinate.getY() + meters;
-            currentCoordinate = new Point(currentCoordinate.getX(),newYVal);
-
-            battery.moveUsage(meters, currentCoordinate);
-
-        }else{
-            throw new IllegalArgumentException("Invalid arguments to acMoveMeter operation");
-        }
-
-    }
 
     //Turns the drone n degrees from its current angle.
     public void acTurn(float degrees){
