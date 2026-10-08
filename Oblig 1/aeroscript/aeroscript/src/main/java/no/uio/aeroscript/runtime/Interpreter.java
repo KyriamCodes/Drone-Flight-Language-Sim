@@ -10,11 +10,7 @@ import no.uio.aeroscript.ast.expr.*;
 import no.uio.aeroscript.ast.stmt.ExecutionNode;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.ast.stmt.Statement;
-import no.uio.aeroscript.ast.stmt.actions.AcAscend;
-import no.uio.aeroscript.ast.stmt.actions.AcMoveDistance;
-import no.uio.aeroscript.ast.stmt.actions.AcMovePoint;
-import no.uio.aeroscript.ast.stmt.actions.AcTurn;
-import no.uio.aeroscript.ast.stmt.actions.AcDock;
+import no.uio.aeroscript.ast.stmt.actions.*;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
