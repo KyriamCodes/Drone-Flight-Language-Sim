@@ -1,6 +1,5 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
-import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 
