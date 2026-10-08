@@ -111,10 +111,6 @@ public class ActionNode extends Statement {
     }
 
 
-    public void acDescend(){
-        battery.descendToGround();
-    }
-
 
     //For test Functions:
     public Point getPoint(){
