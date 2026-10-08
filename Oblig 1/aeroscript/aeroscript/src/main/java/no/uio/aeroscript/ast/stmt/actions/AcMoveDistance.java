@@ -6,7 +6,7 @@ import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 import no.uio.aeroscript.type.Point;
 
-class AcMoveDistance extends Statement {
+public class AcMoveDistance extends Statement {
     protected float distance;
     protected float time = 0;
     protected float speed = 0;
@@ -24,6 +24,11 @@ class AcMoveDistance extends Statement {
         this.time = time;
         this.speed = speed;
         this.XorY = XorY;
+    }
+
+    //For interpreter
+    public AcMoveDistance(Battery battery, Node node) {
+        super(battery);
     }
 
     @Override
