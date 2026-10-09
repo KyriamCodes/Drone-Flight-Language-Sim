@@ -33,7 +33,8 @@ public class Main {
             program.validate();
 
             System.out.println("AST: ");
-            System.out.println(program);
+            System.out.println(program + "\n");
+            program.execute();
         } catch (Exception e) {
             System.err.println("Error while parsing " + filePath);
             e.printStackTrace();

@@ -41,30 +41,32 @@ public class Battery {
 
     //action-functions
     public void depleteBattery(float percent) {
-        if (batteryLevel - Math.abs(percent) < 0) {
+        batteryLevel -= Math.abs(percent);
+        if (batteryLevel < 0) {
             throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
         }
-
-        batteryLevel -= Math.abs(percent);
-        if (batteryLevel <= 20) {
+        else if (batteryLevel <= 20) {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
+            System.out.println(this);
+        }
+        else {
+            System.out.println(this);
         }
         //when warning triggers, the battery percentage will print twice.
         //i think this is ok to REALLY warn the user like "hey.... charge yo shi"
 
-        System.out.println(this);   //prints the overridden battery level for each call
+        //prints the overridden battery level for each call
     }
 
 
     public void dockUsage() {
-        depleteBattery(altitude);
         travelledDistance += altitude;
+        depleteBattery(altitude);
 
         //resets the variables for the next trip:
         batteryLevel = 100;
         altitude = 0;
         travelledDistance = 0;
-
         //Position gets reset to (0,0) in ActionNode
     }
 
