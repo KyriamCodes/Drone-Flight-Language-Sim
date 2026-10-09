@@ -34,13 +34,16 @@ public class Battery {
 
     //action-functions
     public void depleteBattery(float percent) {
-        if (batteryLevel - Math.abs(percent) < 0) {
+        batteryLevel -= Math.abs(percent);
+        if (batteryLevel < 0) {
             throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
         }
-
-        batteryLevel -= Math.abs(percent);
-        if (batteryLevel <= 20) {
+        else if (batteryLevel <= 20) {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
+            System.out.println(this);
+        }
+        else {
+            System.out.println(this);
         }
         //when warning triggers, the battery percentage will print twice.
         //i think this is ok to REALLY warn the user like "hey.... charge yo shi"
