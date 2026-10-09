@@ -140,8 +140,6 @@ public class Battery {
         float usage = (float) ((distance * 0.6) + (time * 0.1) + speed);
 
         depleteBattery(usage);
-        altitude += distance;
-        travelledDistance += distance;
     }
 
 
