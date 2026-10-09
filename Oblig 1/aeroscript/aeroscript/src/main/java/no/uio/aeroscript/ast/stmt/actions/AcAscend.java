@@ -9,12 +9,6 @@ public class AcAscend extends Statement {
     protected Node time;
     protected Node speed;
 
-    //when no speed or time is given
-    public AcAscend(Battery battery, Node distance) {
-        super(battery);
-        this.distance = distance;
-    }
-
     public AcAscend(Battery battery, Node distance, Node time, Node speed) {
         super(battery);
         this.distance = distance;
