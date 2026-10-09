@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -7,15 +8,33 @@ import no.uio.aeroscript.type.Point;
 
 
 public class AcMovePoint extends Statement {
-    protected Point targetPoint;
+    protected PointNode targetPointNode;
+    protected Node time;
+    protected Node speed;
 
-    public AcMovePoint(Battery battery, Point targetPoint) {
+
+    public AcMovePoint(Battery battery, PointNode targetPointNode, Node time, Node speed) {
         super(battery);
-        this.targetPoint = targetPoint;
+        this.targetPointNode = targetPointNode;
+        this.time = time;
+        this.speed = speed;
+
     }
 
     @Override
     public void execute() {
+
+        Point targetPoint = (Point) targetPointNode.evaluate();
+        float timeNumber = 0;
+        float speedNumber = 0;
+
+        if (time != null) {
+            timeNumber = time.asNumber(time.evaluate());
+        }
+
+        if (speed != null) {
+            speedNumber = speed.asNumber(speed.evaluate());
+        }
 
         float newX = targetPoint.getX();
         float newY = targetPoint.getY();
@@ -34,7 +53,7 @@ public class AcMovePoint extends Statement {
 
         battery.setCoordinate(targetPoint);
 
-        battery.moveUsage(currentToNew, angle);
+        battery.moveUsage(currentToNew, angle, timeNumber, speedNumber);
     }
 }
 
