@@ -15,12 +15,6 @@ public class AcDescendGround extends Statement {
         this.speed = speed;
     }
 
-    //For no time and speed
-    public AcDescendGround(Battery battery) {
-        super(battery);
-        time = null;
-        speed = null;
-    }
 
     @Override
     public void execute() {

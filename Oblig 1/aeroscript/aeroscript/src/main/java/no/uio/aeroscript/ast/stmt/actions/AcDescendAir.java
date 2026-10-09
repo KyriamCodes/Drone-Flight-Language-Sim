@@ -9,20 +9,12 @@ public class AcDescendAir extends Statement {
     protected Node time;
     protected Node speed;
 
-    //For time and speed inputs:
+
     public AcDescendAir(Battery battery, Node distance, Node time, Node speed) {
         super(battery);
         this.distance = distance;
         this.time = time;
         this.speed = speed;
-    }
-
-    //For no time and speed
-    public AcDescendAir(Battery drone, Node distance) {
-        super(drone);
-        this.distance = distance;
-        time = null;
-        speed = null;
     }
 
     @Override

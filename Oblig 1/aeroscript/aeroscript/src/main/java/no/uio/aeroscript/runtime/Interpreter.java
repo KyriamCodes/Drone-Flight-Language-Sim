@@ -19,6 +19,9 @@ import java.util.List;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery = new Battery();
+    Node time;
+    Node speed;
+
 
 
     @Override
@@ -56,6 +59,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
         if(ctx != null) {
+            time = visitExpression(ctx.time);
+            speed = visitExpression(ctx.speed);
 
             if (ctx.acDock() != null) {
                 return visitAcDock(ctx.acDock());
@@ -90,7 +95,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
-        return new AcAscend(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
+        return new AcAscend(battery, visitExpression(ctx.expression()), time, speed);
     }
 
 
@@ -112,10 +117,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
-        if (visitExpression(ctx.expression()) != null) {         //don't  know how i will differentiate the different functions
-            return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
+        if (ctx.expression() == null) {         //don't  know how i will differentiate the different functions
+            return new AcDescendGround(battery, time, speed);
         }
-        return new AcDescendAir(battery, visitExpression(ctx.expression()), visitExpression(ctx.expression()), visitExpression(ctx.expression()));
+        return new AcDescendAir(battery, visitExpression(ctx.expression()), time, speed);
     }
 
     @Override
