@@ -105,10 +105,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
-            return new AcMovePoint(battery, (PointNode) visitExpression(ctx.expression()), time, speed);
+            return new AcMovePoint(battery, visitPoint(ctx.point()), time, speed);
 
         }
-
 
         return new AcMoveDistance(battery, visitExpression(ctx.expression()), time, speed);
     }
@@ -151,10 +150,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             Node left = visitExpression(ctx.expression(0));
             Node right = visitExpression(ctx.expression(1));
 
-            if((left instanceof PointNode) || right instanceof PointNode){
-                return new PointNode(((String) visitOp(ctx.op())),left, right);
-
-            }else {return new OperationNode(((String) visitOp(ctx.op())), left, right);}
+            return new OperationNode(((String) visitOp(ctx.op())), left, right);
         }   //turns the operator into a string and sends that into operation node
 
 
@@ -164,7 +160,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         if (ctx.point() != null) {
-            return new PointNode(visitPoint(ctx.point()));
+            return visitPoint(ctx.point());
         }
 
         if (ctx.NUMBER() != null) {
@@ -224,10 +220,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Point visitPoint(AeroScriptParser.PointContext ctx){
+    public PointNode visitPoint(AeroScriptParser.PointContext ctx){
         Node left = visitExpression(ctx.expression(0));
         Node right = visitExpression(ctx.expression(1));
-        return new Point(left.asNumber(left), right.asNumber(right));
+        return new PointNode(left, right);
 
 
     }

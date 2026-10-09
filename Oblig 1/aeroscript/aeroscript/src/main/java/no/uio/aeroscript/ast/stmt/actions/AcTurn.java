@@ -30,6 +30,9 @@ public class AcTurn extends Statement {
 
     @Override
     public void execute() {
+        if (angle > 0){leftOrRight = "Left";}
+        else if (angle < 0){leftOrRight = "Right";}
+
         System.out.println("Turning the drone " + Math.abs(angle) + " degrees "
                 + leftOrRight);
         
