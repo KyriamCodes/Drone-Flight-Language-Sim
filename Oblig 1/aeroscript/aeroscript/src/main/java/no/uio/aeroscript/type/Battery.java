@@ -6,10 +6,10 @@ public class Battery {
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
     protected float lookingTowards = 0;
-
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
     //everything used will start off with default values which we can manually change if needed (rare tho)
+
 
     //get- and set-functions:
     public float getBatteryLevel() {
@@ -20,21 +20,14 @@ public class Battery {
         if (newLevel > 100 || newLevel < 0) {
             throw new IndexOutOfBoundsException("Battery level can not be above 100% or less than 0: " + newLevel);
         }
-
         batteryLevel = newLevel;
     }
 
-    public float getAltitude() {
-        return altitude;
-    }
+    public float getAltitude() {return altitude;}
 
-    public float getTravelledDistance() {
-        return travelledDistance;
-    }
+    public float getTravelledDistance() {return travelledDistance;}
 
-    public Point getCoordinate() {
-        return currentPoint;
-    }
+    public Point getCoordinate() {return currentPoint;}
 
     public void setCoordinate(Point newPoint) {currentPoint = newPoint;}
 
@@ -51,21 +44,7 @@ public class Battery {
         }
         //when warning triggers, the battery percentage will print twice.
         //i think this is ok to REALLY warn the user like "hey.... charge yo shi"
-
         System.out.println(this);   //prints the overridden battery level for each call
-    }
-
-
-    public void dockUsage() {
-        depleteBattery(altitude);
-        travelledDistance += altitude;
-
-        //resets the variables for the next trip:
-        batteryLevel = 100;
-        altitude = 0;
-        travelledDistance = 0;
-
-        //Position gets reset to (0,0) in ActionNode
     }
 
 
