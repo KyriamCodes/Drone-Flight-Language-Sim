@@ -5,6 +5,7 @@ import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.runtime.Interpreter;
+import no.uio.aeroscript.type.Battery;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import java.io.*;
@@ -28,7 +29,7 @@ public class Main {
             AeroScriptParser parser = new AeroScriptParser(tokens);
             AeroScriptParser.ProgramContext programContext = parser.program();
 
-            Interpreter interpreter = new Interpreter();
+            Interpreter interpreter = new Interpreter(new Battery());
             ProgramNode program = interpreter.visitProgram(programContext);
             program.validate();
 
