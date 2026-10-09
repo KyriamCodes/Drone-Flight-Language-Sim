@@ -125,7 +125,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcDock(AeroScriptParser.AcDockContext ctx) {
-        return new AcDock(battery);
+        return new AcDock(battery, time, speed);
     }
 
 
