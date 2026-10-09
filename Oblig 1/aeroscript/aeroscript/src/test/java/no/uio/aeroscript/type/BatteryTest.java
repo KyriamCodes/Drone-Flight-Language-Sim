@@ -80,7 +80,7 @@ class BatteryTest {
 
         assertEquals(90, battery.getAltitude());
 
-        battery.descendToGround();
+        battery.descendToGround(0, 0);
         assertEquals(0, battery.getAltitude());
         assertEquals(200, battery.getTravelledDistance());
     }

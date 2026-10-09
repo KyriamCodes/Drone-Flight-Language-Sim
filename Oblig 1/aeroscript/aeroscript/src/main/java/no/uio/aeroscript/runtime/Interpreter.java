@@ -102,11 +102,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
-            return new AcMovePoint(battery, (Point) visitPoint(ctx.point()));
+            return new AcMovePoint(battery, (PointNode) visitExpression(ctx.expression()), time, speed);
+
         }
 
 
-        return new AcMoveDistance(battery, visitExpression(ctx.expression()));
+        return new AcMoveDistance(battery, visitExpression(ctx.expression()), time, speed);
     }
 
 
@@ -125,7 +126,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcDock(AeroScriptParser.AcDockContext ctx) {
-        return new AcDock(battery);
+        return new AcDock(battery, time, speed);
     }
 
 
