@@ -18,10 +18,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
-    Battery battery = new Battery();
-    Node time;
-    Node speed;
+    Battery battery;
+    Node time = null;
+    Node speed = null;
 
+    public Interpreter(Battery battery){
+        this.battery = battery;
+    }
 
 
     @Override
@@ -59,8 +62,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
         if(ctx != null) {
-            time = visitExpression(ctx.time);
-            speed = visitExpression(ctx.speed);
+            if(ctx.time != null){time = visitExpression(ctx.time);}
+            if(ctx.speed != null){speed = visitExpression(ctx.speed);}
 
             if (ctx.acDock() != null) {
                 return visitAcDock(ctx.acDock());
@@ -118,7 +121,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcDecend(AeroScriptParser.AcDecendContext ctx) {
-        if (ctx.expression() == null) {         //don't  know how i will differentiate the different functions
+        if (ctx.expression() == null) {
             return new AcDescendGround(battery, time, speed);
         }
         return new AcDescendAir(battery, visitExpression(ctx.expression()), time, speed);
