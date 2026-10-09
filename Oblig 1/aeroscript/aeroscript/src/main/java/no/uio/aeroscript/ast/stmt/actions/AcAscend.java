@@ -18,10 +18,11 @@ public class AcAscend extends Statement {
 
     @Override
     public void execute() {
-        System.out.println("Ascending drone ...");
-
         //turns the nodes into numbers they can read
         float distanceNumber = distance.asNumber(distance.evaluate());
+
+        System.out.println("Ascending drone by " + distanceNumber);
+
         float timeNumber = 0;
         float speedNumber = 0;
 

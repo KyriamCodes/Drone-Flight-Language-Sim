@@ -22,11 +22,12 @@ public class AcMoveDistance extends Statement {
 
     @Override
     public void execute() {
-        System.out.println("Moving drone...");
-
         float distanceNumber = distance.asNumber(distance.evaluate());
         float timeNumber = 0;
         float speedNumber = 0;
+
+        System.out.println("Moving drone by " + distanceNumber);
+
 
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());
@@ -36,7 +37,7 @@ public class AcMoveDistance extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
-        battery.descendInAir(distanceNumber, timeNumber, speedNumber);
+        battery.moveUsage(distanceNumber, timeNumber, speedNumber);
 
     }
 }

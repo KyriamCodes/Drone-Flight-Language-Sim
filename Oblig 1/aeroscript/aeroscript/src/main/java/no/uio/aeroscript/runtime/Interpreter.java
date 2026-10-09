@@ -109,7 +109,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         }
 
-
         return new AcMoveDistance(battery, visitExpression(ctx.expression()), time, speed);
     }
 

@@ -47,7 +47,7 @@ public class Battery {
         }
         //when warning triggers, the battery percentage will print twice.
         //i think this is ok to REALLY warn the user like "hey.... charge yo shi"
-        System.out.println(this);   //prints the overridden battery level for each call
+
     }
 
 
@@ -55,19 +55,22 @@ public class Battery {
         float usage = (float) (altitude + (time * 0.1) + speed);
 
         depleteBattery(usage);
-        
+
         //resets the variables for the next trip:
         batteryLevel = 100;
         altitude = 0;
         travelledDistance = 0;
+
+
     }
 
     //if distance given, and not a point
     public void moveUsage(float distance, float time, float speed) {
         float usage = (float) ((distance * 0.5) + (time * 0.1) + speed);
 
-        depleteBattery(usage);
         travelledDistance += Math.abs(distance);
+
+        depleteBattery(usage);
     }
 
 
@@ -92,7 +95,7 @@ public class Battery {
 
     public void turnUsage(float angle) {
         float usage = (float) ((angle * 0.3));
-        lookingTowards += angle;
+        lookingTowards += Math.abs(angle);
         lookingTowards %= 360;
         depleteBattery(usage);
     }
@@ -111,10 +114,11 @@ public class Battery {
 
     public void descendToGround(float time, float speed) {
         float usage = (float) ((altitude * 0.2) + (time * 0.1) + speed);
-        depleteBattery(usage);
 
         travelledDistance += altitude; //we go from the height to 0, adds this to keep track
         altitude = 0;    //goes to the ground, the alt resets because we are on ground
+
+        depleteBattery(usage);
     }
 
 
@@ -122,10 +126,11 @@ public class Battery {
     public void descendInAir(float distance, float time, float speed) {
         float usage = (float) ((distance * 0.2) + (time * 0.1) + speed);
 
+        travelledDistance += distance;
+        altitude -= Math.abs(distance);
+
         depleteBattery(usage);
 
-        travelledDistance += distance; //we go from the height to 0, adds this to keep track
-        altitude -= distance;
     }
 
 

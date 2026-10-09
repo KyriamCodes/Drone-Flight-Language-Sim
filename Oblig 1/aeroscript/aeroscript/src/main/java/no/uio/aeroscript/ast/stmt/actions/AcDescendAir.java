@@ -19,11 +19,12 @@ public class AcDescendAir extends Statement {
 
     @Override
     public void execute() {
-        System.out.println("Descending ....");
         //turns the nodes into numbers they can read
         float distanceNumber = distance.asNumber(distance.evaluate());
         float timeNumber = 0;
         float speedNumber = 0;
+
+        System.out.println("Descending by " + distanceNumber);
 
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());
