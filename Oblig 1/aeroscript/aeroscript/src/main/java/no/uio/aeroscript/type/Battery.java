@@ -71,29 +71,13 @@ public class Battery {
     }
 
 
-    public void moveUsage(float distance) {
-        float usage = (float) ((distance * 0.5));
-
-        depleteBattery(usage);
-        travelledDistance += Math.abs(distance);
-    }
-
-
-    public void moveUsage(float distance, float angle) {
-        float usage = (float) ((distance * 0.5));
+    //For point movement
+    public void moveUsage(float distance, float angle, float time, float speed) {
+        float usage = (float) ((distance * 0.7) + (time * 0.1) + speed);
 
         lookingTowards += angle;
         travelledDistance += Math.abs(distance);
         depleteBattery(usage);
-
-
-    }
-
-
-
-    //move with point
-    public void moveUsage(Point point, float time, float speed) {
-
     }
 
 
