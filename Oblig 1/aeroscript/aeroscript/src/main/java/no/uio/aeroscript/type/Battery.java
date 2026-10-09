@@ -130,14 +130,6 @@ public class Battery {
         altitude = 0;    //goes to the ground, the alt resets because we are on ground
     }
 
-    public void descendToGround() {
-        float usage = (float) ((altitude * 0.2));
-        depleteBattery(usage);
-
-        travelledDistance += altitude; //we go from the height to 0, adds this to keep track
-        altitude = 0;    //goes to the ground, the alt resets because we are on ground
-    }
-
 
     //we will (at some point) allow people to descend to heights lower than when they started
     public void descendInAir(float distance, float time, float speed) {
