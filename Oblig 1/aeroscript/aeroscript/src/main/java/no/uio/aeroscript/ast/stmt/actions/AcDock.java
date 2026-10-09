@@ -10,7 +10,7 @@ public class AcDock extends Statement {
 
     @Override
     public void execute() {
-        System.out.println("Docking Drone ....\n");
+        System.out.println("Docking Drone ....");
         battery.dockUsage();
     }
 }
