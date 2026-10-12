@@ -61,7 +61,14 @@ STARTSIGN: '->';
 execution: STARTSIGN? ID LCURL (statement*)
  RCURL (STARTSIGN ID)?;
 
-statement: action;
+statement: action
+| reaction;
+
+reaction: 'on' event STARTSIGN ID;
+
+event: 'obstacle'
+| 'low' 'battery'
+| 'message' LSQUARE ID RSQUARE;
 
 action:  (acDock | acMove | acTurn | acAscend | acDecend)
 ('for' time = expression 'seconds'
