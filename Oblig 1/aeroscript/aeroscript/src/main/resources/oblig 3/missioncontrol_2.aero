@@ -1,0 +1,16 @@
+-> MissionControl {
+  on message [launch] -> TakeOffLand
+}
+
+ScanAreaUntilOutOfBattery {
+  move to point (random [1, 100], random [1, 100]) at speed random [10, 50]
+  on low battery -> EmergencyLanding
+  on obstacle -> EmergencyLanding
+} -> ScanAreaUntilOutOfBattery
+
+TakeOffLand {
+  ascend by 20
+  move to point (50, 50)
+} -> ScanAreaUntilOutOfBattery
+
+EmergencyLanding { descend to ground }
