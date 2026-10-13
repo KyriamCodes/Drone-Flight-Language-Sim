@@ -33,7 +33,7 @@ public class AcTurn extends Statement {
         if (angle > 0){leftOrRight = "Left";}
         else if (angle < 0){leftOrRight = "Right";}
 
-        System.out.println("Turning the drone " + Math.abs(angle) + " degrees "
+        System.out.println("Turning the drone " + Math.abs(angle) + " degrees..."
                 + leftOrRight);
         
         battery.turnUsage(angle, time, speed);

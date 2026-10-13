@@ -18,7 +18,7 @@ public class AcDescendGround extends Statement {
 
     @Override
     public void execute() {
-        System.out.println("Descending to ground");
+        System.out.println("Descending to ground" + " meters...");
         float timeNumber = 0;
         float speedNumber = 0;
 
