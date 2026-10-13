@@ -21,7 +21,7 @@ public class AcAscend extends Statement {
         //turns the nodes into numbers they can read
         float distanceNumber = distance.asNumber(distance.evaluate());
 
-        System.out.println("Ascending drone by " + distanceNumber);
+        System.out.println("Ascending drone by " + distanceNumber + " meters...");
 
         float timeNumber = 0;
         float speedNumber = 0;

@@ -52,7 +52,7 @@ public class AcMovePoint extends Statement {
 
 
         battery.setCoordinate(targetPoint);
-        System.out.println("Moving drone pointwise " + currentToNew);
+        System.out.println("Moving drone pointwise " + currentToNew + " meters...");
 
 
         battery.moveUsage(currentToNew, angle, timeNumber, speedNumber);

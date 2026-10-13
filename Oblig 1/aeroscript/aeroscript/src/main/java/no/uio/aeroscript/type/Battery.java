@@ -137,11 +137,12 @@ public class Battery {
 
     @Override
     public String toString() {
-        return "Current altitute: " + altitude +"m\n" +
+        return "------------------------------------------------------------------------------------\n" +
+                "Current altitute: " + altitude +"m\n" +
                 "Distance traveled: " + Float.toString((float) Math.round(travelledDistance
                 * 100) /100) + "m\n" +
                 "Current battery level: " + batteryLevel + "%\n" +
                 "Current position: " + currentPoint.toString() + "\n"
-                ;
+                + "------------------------------------------------------------------------------------\n";
     }
 }

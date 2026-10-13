@@ -24,7 +24,7 @@ public class AcDescendAir extends Statement {
         float timeNumber = 0;
         float speedNumber = 0;
 
-        System.out.println("Descending by " + distanceNumber);
+        System.out.println("Descending by " + distanceNumber + " meters...");
 
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());

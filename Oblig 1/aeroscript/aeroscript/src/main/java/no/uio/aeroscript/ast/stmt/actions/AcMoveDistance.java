@@ -26,7 +26,7 @@ public class AcMoveDistance extends Statement {
         float timeNumber = 0;
         float speedNumber = 0;
 
-        System.out.println("Moving drone by " + distanceNumber);
+        System.out.println("Moving drone by " + distanceNumber + " meters...");
 
 
         if (time != null) {
