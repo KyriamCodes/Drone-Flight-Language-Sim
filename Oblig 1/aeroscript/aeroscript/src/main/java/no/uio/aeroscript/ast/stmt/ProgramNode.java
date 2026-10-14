@@ -4,28 +4,28 @@ import java.util.HashMap;
 import java.util.List;
 
 public class ProgramNode {
-    private HashMap<String, ExecutionNode> executionTable = new HashMap<>();
-    private final List<ExecutionNode> executions;
+    private HashMap<String, Execution> executionTable = new HashMap<>();
+    private final List<Execution> executions;
 
-    public ProgramNode(List<ExecutionNode> executions) {
+    public ProgramNode(List<Execution> executions) {
         this.executions = executions;
-        for (ExecutionNode e : executions) executionTable.put(e.getId(), e);
+        for (Execution e : executions) executionTable.put(e.getId(), e);
     }
 
-    public List<ExecutionNode> getExecutions() {
+    public List<Execution> getExecutions() {
         return executions;
     }
 
     public void validate() {
-        for (ExecutionNode e : executions) {
+        for (Execution e : executions) {
             if (e.getNextId() != null && !executionTable.containsKey(e.getNextId()))
                 throw new IllegalStateException("Unkown next execution: " + e.getNextId());
         }
     }
 
     public void execute() {
-        ExecutionNode current = executions.stream()
-                .filter(ExecutionNode::isStart).findFirst()
+        Execution current = executions.stream()
+                .filter(Execution::isStart).findFirst()
                 .orElse(executions.getFirst());
         while (current != null) {
             current.execute();

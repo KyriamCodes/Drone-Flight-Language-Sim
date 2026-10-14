@@ -1,14 +1,14 @@
 package no.uio.aeroscript.type;
 
 public class Battery {
-    protected float batteryLevel = 100; //starts fully charges with 100%
+    //defines the start variables.
+    //did not make a constructor for this class as we see no point in having it
+    //everything used will start off with default values which we can manually change if needed (rare tho)
+    protected float batteryLevel = 100;
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
     protected float lookingTowards = 0;
-    //defines the start variables.
-    //did not make a constructor for this class as we see no point in having it
-    //everything used will start off with default values which we can manually change if needed (rare tho)
 
 
     //get- and set-functions:
@@ -91,15 +91,6 @@ public class Battery {
         lookingTowards %= 360;
         depleteBattery(usage);
     }
-
-
-    public void turnUsage(float angle) {
-        float usage = (float) ((angle * 0.3));
-        lookingTowards += Math.abs(angle);
-        lookingTowards %= 360;
-        depleteBattery(usage);
-    }
-
 
 
     public void ascendUsage(float distance, float time, float speed) {

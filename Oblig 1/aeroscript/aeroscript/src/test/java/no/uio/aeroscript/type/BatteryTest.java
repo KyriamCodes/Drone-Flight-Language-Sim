@@ -60,7 +60,7 @@ class BatteryTest {
 
     @Test
     void turnUsageReducesBatteryLevel() {
-        battery.turnUsage(10);
+        battery.turnUsage(10, 0, 0);
 
         assertEquals(97, battery.getBatteryLevel());
     }
