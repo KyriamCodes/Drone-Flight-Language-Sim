@@ -1,14 +1,14 @@
 package no.uio.aeroscript.type;
 
 public class Battery {
-    protected float batteryLevel = 100; //starts fully charges with 100%
+    //defines the start variables.
+    //did not make a constructor for this class as we see no point in having it
+    //everything used will start off with default values which we can manually change if needed (rare tho)
+    protected float batteryLevel = 100;
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
     protected float lookingTowards = 0;
-    //defines the start variables.
-    //did not make a constructor for this class as we see no point in having it
-    //everything used will start off with default values which we can manually change if needed (rare tho)
 
 
     //get- and set-functions:
@@ -41,6 +41,8 @@ public class Battery {
         else if (batteryLevel <= 20) {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
             System.out.println(this);
+
+            lowBatteryWarning();
         }
         else {
             System.out.println(this);
@@ -66,6 +68,9 @@ public class Battery {
 
     //if distance given, and not a point
     public void moveUsage(float distance, float time, float speed) {
+//        if (interrupted) {
+//            obstacleWarning;
+//        }
         float usage = (float) ((distance * 0.5) + (time * 0.1) + speed);
 
         travelledDistance += Math.abs(distance);
@@ -76,6 +81,10 @@ public class Battery {
 
     //For point movement
     public void moveUsage(float distance, float angle, float time, float speed) {
+//        if (interrupted) {
+//            obstacleWarning;
+//        }
+
         float usage = (float) ((distance * 0.7) + (time * 0.1) + speed);
 
         lookingTowards += angle;
@@ -93,15 +102,6 @@ public class Battery {
     }
 
 
-    public void turnUsage(float angle) {
-        float usage = (float) ((angle * 0.3));
-        lookingTowards += Math.abs(angle);
-        lookingTowards %= 360;
-        depleteBattery(usage);
-    }
-
-
-
     public void ascendUsage(float distance, float time, float speed) {
         altitude += distance; //adds the distance traveled to altitude
         travelledDistance += distance;
@@ -113,6 +113,10 @@ public class Battery {
 
 
     public void descendToGround(float time, float speed) {
+        //        if (interrupted) {
+//            obstacleWarning;
+//        }
+
         float usage = (float) ((altitude * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += altitude; //we go from the height to 0, adds this to keep track
@@ -124,6 +128,10 @@ public class Battery {
 
     //we will (at some point) allow people to descend to heights lower than when they started
     public void descendInAir(float distance, float time, float speed) {
+        //        if (interrupted) {
+//            obstacleWarning;
+//        }
+
         float usage = (float) ((distance * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += distance;
@@ -131,6 +139,17 @@ public class Battery {
 
         depleteBattery(usage);
 
+    }
+
+
+    public Object lowBatteryWarning() {
+        //todo
+        return null;
+    }
+
+    public Object obstacleWarning() {
+        //todo
+        return null;
     }
 
 

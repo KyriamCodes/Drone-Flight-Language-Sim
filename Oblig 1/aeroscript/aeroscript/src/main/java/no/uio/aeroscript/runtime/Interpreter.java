@@ -7,12 +7,11 @@ import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.expr.*;
-import no.uio.aeroscript.ast.stmt.ExecutionNode;
+import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.ast.stmt.actions.*;
 import no.uio.aeroscript.type.Battery;
-import no.uio.aeroscript.type.Point;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,10 +28,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
-        List<ExecutionNode> executions = new ArrayList<>();
+        List<Execution> executions = new ArrayList<>();
 
         for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
-            ExecutionNode execution = visitExecution(executionContext);
+            Execution execution = visitExecution(executionContext);
             executions.add(execution);
         }
 
@@ -40,12 +39,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public ExecutionNode visitExecution(AeroScriptParser.ExecutionContext ctx) {
+    public Execution visitExecution(AeroScriptParser.ExecutionContext ctx) {
         String id = ctx.ID(0).getText();
         String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
         boolean start = ctx.getChild(0).getText().equals("->");
 
-        ExecutionNode node = new ExecutionNode(id, nextId, start);
+        Execution node = new Execution(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
             Statement statement = visitStatement(statementContext);
             node.addStatement(statement);

@@ -3,13 +3,13 @@ package no.uio.aeroscript.ast.stmt;
 import java.util.List;
 import java.util.ArrayList;
 
-public class ExecutionNode {
+public class Execution {
     private final String id;
     private final String nextId;
     private final List<Statement> statements;
     private final boolean start;
 
-    public ExecutionNode(String id, String nextId, boolean start) {
+    public Execution(String id, String nextId, boolean start) {
         this.id = id;
         this.nextId = nextId;
         this.statements = new ArrayList<Statement>();
