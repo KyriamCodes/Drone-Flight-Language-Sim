@@ -1,6 +1,5 @@
 -> MissionControl {
-  on message [launch] -> TakeOffLand
-}
+} -> TakeOffLand
 
 TakeOffLand {
   ascend by 20
