@@ -8,15 +8,14 @@ public class Execution {
     private final String nextId;
     private final List<Statement> statements;
     private final boolean start;
-    private final boolean on;
 
 
-    public Execution(String id, String nextId, boolean start, boolean on) {
+    public Execution(String id, String nextId, boolean start) {
         this.id = id;
         this.nextId = nextId;
+
         this.statements = new ArrayList<Statement>();
         this.start = start;
-        this.on = on;
     }
 
     public void addStatement(Statement statement) {
@@ -42,11 +41,8 @@ public class Execution {
 
     public void execute(){
         for (Statement statement : statements) {
-            if(on){
-                //Call eventlistner?
-                //eventlistner checks what type of thing it is?
-                System.out.println("\nAN EVENT SHOULD HAPPEN! \n");
-            }else{statement.execute();}
+            System.out.println("\nAN EVENT SHOULD HAPPEN! \n");
+            statement.execute();
         }
     }
 
