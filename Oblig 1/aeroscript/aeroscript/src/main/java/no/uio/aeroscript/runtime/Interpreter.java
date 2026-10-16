@@ -2,6 +2,7 @@ package no.uio.aeroscript.runtime;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.expr.OperationNode;
@@ -14,12 +15,14 @@ import no.uio.aeroscript.ast.stmt.actions.*;
 import no.uio.aeroscript.type.Battery;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
     Node time = null;
     Node speed = null;
+    protected HashMap<EventType, AeroScriptParser.ProgramContext> reactionList = new HashMap<>();
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -48,6 +51,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         Execution exec = new Execution(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
+            //reactionList.clear();       clears the reactions-list for when we need it
             Statement statement = visitStatement(statementContext);
             exec.addStatement(statement);
         }
@@ -71,9 +75,20 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
-        if(ctx != null) {
-    //TODO
+        if (ctx != null) {
+            //TODO
         }
+
+        /*
+        Idea: gets the different reactions that we have stored and we check if we have a reaction for this specific action
+        if not, we throw an error like this. for each action, we reset the holder-map to only have the relevant ones.
+        try {
+            if (reactionList.containsKey(EventType.LOW_BATTERY) {
+                return null
+        } catch {
+            exception
+            }
+         */
 
         throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
@@ -81,8 +96,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Statement visitEvent(AeroScriptParser.EventContext ctx){
-
+    public Statement visitEvent(AeroScriptParser.EventContext ctx) {
 
 
         throw new IllegalArgumentException("\nFound no matching eventCTX.\n" +
@@ -94,9 +108,13 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     //Actions:
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
-        if(ctx != null) {
-            if(ctx.time != null){time = visitExpression(ctx.time);}
-            if(ctx.speed != null){speed = visitExpression(ctx.speed);}
+        if (ctx != null) {
+            if (ctx.time != null) {
+                time = visitExpression(ctx.time);
+            }
+            if (ctx.speed != null) {
+                speed = visitExpression(ctx.speed);
+            }
 
             if (ctx.acDock() != null) {
                 return visitAcDock(ctx.acDock());
@@ -139,7 +157,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Statement visitAcMove(AeroScriptParser.AcMoveContext ctx) {
         if (ctx.point() != null) {
             return new AcMovePoint(battery, visitPoint(ctx.point()), time, speed);
-
         }
 
         return new AcMoveDistance(battery, visitExpression(ctx.expression()), time, speed);
@@ -165,7 +182,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
 
-
     //Expressions:
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
@@ -173,7 +189,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             return (Node) visitRange(ctx.range());
         }
 
-        if (ctx.NEG() != null){
+        if (ctx.NEG() != null) {
             return new OperationNode("NEG",
                     visitExpression(ctx.expression(0)));
         }
@@ -207,12 +223,22 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitOp(AeroScriptParser.OpContext ctx){
-        if(ctx.PLUS() != null){return "PLUS";}
-        if(ctx.MINUS() != null){return "MINUS";}
-        if(ctx.TIMES() != null){return "TIMES";}
-        if(ctx.DIVIDE() != null){return "DIVIDE";}
-        if(ctx.MODULO() != null){return "MODULO";}
+    public Object visitOp(AeroScriptParser.OpContext ctx) {
+        if (ctx.PLUS() != null) {
+            return "PLUS";
+        }
+        if (ctx.MINUS() != null) {
+            return "MINUS";
+        }
+        if (ctx.TIMES() != null) {
+            return "TIMES";
+        }
+        if (ctx.DIVIDE() != null) {
+            return "DIVIDE";
+        }
+        if (ctx.MODULO() != null) {
+            return "MODULO";
+        }
 
         //if we get an operator that is not valid
         throw new IllegalArgumentException("\nFound no matching expression.\n" +
@@ -221,9 +247,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitRange(AeroScriptParser.RangeContext ctx){
+    public Object visitRange(AeroScriptParser.RangeContext ctx) {
         //For no range provided into random
-        if (ctx == null){
+        if (ctx == null) {
             System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
 
             return new RangeNode();
@@ -253,7 +279,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public PointNode visitPoint(AeroScriptParser.PointContext ctx){
+    public PointNode visitPoint(AeroScriptParser.PointContext ctx) {
         Node left = visitExpression(ctx.expression(0));
         Node right = visitExpression(ctx.expression(1));
         return new PointNode(left, right);

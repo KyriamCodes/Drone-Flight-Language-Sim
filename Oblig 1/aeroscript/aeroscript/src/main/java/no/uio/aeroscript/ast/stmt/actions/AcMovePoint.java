@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.stmt.Statement;
@@ -22,7 +23,7 @@ public class AcMovePoint extends Statement {
     }
 
     @Override
-    public void execute() {
+    public EventType execute() {
 
         Point targetPoint = (Point) targetPointNode.evaluate();
         float timeNumber = 0;
@@ -55,8 +56,7 @@ public class AcMovePoint extends Statement {
         System.out.println("Moving drone pointwise " + currentToNew + " meters...");
 
 
-        battery.moveUsage(currentToNew, angle, timeNumber, speedNumber);
-
+        return battery.moveUsage(currentToNew, angle, timeNumber, speedNumber);
     }
 }
 

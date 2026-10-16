@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -17,7 +18,7 @@ public class AcAscend extends Statement {
     }
 
     @Override
-    public void execute() {
+    public EventType execute() {
         //turns the nodes into numbers they can read
         float distanceNumber = distance.asNumber(distance.evaluate());
 
@@ -34,6 +35,6 @@ public class AcAscend extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
-        battery.ascendUsage(distanceNumber, timeNumber, speedNumber);
+        return battery.ascendUsage(distanceNumber, timeNumber, speedNumber);
     }
 }
