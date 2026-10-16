@@ -38,6 +38,10 @@ public class Execution {
         return start;
     }
 
+    public String receiveMessage(String param){
+        //TODO
+        return null;
+    }
 
     public void execute(){
         for (Statement statement : statements) {

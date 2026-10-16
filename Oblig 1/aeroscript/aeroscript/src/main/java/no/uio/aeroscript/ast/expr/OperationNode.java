@@ -1,6 +1,4 @@
 package no.uio.aeroscript.ast.expr;
-import no.uio.aeroscript.type.Range;
-
 
 public class OperationNode extends Node {
     private final String OPERATION;
