@@ -21,7 +21,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Node time = null;
     Node speed = null;
 
-    public Interpreter(Battery battery){
+    public Interpreter(Battery battery) {
         this.battery = battery;
     }
 
@@ -42,22 +42,44 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Execution visitExecution(AeroScriptParser.ExecutionContext ctx) {
         String id = ctx.ID(0).getText();
         String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
-        boolean start = ctx.getChild(0).getText().equals("->");
 
-        Execution node = new Execution(id, nextId, start);
+
+        boolean start = ctx.getChild(0).getText().equals("->");
+        boolean on = (ctx.statement().reaction());
+
+        Execution exec = new Execution(id, nextId, start, on);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
             Statement statement = visitStatement(statementContext);
-            node.addStatement(statement);
+            exec.addStatement(statement);
         }
 
-        return node;
+        return exec;
     }
 
     @Override
     public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
-        return visitAction(ctx.action());
+        if (ctx.reaction() != null) {
+            return visitReaction(ctx.reaction());
+        } else if (ctx.reaction() != null) {
+            return visitAction(ctx.action());
+        }
+        throw new IllegalArgumentException("\nFound no matching statementCTX.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java'  visitStatement()\n");
     }
 
+    @Override
+    public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
+        if(ctx != null) {
+    //TODO
+        }
+
+        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
+    }
+
+    //Actions:
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
         if(ctx != null) {
@@ -132,7 +154,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
 
-    //oblig 1 interpreter
+    //Expressions:
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
         if (ctx.RANDOM() != null) {

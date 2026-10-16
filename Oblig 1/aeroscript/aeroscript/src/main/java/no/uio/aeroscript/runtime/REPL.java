@@ -114,7 +114,7 @@ public class REPL {
         commands.put("message", new Command("message", this, (param) -> {
             Runnable listener = listeners.get(param);
             if (listener != null) {
-                this.initialExecution.receiveMessage(param);
+//TODO:                this.initialExecution.receiveMessage(param);
             } else {
                 printRepl("No listener for message: " + param);
             }
