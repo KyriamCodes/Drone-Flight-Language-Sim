@@ -45,9 +45,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
 
         boolean start = ctx.getChild(0).getText().equals("->");
-        boolean on = (ctx.statement().reaction());
 
-        Execution exec = new Execution(id, nextId, start, on);
+        Execution exec = new Execution(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
             Statement statement = visitStatement(statementContext);
             exec.addStatement(statement);
@@ -60,9 +59,11 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
-        } else if (ctx.reaction() != null) {
+        }
+        if (ctx.action() != null) {
             return visitAction(ctx.action());
         }
+
         throw new IllegalArgumentException("\nFound no matching statementCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitStatement()\n");
@@ -78,6 +79,17 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
     }
+
+    @Override
+    public Statement visitEvent(AeroScriptParser.EventContext ctx){
+
+
+
+        throw new IllegalArgumentException("\nFound no matching eventCTX.\n" +
+                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                ctx.getText() + "\nError in: 'Interpreter.java'  visitEvent()\n");
+    }
+
 
     //Actions:
     @Override
