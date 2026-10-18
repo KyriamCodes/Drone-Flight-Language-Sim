@@ -42,9 +42,10 @@ public class Execution {
     }
 
     public void receiveMessage(String param) {
-        if (messageKeyword.equals(param)) {
+        if (param != null) {
             // fakk 
             // hvordan får jeg den til å gå til nextId og begynne å kjøre?
+            messageKeyword = param;
         }
         else {
             throw new IllegalArgumentException(
