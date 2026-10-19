@@ -21,7 +21,7 @@ public class Main {
 //        }
 
         //String filePath = args[0];
-        String filePath = "src/main/resources/oblig 3/missioncontrol_1.aero";
+        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
         try {
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
