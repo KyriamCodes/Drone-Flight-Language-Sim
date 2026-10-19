@@ -42,7 +42,7 @@ public class Execution {
     }
 
     public void receiveMessage(String param) {
-        if (messageKeyword.equals(param) {
+        if (messageKeyword.equals(param)) {
             // fakk 
             // hvordan får jeg den til å gå til nextId og begynne å kjøre?
         }
