@@ -1,5 +1,5 @@
 -> MissionControl {
-}
+} -> TakeOffLand
 
 TakeOffLand {
   ascend by 20
