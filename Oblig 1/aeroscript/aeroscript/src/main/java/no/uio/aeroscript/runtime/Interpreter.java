@@ -79,17 +79,15 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             //TODO
         }
 
-        /*
-        Idea: gets the different reactions that we have stored and we check if we have a reaction for this specific action
-        if not, we throw an error like this. for each action, we reset the holder-map to only have the relevant ones.
         try {
-            if (reactionList.containsKey(EventType.LOW_BATTERY) {
-                return null
-        } catch {
-            exception
+            if (reactionList.containsKey(EventType.LOW_BATTERY)) {
+                //todo
             }
-         */
+        } catch (Exception e) {
+            throw new IllegalArgumentException();
+        }
 
+        //move the code below over to the catch-block?
         throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
@@ -97,8 +95,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx) {
-
-
+        //todo
         throw new IllegalArgumentException("\nFound no matching eventCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitEvent()\n");
