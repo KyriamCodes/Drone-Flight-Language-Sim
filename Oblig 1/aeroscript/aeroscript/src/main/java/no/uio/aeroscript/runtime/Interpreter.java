@@ -15,6 +15,7 @@ import no.uio.aeroscript.type.Battery;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
@@ -83,6 +84,19 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){
 
+        if(Objects.equals(ctx.getText(), "obstacle")){
+            //TODO visits event obstacle
+        }
+
+        if(Objects.equals(ctx.getText(), "lowbattery")){
+            //TODO visits event low battery
+
+        }
+
+        if(ctx.getText().contains("message")){
+            //TODO visits event message
+
+        }
 
 
         throw new IllegalArgumentException("\nFound no matching eventCTX.\n" +
