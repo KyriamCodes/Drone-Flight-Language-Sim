@@ -1,5 +1,4 @@
 -> MissionControl {
-  on message [launch] -> TakeOffLand
 }
 
 TakeOffLand {
