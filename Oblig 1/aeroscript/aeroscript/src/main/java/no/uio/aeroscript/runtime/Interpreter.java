@@ -23,7 +23,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     protected Battery battery;
     protected Node time = null;
     protected Node speed = null;
-    protected HashMap<EventType, AeroScriptParser.ExecutionContext> reactionList = new HashMap<>();
+    protected HashMap<EventType, AeroScriptParser.StatementContext> reactionList = new HashMap<>();
+    //todo: figure out what kind of AeroScriptParser we need in reactionList
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -77,13 +78,25 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
+        EventType event;
+        String message;
+
+
+        if (ctx.getText().contains("low battery")) {
+            event = EventType.LOW_BATTERY;
+        } else if (ctx.getText().contains("obstacle")) {
+            event = EventType.OBSTACLE;
+        } else if (ctx.getText().contains("message [")) {
+            event = EventType.MESSAGE;
+            message = ctx.event().ID().getText();
+        }
+
         if (ctx != null) {
             //TODO
         }
 
         //find a way to check the statement to check if this corresponds
         if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-            visitExecution(reactionList.get(EventType.LOW_BATTERY));
             //todo
         } else if (reactionList.containsKey(EventType.OBSTACLE)) {
             //todo
@@ -99,17 +112,21 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){
+        //how I understand it: we visit the statement and checks if it contains a "on x", and save the ctx for later use
 
         if(Objects.equals(ctx.getText(), "obstacle")){
+            reactionList.put(EventType.OBSTACLE, null);
             //TODO visits event obstacle
         }
 
-        if(Objects.equals(ctx.getText(), "lowbattery")){
+        if(Objects.equals(ctx.getText(), "low battery")){
+            reactionList.put(EventType.LOW_BATTERY, null);
             //TODO visits event low battery
 
         }
 
-        if(ctx.getText().contains("message")){
+        if(ctx.getText().contains("on []")){
+            reactionList.put(EventType.MESSAGE, null);
             //TODO visits event message
 
         }
