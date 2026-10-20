@@ -12,10 +12,6 @@ public class ProgramNode {
         for (Execution e : executions) executionTable.put(e.getId(), e);
     }
 
-    public List<Execution> getExecutions() {
-        return executions;
-    }
-
     public void validate() {
         for (Execution e : executions) {
             if (e.getNextId() != null && !executionTable.containsKey(e.getNextId()))
@@ -29,7 +25,12 @@ public class ProgramNode {
                 .orElse(executions.getFirst());
         while (current != null) {
             current.execute();
-            current = current.getNextId() == null ? null : executionTable.get(current.getNextId());
+            if (current.getNextId() == null) {
+                current = null;
+            }
+            else {
+                current = executionTable.get(current.getNextId());
+            }
         }
     }
 
