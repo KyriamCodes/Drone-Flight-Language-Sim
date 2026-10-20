@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -17,7 +18,7 @@ public class AcDescendGround extends Statement {
 
 
     @Override
-    public void execute() {
+    public EventType execute() {
         System.out.println("Descending to ground" + " meters...");
         float timeNumber = 0;
         float speedNumber = 0;
@@ -31,7 +32,6 @@ public class AcDescendGround extends Statement {
         }
 
 
-        battery.descendToGround(timeNumber, speedNumber);
-
+        return battery.descendToGround(timeNumber, speedNumber);
     }
 }

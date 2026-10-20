@@ -1,5 +1,8 @@
 package no.uio.aeroscript.type;
 
+import jdk.jfr.Event;
+import no.uio.aeroscript.ast.event.EventType;
+
 public class Battery {
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
@@ -9,6 +12,8 @@ public class Battery {
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
     protected float lookingTowards = 0;
+    protected Boolean obstacle = false;
+
 
 
     //get- and set-functions:
@@ -33,122 +38,148 @@ public class Battery {
 
 
     //action-functions
-    public void depleteBattery(float percent) {
+    public EventType depleteBattery(float percent) {
         batteryLevel -= Math.abs(percent);
         if (batteryLevel < 0) {
             throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
         }
         else if (batteryLevel <= 20) {
-            System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
-            System.out.println(this);
-
-            lowBatteryWarning();
+            return EventType.LOW_BATTERY;
         }
         else {
             System.out.println(this);
         }
-        //when warning triggers, the battery percentage will print twice.
-        //i think this is ok to REALLY warn the user like "hey.... charge yo shi"
 
+        return null;
     }
 
 
-    public void dockUsage(float time, float speed) {
+    public EventType dockUsage(float time, float speed) {
         float usage = (float) (altitude + (time * 0.1) + speed);
 
-        depleteBattery(usage);
+        //checks for low-battery warnings for reaction
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
 
         //resets the variables for the next trip:
         batteryLevel = 100;
         altitude = 0;
         travelledDistance = 0;
 
-
+        return null;
     }
 
     //if distance given, and not a point
-    public void moveUsage(float distance, float time, float speed) {
-//        if (interrupted) {
-//            obstacleWarning;
-//        }
+    public EventType moveUsage(float distance, float time, float speed) {
         float usage = (float) ((distance * 0.5) + (time * 0.1) + speed);
 
         travelledDistance += Math.abs(distance);
 
-        depleteBattery(usage);
+        if (obstacle == true) {
+            return EventType.OBSTACLE;
+        }
+
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
+
+        return null;
     }
 
 
     //For point movement
-    public void moveUsage(float distance, float angle, float time, float speed) {
-//        if (interrupted) {
-//            obstacleWarning;
-//        }
-
+    public EventType moveUsage(float distance, float angle, float time, float speed) {
         float usage = (float) ((distance * 0.7) + (time * 0.1) + speed);
 
         lookingTowards += angle;
         travelledDistance += Math.abs(distance);
-        depleteBattery(usage);
+
+        if (obstacle == true) {
+            return EventType.OBSTACLE;
+        }
+
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
+
+        return null;
     }
 
 
-    public void turnUsage(float angle, float time, float speed) {
+    public EventType turnUsage(float angle, float time, float speed) {
         float usage = (float) ((angle * 0.3) + (time * 0.1) + speed);
 
         lookingTowards += angle;
         lookingTowards %= 360;
-        depleteBattery(usage);
+
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
+        return null;
     }
 
 
-    public void ascendUsage(float distance, float time, float speed) {
+    public EventType ascendUsage(float distance, float time, float speed) {
         altitude += distance; //adds the distance traveled to altitude
         travelledDistance += distance;
 
         float usage = (float) ((distance * 0.6) + (time * 0.1) + speed);
 
-        depleteBattery(usage);
+        if (obstacle == true) {
+            return EventType.OBSTACLE;
+        }
+
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
+
+        return null;
     }
 
 
-    public void descendToGround(float time, float speed) {
-        //        if (interrupted) {
-//            obstacleWarning;
-//        }
+    public EventType descendToGround(float time, float speed) {
 
         float usage = (float) ((altitude * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += altitude; //we go from the height to 0, adds this to keep track
         altitude = 0;    //goes to the ground, the alt resets because we are on ground
 
-        depleteBattery(usage);
+        if (obstacle == true) {
+            return EventType.OBSTACLE;
+        }
+
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
+
+        return null;
     }
 
 
     //we will (at some point) allow people to descend to heights lower than when they started
-    public void descendInAir(float distance, float time, float speed) {
-        //        if (interrupted) {
-//            obstacleWarning;
-//        }
+    public EventType descendInAir(float distance, float time, float speed) {
 
         float usage = (float) ((distance * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += distance;
         altitude -= Math.abs(distance);
 
-        depleteBattery(usage);
+        if (obstacle == true) {
+            return EventType.OBSTACLE;
+        }
 
-    }
+        EventType lowBattery = depleteBattery(usage);
+        if (lowBattery != null) {
+            return EventType.LOW_BATTERY;
+        }
 
-
-    public Object lowBatteryWarning() {
-        //todo
-        return null;
-    }
-
-    public Object obstacleWarning() {
-        //todo
         return null;
     }
 
@@ -157,8 +188,8 @@ public class Battery {
     @Override
     public String toString() {
         return "------------------------------------------------------------------------------------\n" +
-                "Current altitute: " + altitude +"m\n" +
-                "Distance traveled: " + Float.toString((float) Math.round(travelledDistance
+                "Current altitude: " + altitude +"m\n" +
+                "Distance traveled: " + (float) (Math.round(travelledDistance
                 * 100) /100) + "m\n" +
                 "Current battery level: " + batteryLevel + "%\n" +
                 "Current position: " + currentPoint.toString() + "\n"

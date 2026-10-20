@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 import java.util.Objects;
@@ -29,13 +30,13 @@ public class AcTurn extends Statement {
     }
 
     @Override
-    public void execute() {
+    public EventType execute() {
         if (angle > 0){leftOrRight = "Left";}
         else if (angle < 0){leftOrRight = "Right";}
 
         System.out.println("Turning the drone " + Math.abs(angle) + " degrees..."
                 + leftOrRight);
         
-        battery.turnUsage(angle, time, speed);
+        return battery.turnUsage(angle, time, speed);
     }
 }
