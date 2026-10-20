@@ -82,7 +82,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         try {
             if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-                //todo
+                //TODO
             }
         } catch (Exception e) {
             throw new IllegalArgumentException();
@@ -108,7 +108,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if(ctx.getText().contains("message")){
             //TODO visits event message
-
+            //calls setMessageKeyword
         }
 
 
