@@ -20,10 +20,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
-    Battery battery;
-    Node time = null;
-    Node speed = null;
-    protected HashMap<EventType, AeroScriptParser.ProgramContext> reactionList = new HashMap<>();
+    protected Battery battery;
+    protected Node time = null;
+    protected Node speed = null;
+    protected HashMap<EventType, AeroScriptParser.ExecutionContext> reactionList = new HashMap<>();
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -52,7 +52,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         Execution exec = new Execution(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
-            //reactionList.clear();       clears the reactions-list for when we need it
+            reactionList.clear();       //clears the reactions-list for when we need it
             Statement statement = visitStatement(statementContext);
             exec.addStatement(statement);
         }
@@ -65,6 +65,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
+
         if (ctx.action() != null) {
             return visitAction(ctx.action());
         }
@@ -80,19 +81,21 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             //TODO
         }
 
-        try {
-            if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-                //todo
-            }
-        } catch (Exception e) {
-            throw new IllegalArgumentException();
+        //find a way to check the statement to check if this corresponds
+        if (reactionList.containsKey(EventType.LOW_BATTERY)) {
+            visitExecution(reactionList.get(EventType.LOW_BATTERY));
+            //todo
+        } else if (reactionList.containsKey(EventType.OBSTACLE)) {
+            //todo
+        }else if (reactionList.containsKey(EventType.MESSAGE)) {
+            //todo
         }
 
         //move the code below over to the catch-block?
         throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-    }
+        }
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){
