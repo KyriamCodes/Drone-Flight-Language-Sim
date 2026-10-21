@@ -12,7 +12,19 @@ import org.antlr.v4.runtime.CommonTokenStream;
 
 public class Main {
     public static void main(String[] args) {
+        /*
+        idea:
+        when writing something in the terminal, it will be sent to the interpreter to see if it corresponds to whatever
+        we get in. like if its a message, we send the message in the interpreter to decode and see if the thing it sends
+        in is a valid input.
+        like if we write "obstacle", we do obstacle.
+        if its message, we check if we have an ID message that
 
+        WE READ ALL OF THE COMMANDS OF THE ACTION BEFORE WE RUN, SO THAT WHEN WE RUN WE HAVE A SEPARATE LIST FOR
+        REACTIONS SO WE CAN CHECK THAT
+
+        holdup gang wait i might be cooking
+         */
         String filePath = "src/main/resources/program.aero";
 
         try {
