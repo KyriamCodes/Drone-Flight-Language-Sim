@@ -64,6 +64,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
+
         if (ctx.action() != null) {
             return visitAction(ctx.action());
         }
@@ -75,6 +76,19 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
+        EventType event;
+        String message;
+
+
+        if (ctx.getText().contains("low battery")) {
+            event = EventType.LOW_BATTERY;
+        } else if (ctx.getText().contains("obstacle")) {
+            event = EventType.OBSTACLE;
+        } else if (ctx.getText().contains("message [")) {
+            event = EventType.MESSAGE;
+            message = ctx.event().ID().getText();
+        }
+
         if (ctx != null) {
             //TODO
         }
@@ -89,21 +103,25 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-    }
+        }
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){
+        //how I understand it: we visit the statement and checks if it contains a "on x", and save the ctx for later use
 
         if(Objects.equals(ctx.getText(), "obstacle")){
+            reactionList.put(EventType.OBSTACLE, null);
             //TODO visits event obstacle
         }
 
-        if(Objects.equals(ctx.getText(), "lowbattery")){
+        if(Objects.equals(ctx.getText(), "low battery")){
+            reactionList.put(EventType.LOW_BATTERY, null);
             //TODO visits event low battery
 
         }
 
-        if(ctx.getText().contains("message")){
+        if(ctx.getText().contains("on []")){
+            reactionList.put(EventType.MESSAGE, null);
             //TODO visits event message
             //calls setMessageKeyword
         }
