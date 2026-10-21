@@ -33,7 +33,7 @@ public class Execution extends Statement{
         return nextId;
     }
 
-    public List getStatements() {
+    public List<Statement> getStatements() {
         return statements;
     }
 
