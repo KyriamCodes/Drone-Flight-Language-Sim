@@ -23,7 +23,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
     Node time = null;
     Node speed = null;
-    protected HashMap<EventType, AeroScriptParser.ProgramContext> reactionList = new HashMap<>();
+
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -81,9 +81,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         }
 
         try {
-            if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-                //TODO
-            }
+
         } catch (Exception e) {
             throw new IllegalArgumentException();
         }

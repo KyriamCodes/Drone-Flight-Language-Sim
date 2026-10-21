@@ -120,14 +120,21 @@ public class REPL {
             }
             return true;
         }, "Send a message to the listener", true, "The message to send"));
+
         commands.put("info", new Command("info", this, (param) -> {
             printRepl("Heap: " + heap);
             return true;
         }, "Prints the information on the heap", false, ""));
+
         commands.put("exit", new Command("exit", this, (param) -> {
             terminate();
             return true;
         }, "Exits the REPL", false, ""));
+
+        commands.put("obstacle", new Command("obstacle", this, (param) -> {
+            printRepl("Obstacle registered in the way");
+            return true;
+        }, "Registers an obstacle that is the drones path", false, ""));
     }
 
     public void terminate() {
