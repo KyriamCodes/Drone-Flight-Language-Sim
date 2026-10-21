@@ -128,7 +128,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if(ctx.getText().contains("on []")){
             reactionList.put(EventType.MESSAGE, null);
             //TODO visits event message
-
+            //calls setMessageKeyword
         }
 
 

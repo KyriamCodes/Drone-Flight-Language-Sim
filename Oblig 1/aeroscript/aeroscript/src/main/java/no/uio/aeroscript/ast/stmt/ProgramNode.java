@@ -34,6 +34,10 @@ public class ProgramNode {
         }
     }
 
+    public Execution getInitialExecution() {
+        return executions.get(0);
+    }
+
     @Override
     public String toString() {
         return "ProgramNode{executions=" + executions + "}";
