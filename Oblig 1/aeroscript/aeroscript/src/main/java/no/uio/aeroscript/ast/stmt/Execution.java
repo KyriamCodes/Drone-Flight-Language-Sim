@@ -1,5 +1,7 @@
 package no.uio.aeroscript.ast.stmt;
 
+import no.uio.aeroscript.ast.event.EventType;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -13,7 +15,7 @@ public class Execution {
     public Execution(String id, String nextId, boolean start) {
         this.id = id;
         this.nextId = nextId;
-        this.statements = new ArrayList<Statement>();
+        this.statements = new ArrayList<>();
         this.start = start;
     }
 
@@ -29,7 +31,7 @@ public class Execution {
         return nextId;
     }
 
-    public List<Statement> getStatements() {
+    public List getStatements() {
         return statements;
     }
 
