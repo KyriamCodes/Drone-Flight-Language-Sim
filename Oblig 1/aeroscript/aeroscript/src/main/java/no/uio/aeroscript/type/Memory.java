@@ -4,5 +4,5 @@ public enum Memory {
     REACTIONS,
     MESSAGES,
     VARIABLES,
-    EXECUTION_TABLE     //to show the sequence of events we use
+    EXECUTIONS     //to show the sequence of events we use
 }

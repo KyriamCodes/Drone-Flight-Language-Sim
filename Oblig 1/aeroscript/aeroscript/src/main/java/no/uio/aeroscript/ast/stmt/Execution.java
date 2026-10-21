@@ -1,18 +1,20 @@
 package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.event.EventType;
+import no.uio.aeroscript.type.Battery;
 
 import java.util.List;
 import java.util.ArrayList;
 
-public class Execution {
+public class Execution extends Statement{
     private final String id;
     private final String nextId;
     private final List<Statement> statements;
     private final boolean start;
     private String messageKeyword = "";
 
-    public Execution(String id, String nextId, boolean start) {
+    public Execution(Battery battery, String id, String nextId, boolean start) {
+        super(battery);
         this.id = id;
         this.nextId = nextId;
         this.statements = new ArrayList<>();
@@ -56,11 +58,15 @@ public class Execution {
         }
     }
 
-    public void execute(){
+
+    @Override
+    public EventType execute() {
         for (Statement statement : statements) {
             System.out.println("\nAN EVENT SHOULD HAPPEN! \n");
             statement.execute();
         }
+
+        return null;
     }
 
     @Override
