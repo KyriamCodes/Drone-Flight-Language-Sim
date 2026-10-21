@@ -7,6 +7,9 @@ import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.runtime.Interpreter;
 import no.uio.aeroscript.runtime.REPL;
 import no.uio.aeroscript.type.Battery;
+
+import java.util.HashMap;
+
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
@@ -40,8 +43,13 @@ public class Main {
             System.out.println("AST: ");
             System.out.println(program + "\n");
 
+            // Ignorer mye av dette siden det er ikke sånn det skal kjøres og se ut 
+            // Dette er mesteparten bare for å teste REPL
+            HashMap<String, Runnable> listener = new HashMap<String, Runnable>();
+            listener.put("launch", () -> {});
             Execution initialExecution = program.getInitialExecution();
-            REPL repl = new REPL(null, null, initialExecution); // Må endres til å ta imot programNode
+            REPL repl = new REPL(program, listener, initialExecution); 
+            repl.command("message", "launch");
 
             program.execute();
         } catch (Exception e) {

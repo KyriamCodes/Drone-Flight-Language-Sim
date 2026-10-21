@@ -2,6 +2,8 @@ package no.uio.aeroscript.runtime;
 
 import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.type.Memory;
+import no.uio.aeroscript.ast.stmt.ProgramNode;
+import no.uio.aeroscript.runtime.Command;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -10,17 +12,57 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
+class Command {
+    private final String name;
+    private final REPL repl;
+    private final Function<String, Boolean> command;
+    private final String help;
+    private final boolean requiresParameter;
+    private final String parameterHelp;
 
+    public Command(String name, REPL repl, Function<String, Boolean> command, String help, boolean requiresParameter,
+                   String parameterHelp) {
+        this.name = name;
+        this.repl = repl;
+        this.command = command;
+        this.help = help;
+        this.requiresParameter = requiresParameter;
+        this.parameterHelp = parameterHelp;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getHelp() {
+        return help;
+    }
+
+    public String getParameterHelp() {
+        return parameterHelp;
+    }
+
+    public boolean execute(String param) {
+        if (requiresParameter && Objects.equals(param, "")) {
+            System.out.println(name + " requires a parameter: " + parameterHelp);
+            return false;
+        }
+
+        return command.apply(param);
+    }
+}
 
 public class REPL {
-    private final HashMap<Memory, Object> heap;
+    //private final HashMap<Memory, Object> heap;
+    private final ProgramNode program;
     private final HashMap<String, Command> commands = new HashMap<>();
     private final Map<String, Runnable> listeners;
     private final Execution initialExecution;
     private boolean terminating = false;
 
-    public REPL(HashMap<Memory, Object> heap, Map<String, Runnable> listeners, Execution initialExecution) {
-        this.heap = heap;
+    public REPL(ProgramNode program, Map<String, Runnable> listeners, Execution initialExecution) {
+        //this.heap = heap;
+        this.program = program;
         this.listeners = listeners;
         this.initialExecution = initialExecution;
         initCommands();
@@ -84,7 +126,7 @@ public class REPL {
         }, "Send a message to the listener", true, "The message to send"));
 
         commands.put("info", new Command("info", this, (param) -> {
-            printRepl("Heap: " + heap);
+            printRepl("Heap: " + program);
             return true;
         }, "Prints the information on the heap", false, ""));
 
@@ -96,7 +138,7 @@ public class REPL {
         commands.put("obstacle", new Command("obstacle", this, (param) -> {
             printRepl("Obstacle registered in the way");
             return true;
-        }, "Registers an obstacle that is the drones path", false, ""));
+        }, "Registers an obstacle that is in the drones path", false, ""));
     }
 
     public void terminate() {
