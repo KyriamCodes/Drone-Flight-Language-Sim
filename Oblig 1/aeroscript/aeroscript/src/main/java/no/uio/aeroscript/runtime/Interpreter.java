@@ -20,10 +20,11 @@ import java.util.List;
 import java.util.Objects;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
-    Battery battery;
-    Node time = null;
-    Node speed = null;
-    protected HashMap<EventType, AeroScriptParser.ProgramContext> reactionList = new HashMap<>();
+    protected Battery battery;
+    protected Node time = null;
+    protected Node speed = null;
+    protected HashMap<EventType, AeroScriptParser.StatementContext> reactionList = new HashMap<>();
+    //todo: figure out what kind of AeroScriptParser we need in reactionList
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -52,7 +53,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         Execution exec = new Execution(id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
-            //reactionList.clear();       clears the reactions-list for when we need it
+            reactionList.clear();       //clears the reactions-list for when we need it
             Statement statement = visitStatement(statementContext);
             exec.addStatement(statement);
         }
@@ -65,6 +66,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
+
         if (ctx.action() != null) {
             return visitAction(ctx.action());
         }
@@ -76,37 +78,55 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
+        EventType event;
+        String message;
+
+
+        if (ctx.getText().contains("low battery")) {
+            event = EventType.LOW_BATTERY;
+        } else if (ctx.getText().contains("obstacle")) {
+            event = EventType.OBSTACLE;
+        } else if (ctx.getText().contains("message [")) {
+            event = EventType.MESSAGE;
+            message = ctx.event().ID().getText();
+        }
+
         if (ctx != null) {
             //TODO
         }
 
-        try {
-            if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-                //TODO
-            }
-        } catch (Exception e) {
-            throw new IllegalArgumentException();
+        //find a way to check the statement to check if this corresponds
+        if (reactionList.containsKey(EventType.LOW_BATTERY)) {
+            //todo
+        } else if (reactionList.containsKey(EventType.OBSTACLE)) {
+            //todo
+        }else if (reactionList.containsKey(EventType.MESSAGE)) {
+            //todo
         }
 
         //move the code below over to the catch-block?
         throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                 "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-    }
+        }
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){
+        //how I understand it: we visit the statement and checks if it contains a "on x", and save the ctx for later use
 
         if(Objects.equals(ctx.getText(), "obstacle")){
+            reactionList.put(EventType.OBSTACLE, null);
             //TODO visits event obstacle
         }
 
-        if(Objects.equals(ctx.getText(), "lowbattery")){
+        if(Objects.equals(ctx.getText(), "low battery")){
+            reactionList.put(EventType.LOW_BATTERY, null);
             //TODO visits event low battery
 
         }
 
-        if(ctx.getText().contains("message")){
+        if(ctx.getText().contains("on []")){
+            reactionList.put(EventType.MESSAGE, null);
             //TODO visits event message
             //calls setMessageKeyword
         }

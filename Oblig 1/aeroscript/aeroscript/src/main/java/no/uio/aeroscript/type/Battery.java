@@ -58,9 +58,14 @@ public class Battery {
         float usage = (float) (altitude + (time * 0.1) + speed);
 
         //checks for low-battery warnings for reaction
+        //have this here to get the function to return earlier if needed
         EventType lowBattery = depleteBattery(usage);
         if (lowBattery != null) {
             return EventType.LOW_BATTERY;
+        }
+
+        if (obstacle) {
+            return EventType.OBSTACLE;
         }
 
         //resets the variables for the next trip:
@@ -77,7 +82,7 @@ public class Battery {
 
         travelledDistance += Math.abs(distance);
 
-        if (obstacle == true) {
+        if (obstacle) {
             return EventType.OBSTACLE;
         }
 
