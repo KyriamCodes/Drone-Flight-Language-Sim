@@ -1,6 +1,8 @@
 package no.uio.aeroscript.type;
 
 public enum Memory {
-    // More to come here in Assignment 3!
-    VARIABLES
+    REACTIONS,
+    MESSAGES,
+    VARIABLES,
+    EXECUTIONS     //to show the sequence of events we use
 }

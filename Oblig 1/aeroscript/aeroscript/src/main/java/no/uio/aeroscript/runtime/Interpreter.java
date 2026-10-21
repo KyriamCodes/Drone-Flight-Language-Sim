@@ -20,11 +20,9 @@ import java.util.List;
 import java.util.Objects;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
-    protected Battery battery;
-    protected Node time = null;
-    protected Node speed = null;
-    protected HashMap<EventType, AeroScriptParser.StatementContext> reactionList = new HashMap<>();
-    //todo: figure out what kind of AeroScriptParser we need in reactionList
+    Battery battery;
+    Node time = null;
+    Node speed = null;
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -51,9 +49,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         boolean start = ctx.getChild(0).getText().equals("->");
 
-        Execution exec = new Execution(id, nextId, start);
+        Execution exec = new Execution(battery, id, nextId, start);
         for (AeroScriptParser.StatementContext statementContext : ctx.statement()) {
-            reactionList.clear();       //clears the reactions-list for when we need it
             Statement statement = visitStatement(statementContext);
             exec.addStatement(statement);
         }
@@ -63,6 +60,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
+
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
@@ -95,13 +93,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             //TODO
         }
 
-        //find a way to check the statement to check if this corresponds
-        if (reactionList.containsKey(EventType.LOW_BATTERY)) {
-            //todo
-        } else if (reactionList.containsKey(EventType.OBSTACLE)) {
-            //todo
-        }else if (reactionList.containsKey(EventType.MESSAGE)) {
-            //todo
+        try {
+
+        } catch (Exception e) {
+            throw new IllegalArgumentException();
         }
 
         //move the code below over to the catch-block?
