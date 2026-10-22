@@ -6,20 +6,20 @@ import no.uio.aeroscript.type.Battery;
 
 public class Reaction extends Statement {
     protected Event event;
-    protected String target;
+    protected String newNextId;
 
-    public Reaction(Battery battery, Event event, String target) {
+    public Reaction(Battery battery, Event event, String newNextId) {
         super(battery);
         this.event = event;
-        this.target = target;
+        this.newNextId = newNextId;
     }
 
     public Event getEvent() {
         return event;
     }
 
-    public String getTarget() {
-        return target;
+    public String getNewNextId() {
+        return newNextId;
     }
 
     public boolean matches(Event newEvent) {

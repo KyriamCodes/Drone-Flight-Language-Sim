@@ -11,6 +11,7 @@ import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.expr.*;
 import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
+import no.uio.aeroscript.ast.stmt.Reaction;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.ast.stmt.actions.*;
 import no.uio.aeroscript.type.Battery;
@@ -34,7 +35,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
-        List<Execution> executions = new ArrayList<>();
 
         for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
             Execution execution = visitExecution(executionContext);
@@ -79,31 +79,26 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
-        EventType event;
         String[] ctxString = ctx.getText().split("->");
         String nextID = ctxString[1];
 
         if (ctx.getText().contains("lowbattery")) {
             if(battery.getBatteryLevel() < 20) {
-                return new Execution(battery, ctx.ID().getText(), nextID, true);
+                Event event = new Event(EventType.LOW_BATTERY, null);
+
+                return new Reaction(battery, event, nextID);
             }
         }
 
-        if (ctx.getText().contains("obstacle")) {
-            new Event(EventType.OBSTACLE, null, nextID);
-        }
 
-        if (ctx.getText().contains("message [")) {
-            new Event(EventType.MESSAGE, null, nextID);
-            //message = ctx.event().ID().getText();
-        }
 
-//        //move the code below over to the catch-block?
+        return null;
+
+        //move the code below over to the catch-block?
 //        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
 //                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
 //                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-        return visitEvent(ctx.event());
-      }
+    }
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){

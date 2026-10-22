@@ -3,12 +3,10 @@ package no.uio.aeroscript.ast.event;
 public class Event {
     protected EventType event;
     protected String message;
-    protected String nexID;
 
-    public Event(EventType event, String message, String nexID) {
+    public Event(EventType event, String message) {
         this.event = event;
         this.message = message;
-        this.nexID = nexID;
 
     }
 
@@ -20,18 +18,17 @@ public class Event {
         return message;
     }
 
-    public String getEventFlag(){return nexID; }
 
     public Event obstacle() {
-        return new Event(EventType.OBSTACLE, null, nexID);
+        return new Event(EventType.OBSTACLE, null);
     }
 
     public Event lowBattery() {
-        return new Event(EventType.LOW_BATTERY, null, nexID);
+        return new Event(EventType.LOW_BATTERY, null);
     }
 
     public Event message(String message) {
-        return new Event(EventType.MESSAGE, message, nexID);
+        return new Event(EventType.MESSAGE, message);
     }
 
     public boolean matches(Event newEvent) {
