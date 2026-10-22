@@ -35,7 +35,7 @@ public class ProgramNode {
     }
 
     public Execution getInitialExecution() {
-        return executions.get(0);
+        return executions.getFirst();
     }
 
     @Override
