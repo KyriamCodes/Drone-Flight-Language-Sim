@@ -31,6 +31,7 @@ public class Reaction extends Statement {
         //since we are not using this as a class that will do the execution, just hold onto the information,
         //we will not use execute here
         //we extend statement to hold onto the reaction for categorization-purposes
+        //Its so that we can put it in the AST
         return null;
     }
 }
