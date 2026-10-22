@@ -2,6 +2,7 @@ package no.uio.aeroscript.runtime;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
+import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
@@ -23,6 +24,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
     Node time = null;
     Node speed = null;
+    List<Execution> executions = new ArrayList<>();
+
 
     public Interpreter(Battery battery) {
         this.battery = battery;
@@ -77,33 +80,30 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
         EventType event;
-        String message;
+        String[] ctxString = ctx.getText().split("->");
+        String nextID = ctxString[1];
 
-
-        if (ctx.getText().contains("low battery")) {
-            event = EventType.LOW_BATTERY;
-        } else if (ctx.getText().contains("obstacle")) {
-            event = EventType.OBSTACLE;
-        } else if (ctx.getText().contains("message [")) {
-            event = EventType.MESSAGE;
-            message = ctx.event().ID().getText();
+        if (ctx.getText().contains("lowbattery")) {
+            if(battery.getBatteryLevel() < 20) {
+                return new Execution(battery, ctx.ID().getText(), nextID, true);
+            }
         }
 
-        if (ctx != null) {
-            //TODO
+        if (ctx.getText().contains("obstacle")) {
+            new Event(EventType.OBSTACLE, null, nextID);
         }
 
-        try {
-
-        } catch (Exception e) {
-            throw new IllegalArgumentException();
+        if (ctx.getText().contains("message [")) {
+            new Event(EventType.MESSAGE, null, nextID);
+            //message = ctx.event().ID().getText();
         }
 
-        //move the code below over to the catch-block?
-        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
-                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
-                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-        }
+//        //move the code below over to the catch-block?
+//        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
+//                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+//                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
+        return visitEvent(ctx.event());
+      }
 
     @Override
     public Statement visitEvent(AeroScriptParser.EventContext ctx){

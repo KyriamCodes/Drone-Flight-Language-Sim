@@ -7,7 +7,7 @@ public class Battery {
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
     //everything used will start off with default values which we can manually change if needed (rare tho)
-    protected float batteryLevel = 100;
+    protected float batteryLevel = 19;
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
