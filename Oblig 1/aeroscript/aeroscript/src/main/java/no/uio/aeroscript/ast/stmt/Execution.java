@@ -62,8 +62,13 @@ public class Execution extends Statement{
     @Override
     public EventType execute() {
         for (Statement statement : statements) {
-            System.out.println("\nAN EVENT SHOULD HAPPEN! \n");
-            statement.execute();
+            if(statement != null) {
+                if (statement instanceof Reaction) {
+                    System.out.println("This is a reaction");
+                } else {
+                    statement.execute();
+                }
+            }
         }
 
         return null;
@@ -74,8 +79,10 @@ public class Execution extends Statement{
         ArrayList<String> list = new ArrayList<>();
 
         for (Statement s : statements){
-            list.add(s.toString());
-            list.add("    ");
+            if(s != null) {
+                list.add(s.toString());
+                list.add("    ");
+            }
         }
 
         return "Execution{" + "\nid='" + id +'\'' + ", \nstatements=" +
