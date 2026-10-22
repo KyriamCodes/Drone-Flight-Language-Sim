@@ -2,7 +2,6 @@ package no.uio.aeroscript.runtime;
 
 import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
-import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.NumberNode;
@@ -111,16 +110,23 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         //how I understand it: we visit the statement and checks if it contains a "on x", and save the ctx for later use
 
         if(Objects.equals(ctx.getText(), "obstacle")){
+            //reactionList.put(EventType.OBSTACLE, null);
             //TODO visits event obstacle
+            System.out.print("Obstacle encountered");
         }
 
         if(Objects.equals(ctx.getText(), "low battery")){
+            //reactionList.put(EventType.LOW_BATTERY, null);
             //TODO visits event low battery
+            System.out.print("low battery encountered");
 
         }
 
-        if(ctx.getText().contains("on []")){
+        if(ctx.getText().contains("message")){
+            //reactionList.put(EventType.MESSAGE, null);
             //TODO visits event message
+            System.out.print("message encountered");
+
             //calls setMessageKeyword
         }
 
