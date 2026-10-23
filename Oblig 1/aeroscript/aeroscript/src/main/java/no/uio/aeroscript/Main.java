@@ -19,12 +19,32 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
 
+        Battery battery = new Battery();
+
+        Scanner userInput = new Scanner(System.in);
+
         ReentrantLock lock = new ReentrantLock();
         //interpreter thread:
         Thread iThread = new Thread();
 
         //REPL thread:
         Thread rThread = new Thread();
+
+        //this should all be trapped in the while loop to keep repl running
+
+        while(battery.getRequestStatus()){
+            //during each switch here to make sure no concurrency issues happen,
+            //each thread should lock and unlock the relevant battery methods before
+            //and after using them, respectivly.
+            //after use they should aslso use the relaterd clear methods in battery
+
+            //interpreter thread should send out reaction event string
+            //Replthread should then read event string and ask user for relevant command
+            //interpreter should read in user input through battery
+            //after user gives input repl should update requeststatus to allow interpreter to move on
+            //and this loop to break.
+            System.out.println("");
+        }
 
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
@@ -34,8 +54,8 @@ public class Main {
             AeroScriptParser parser = new AeroScriptParser(tokens);
             AeroScriptParser.ProgramContext programContext = parser.program();
 
-            Scanner userInput = new Scanner(System.in);
-            Battery battery = new Battery();
+//            Scanner userInput = new Scanner(System.in);
+//            Battery battery = new Battery();
 
             Interpreter interpreter = new Interpreter(battery);
             ProgramNode program = interpreter.visitProgram(programContext);

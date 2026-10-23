@@ -19,6 +19,8 @@ public class Battery {
     // if true, userinput is requested
     protected Boolean requestStatus = false;
 
+    protected String reactionEvent;
+
 
 
     public void inputRequest (){
@@ -32,6 +34,20 @@ public class Battery {
     public Boolean getRequestStatus(){
         return requestStatus;
     }
+
+    public void setReactionEvent (String reactionString){
+        reactionEvent = reactionString;
+    }
+
+    public String getReactionEvent (){
+        return reactionEvent;
+    }
+
+    public void clearReactionEvent (){
+        reactionEvent = null;
+    }
+
+
 
 
     //get- and set-functions:
