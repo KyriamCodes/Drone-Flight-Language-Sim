@@ -94,9 +94,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 // REPL COMMAND HER
 
             //Make some kind of call to battery that input is needed
-            //battery.inputRequest esc??
-            //while (battery.getRequestStatus())  [checks that we still need a userinput]
-            // (mby put a sleep here so it doesnt run too much?)
+            //battery.inputRequest() esc??
+            //battery.setReactionEvent()
+            //while (battery.getRequestStatus())  [checks that we still need a userinput, repl should make it false when inputed]
+            // (mby put a sleep here so it doesn't run too much?)
 
             if(!obstacle.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.OBSTACLE, null);
