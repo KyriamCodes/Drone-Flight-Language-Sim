@@ -54,15 +54,13 @@ class Command {
 
 public class REPL {
     //private final HashMap<Memory, Object> heap;
-    private final ProgramNode program;
     private final HashMap<String, Command> commands = new HashMap<>();
     private final Map<String, Runnable> listeners;
     private final Execution initialExecution;
     private boolean terminating = false;
 
-    public REPL(ProgramNode program, Map<String, Runnable> listeners, Execution initialExecution) {
+    public REPL(Map<String, Runnable> listeners, Execution initialExecution) {
         //this.heap = heap;
-        this.program = program;
         this.listeners = listeners;
         this.initialExecution = initialExecution;
         initCommands();
@@ -125,10 +123,10 @@ public class REPL {
             return true;
         }, "Send a message to the listener", true, "The message to send"));
 
-        commands.put("info", new Command("info", this, (param) -> {
-            printRepl("Heap: " + program);
-            return true;
-        }, "Prints the information on the heap", false, ""));
+//        commands.put("info", new Command("info", this, (param) -> {
+//            printRepl("Heap: " + program);
+//            return true;
+//        }, "Prints the information on the heap", false, ""));
 
         commands.put("exit", new Command("exit", this, (param) -> {
             terminate();
@@ -138,7 +136,7 @@ public class REPL {
         commands.put("obstacle", new Command("obstacle", this, (param) -> {
             printRepl("Obstacle registered in the way");
             return true;
-        }, "Registers an obstacle that is in the drones path", false, ""));
+        }, "Registers an obstacle that is in the drones path", true, ""));
     }
 
     public void terminate() {

@@ -9,6 +9,7 @@ import no.uio.aeroscript.runtime.REPL;
 import no.uio.aeroscript.type.Battery;
 
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.Scanner;
 
 import org.antlr.v4.runtime.CharStreams;
@@ -26,23 +27,43 @@ public class Main {
             AeroScriptParser.ProgramContext programContext = parser.program();
 
             Scanner userInput = new Scanner(System.in);
-            Interpreter interpreter = new Interpreter(new Battery(), userInput);
+            Battery battery = new Battery();
+
+            Interpreter interpreter = new Interpreter(battery);
             ProgramNode program = interpreter.visitProgram(programContext);
             program.validate();
 
-            System.out.println("AST: ");
-            System.out.println(program + "\n");
+
 
             // Ignorer mye av dette siden det er ikke sånn det skal kjøres og se ut 
             // Dette er mesteparten bare for å teste REPL
             HashMap<String, Runnable> listener = new HashMap<String, Runnable>();
+
             listener.put("launch", () -> {});
             Execution initialExecution = program.getInitialExecution();
-            REPL repl = new REPL(program, listener, initialExecution); 
-            repl.command("message", "launch");
+            REPL repl = new REPL(listener, initialExecution);
 
-            program.execute();
+
+            while(!repl.isTerminating() && !Objects.equals(userInput.nextLine(), "exit")) {
+
+                if(userInput.nextLine().equalsIgnoreCase("exit")){
+                    repl.command("exit", "exit");
+                }
+
+                interpreter = new Interpreter(battery, repl);
+                program = interpreter.visitProgram(programContext);
+                program.validate();
+
+                //System.out.println("AST: ");
+                //System.out.println(program + "\n");
+
+                repl.command("","");
+
+                program.execute();
+
+            }
             userInput.close();
+
         } catch (Exception e) {
             System.err.println("Error while parsing " + filePath);
             e.printStackTrace();
