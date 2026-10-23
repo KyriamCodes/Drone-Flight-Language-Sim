@@ -14,6 +14,24 @@ public class Battery {
     protected float lookingTowards = 0;
     protected Boolean obstacle = false;
 
+    //Things for concurrence:
+    //if requestStatus is false, no input is being requested,
+    // if true, userinput is requested
+    protected Boolean requestStatus = false;
+
+
+
+    public void inputRequest (){
+        requestStatus = true;
+    }
+
+    public void clearRequest (){
+        requestStatus = false;
+    }
+
+    public Boolean getRequestStatus(){
+        return requestStatus;
+    }
 
 
     //get- and set-functions:

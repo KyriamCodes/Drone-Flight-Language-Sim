@@ -14,9 +14,17 @@ import java.util.Scanner;
 
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
+import java.util.concurrent.locks.ReentrantLock;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
+
+        ReentrantLock lock = new ReentrantLock();
+        //interpreter thread:
+        Thread iThread = new Thread();
+
+        //REPL thread:
+        Thread rThread = new Thread();
 
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
@@ -69,4 +77,13 @@ public class Main {
             e.printStackTrace();
         }
     }
+
+    private void SharedResource() {
+
+    }
+
+    private void update(){
+    }
+
+
 }
