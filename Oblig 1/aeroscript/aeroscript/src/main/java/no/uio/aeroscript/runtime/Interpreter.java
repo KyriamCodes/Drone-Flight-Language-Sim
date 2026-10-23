@@ -4,10 +4,6 @@ import no.uio.aeroscript.antlr.AeroScriptBaseVisitor;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.ast.event.EventType;
-import no.uio.aeroscript.ast.expr.Node;
-import no.uio.aeroscript.ast.expr.NumberNode;
-import no.uio.aeroscript.ast.expr.OperationNode;
-import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.expr.*;
 import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
@@ -76,20 +72,42 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
-        String[] ctxString = ctx.getText().split("->");
-        String nextID = ctxString[1];
+        String nextId = ctx.ID().getText();
+        AeroScriptParser.EventContext ev = ctx.event();
 
-        if (ctx.getText().contains("lowbattery")) {
-            if(battery.getBatteryLevel() < 20) {
-                Event event = new Event(EventType.LOW_BATTERY, null);
-
-                return new Reaction(battery, event, nextID);
-            }
+        Event event = null;
+        if (ev.LSQUARE() != null) {
+            String param = ev.ID().getText();
+            event = new Event(EventType.MESSAGE, param);
         }
+        else if (ev.getText().equals("obstacle")) {
+            event = new Event(EventType.OBSTACLE, null);
+        }
+        else if (ev.getText().equals("lowbattery")) {
+            event = new Event(EventType.LOW_BATTERY, null);
+        }
+        else throw new IllegalArgumentException(
+            "\nFound no matching reactionCTX.\n" +
+            "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+            ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n"
+            );
+
+        return new Reaction(battery, event, nextId);
+
+//       String[] ctxString = ctx.getText().split("->");
+//       String nextID = ctxString[1];
+//
+//       if (ctx.getText().contains("lowbattery")) {
+//           if(battery.getBatteryLevel() < 20) {
+//               Event event = new Event(EventType.LOW_BATTERY, null);
+//
+//               return new Reaction(battery, event, nextID);
+//           }
+//       }
 
 
-        if (ctx.getText().contains("obstacle")) {
-            System.out.print("Input obstacle you run into: " );
+//        if (ctx.getText().contains("obstacle")) {
+//            System.out.print("Input obstacle you run into: " );
 //            String obstacle = userInput.nextLine();
 // REPL COMMAND HER
 
@@ -98,7 +116,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             //battery.setReactionEvent()
             //while (battery.getRequestStatus())  [checks that we still need a userinput, repl should make it false when inputed]
             // (mby put a sleep here so it doesn't run too much?)
-
+/*
             if(!obstacle.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.OBSTACLE, null);
 
@@ -119,8 +137,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
                 return new Reaction(battery, event, nextID);
             }
         }
-
-        return null;
+*/
+ //       return null;}
 
         //move the code below over to the catch-block?
 //        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
