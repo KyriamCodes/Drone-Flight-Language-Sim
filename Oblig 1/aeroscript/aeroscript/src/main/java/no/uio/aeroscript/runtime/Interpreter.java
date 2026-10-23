@@ -23,10 +23,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Node time = null;
     Node speed = null;
     List<Execution> executions = new ArrayList<>();
+    Scanner userInput;
 
 
-    public Interpreter(Battery battery) {
+    public Interpreter(Battery battery, Scanner userInput) {
         this.battery = battery;
+        this.userInput = userInput;
     }
 
 
@@ -78,7 +80,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
         String[] ctxString = ctx.getText().split("->");
         String nextID = ctxString[1];
-        Scanner userInput = new Scanner(System.in);
 
         if (ctx.getText().contains("lowbattery")) {
             if(battery.getBatteryLevel() < 20) {
@@ -91,26 +92,23 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if (ctx.getText().contains("obstacle")) {
             System.out.print("Input obstacle you run into: " );
-            String obstacle = "tree";
-                    //userInput.nextLine();
+            String obstacle = userInput.nextLine();
 
             if(!obstacle.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.OBSTACLE, null);
 
-                userInput.close();
                 return new Reaction(battery, event, nextID);
             }
         }
 
 
         if (ctx.getText().contains("message")) {
-            System.out.print("Input: " + ctxString[0] + " " + ctxString[1]);
+            System.out.println("Input: " + ctxString[0] + " " + ctxString[1]);
             String message = userInput.nextLine();
 
             if(!message.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.MESSAGE, message);
 
-                userInput.close();
                 return new Reaction(battery, event, nextID);
             }
         }

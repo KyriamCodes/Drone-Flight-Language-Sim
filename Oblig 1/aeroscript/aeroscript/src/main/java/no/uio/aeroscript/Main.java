@@ -9,25 +9,14 @@ import no.uio.aeroscript.runtime.REPL;
 import no.uio.aeroscript.type.Battery;
 
 import java.util.HashMap;
+import java.util.Scanner;
 
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
 public class Main {
     public static void main(String[] args) {
-        /*
-        idea:
-        when writing something in the terminal, it will be sent to the interpreter to see if it corresponds to whatever
-        we get in. like if its a message, we send the message in the interpreter to decode and see if the thing it sends
-        in is a valid input.
-        like if we write "obstacle", we do obstacle.
-        if its message, we check if we have an ID message that
 
-        WE READ ALL OF THE COMMANDS OF THE ACTION BEFORE WE RUN, SO THAT WHEN WE RUN WE HAVE A SEPARATE LIST FOR
-        REACTIONS SO WE CAN CHECK THAT
-
-        holdup gang wait i might be cooking
-         */
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
         try {
@@ -36,7 +25,8 @@ public class Main {
             AeroScriptParser parser = new AeroScriptParser(tokens);
             AeroScriptParser.ProgramContext programContext = parser.program();
 
-            Interpreter interpreter = new Interpreter(new Battery());
+            Scanner userInput = new Scanner(System.in);
+            Interpreter interpreter = new Interpreter(new Battery(), userInput);
             ProgramNode program = interpreter.visitProgram(programContext);
             program.validate();
 
@@ -52,6 +42,7 @@ public class Main {
             repl.command("message", "launch");
 
             program.execute();
+            userInput.close();
         } catch (Exception e) {
             System.err.println("Error while parsing " + filePath);
             e.printStackTrace();
