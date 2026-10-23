@@ -78,7 +78,7 @@ public class Main {
                     repl.command("exit", "exit");
                 }
 
-                interpreter = new Interpreter(battery, repl);
+                interpreter = new Interpreter(battery);
                 program = interpreter.visitProgram(programContext);
                 program.validate();
 
