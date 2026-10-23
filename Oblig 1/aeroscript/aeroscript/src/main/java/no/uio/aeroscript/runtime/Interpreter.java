@@ -23,12 +23,10 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Node time = null;
     Node speed = null;
     List<Execution> executions = new ArrayList<>();
-    REPL repl;
 
 
-    public Interpreter(Battery battery, REPL repl) {
+    public Interpreter(Battery battery) {
         this.battery = battery;
-        this.repl = repl;
     }
 
 
@@ -94,6 +92,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             System.out.print("Input obstacle you run into: " );
 //            String obstacle = userInput.nextLine();
 // REPL COMMAND HER
+
+            //Make some kind of call to battery that input is needed
+            //battery.inputRequest esc??
+            //while (battery.getRequestStatus())  [checks that we still need a userinput]
+            // (mby put a sleep here so it doesnt run too much?)
+
             if(!obstacle.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.OBSTACLE, null);
 
