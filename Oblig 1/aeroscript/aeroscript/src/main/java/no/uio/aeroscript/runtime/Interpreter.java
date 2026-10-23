@@ -23,12 +23,12 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Node time = null;
     Node speed = null;
     List<Execution> executions = new ArrayList<>();
-    Scanner userInput;
+    REPL repl;
 
 
-    public Interpreter(Battery battery, Scanner userInput) {
+    public Interpreter(Battery battery, REPL repl) {
         this.battery = battery;
-        this.userInput = userInput;
+        this.repl = repl;
     }
 
 
@@ -92,8 +92,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if (ctx.getText().contains("obstacle")) {
             System.out.print("Input obstacle you run into: " );
-            String obstacle = userInput.nextLine();
-
+//            String obstacle = userInput.nextLine();
+// REPL COMMAND HER
             if(!obstacle.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.OBSTACLE, null);
 
@@ -104,7 +104,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if (ctx.getText().contains("message")) {
             System.out.println("Input: " + ctxString[0] + " " + ctxString[1]);
-            String message = userInput.nextLine();
+//            String message = userInput.nextLine()
+
+// REPL COMMAND HER
 
             if(!message.equalsIgnoreCase("")) {
                 Event event = new Event(EventType.MESSAGE, message);
@@ -119,37 +121,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 //        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
 //                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
 //                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
-    }
-
-    @Override
-    public Statement visitEvent(AeroScriptParser.EventContext ctx){
-        //how I understand it: we visit the statement and checks if it contains a "on x", and save the ctx for later use
-
-        if(Objects.equals(ctx.getText(), "obstacle")){
-            //reactionList.put(EventType.OBSTACLE, null);
-            //TODO visits event obstacle
-            System.out.print("Obstacle encountered");
-        }
-
-        if(Objects.equals(ctx.getText(), "low battery")){
-            //reactionList.put(EventType.LOW_BATTERY, null);
-            //TODO visits event low battery
-            System.out.print("low battery encountered");
-
-        }
-
-        if(ctx.getText().contains("message")){
-            //reactionList.put(EventType.MESSAGE, null);
-            //TODO visits event message
-            System.out.print("message encountered");
-
-            //calls setMessageKeyword
-        }
-
-
-        throw new IllegalArgumentException("\nFound no matching eventCTX.\n" +
-                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
-                ctx.getText() + "\nError in: 'Interpreter.java'  visitEvent()\n");
     }
 
 

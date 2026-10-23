@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.stmt;
 
+import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.type.Battery;
 
@@ -64,7 +65,18 @@ public class Execution extends Statement{
         for (Statement statement : statements) {
             if(statement != null) {
                 if (statement instanceof Reaction) {
-                    System.out.println("This is a reaction");
+
+                    System.out.println("--This is a reaction--");
+                    Event event = ((Reaction) statement).getEvent();
+
+                    if(event.getEvent() == EventType.OBSTACLE){
+
+                    }
+
+                    if(event.getEvent() == EventType.OBSTACLE){
+
+                    }
+
                 } else {
                     statement.execute();
                 }
