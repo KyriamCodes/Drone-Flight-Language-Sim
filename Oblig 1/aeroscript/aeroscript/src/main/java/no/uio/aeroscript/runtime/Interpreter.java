@@ -16,20 +16,19 @@ import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.ast.stmt.actions.*;
 import no.uio.aeroscript.type.Battery;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
     Node time = null;
     Node speed = null;
     List<Execution> executions = new ArrayList<>();
+    Scanner userInput;
 
 
-    public Interpreter(Battery battery) {
+    public Interpreter(Battery battery, Scanner userInput) {
         this.battery = battery;
+        this.userInput = userInput;
     }
 
 
@@ -91,6 +90,28 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         }
 
 
+        if (ctx.getText().contains("obstacle")) {
+            System.out.print("Input obstacle you run into: " );
+            String obstacle = userInput.nextLine();
+
+            if(!obstacle.equalsIgnoreCase("")) {
+                Event event = new Event(EventType.OBSTACLE, null);
+
+                return new Reaction(battery, event, nextID);
+            }
+        }
+
+
+        if (ctx.getText().contains("message")) {
+            System.out.println("Input: " + ctxString[0] + " " + ctxString[1]);
+            String message = userInput.nextLine();
+
+            if(!message.equalsIgnoreCase("")) {
+                Event event = new Event(EventType.MESSAGE, message);
+
+                return new Reaction(battery, event, nextID);
+            }
+        }
 
         return null;
 
