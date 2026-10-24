@@ -27,6 +27,7 @@ DIVIDE  : '/';
 MODULO  : '%';
 RANDOM  : 'random';
 POINT   : 'point';
+UNDERSCORE : '_';
 
 // Keywords
 NUMBER: [0-9]+('.'[0-9]+)?;

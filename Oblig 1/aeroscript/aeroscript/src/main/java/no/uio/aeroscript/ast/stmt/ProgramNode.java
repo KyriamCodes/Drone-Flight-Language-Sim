@@ -73,10 +73,6 @@ public class ProgramNode {
     }
 
 
-    public Execution getInitialExecution() {
-        return executions.getFirst();
-    }
-
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();
