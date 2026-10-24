@@ -22,7 +22,7 @@ class InterpreterTest {
 
     @Test
     void visitExpression() {
-        Interpreter interpreter = new Interpreter(new Battery(), new Scanner(System.in));
+        Interpreter interpreter = new Interpreter(new Battery());
         assertEquals(5.0f, Float.parseFloat(interpreter.visitExpression(parseExpression("2 + 3")).evaluate().toString()));
         assertEquals(-1.0f, Float.parseFloat(interpreter.visitExpression(parseExpression("2 - 3")).evaluate().toString()));
         assertEquals(6.0f, Float.parseFloat(interpreter.visitExpression(parseExpression("2 * 3")).evaluate().toString()));
