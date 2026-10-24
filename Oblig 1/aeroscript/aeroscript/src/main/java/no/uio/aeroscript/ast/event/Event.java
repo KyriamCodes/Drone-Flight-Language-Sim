@@ -32,7 +32,7 @@ public class Event {
     }
 
     public boolean matches(Event newEvent) {
-        if (event == newEvent.getEvent()){
+        if (event != newEvent.getEvent()){
             return false;
         }
 
