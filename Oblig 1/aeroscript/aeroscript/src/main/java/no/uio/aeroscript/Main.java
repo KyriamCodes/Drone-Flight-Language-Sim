@@ -20,10 +20,6 @@ public class Main {
         Scanner userInput = new Scanner(System.in);
 
 
-        while(battery.getRequestStatus()){
-            System.out.println("");
-        }
-
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
         try {
@@ -39,23 +35,36 @@ public class Main {
 
             HashMap<String, Runnable> listener = new HashMap<>();
             REPL repl = new REPL(listener, program);
-            listener.put("launch", () -> {});
+//            listener.put("launch", () -> {});
 
+            System.out.println("Initiating REPL....\n");
+            System.out.println("Here are available inputs:\n");
+            repl.command("help","help");
+            System.out.println("\n");
 
             while(!repl.isTerminating() && userInput.hasNextLine()) {
                 if(userInput.nextLine().equalsIgnoreCase("exit")){
                     repl.command("exit", "exit");
                 }
 
+                //READ
                 interpreter = new Interpreter(battery);
                 program = interpreter.visitProgram(programContext);
+                //EVALUATE
                 program.validate();
 
+                //PRINT
                 //System.out.println("AST: ");
                 //System.out.println(program + "\n");
+//
+//
+//                String u = userInput.nextLine();
+//                if(u != ""){
+//                    repl.command(u, u);
+//                }
 
-                repl.command("","");
                 program.execute();
+                System.out.println("Input exit to quit:\n");
             }
 
             userInput.close();

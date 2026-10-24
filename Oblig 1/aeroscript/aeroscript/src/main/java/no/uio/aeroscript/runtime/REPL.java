@@ -123,7 +123,7 @@ public class REPL {
         }, "Send a message to the listener", true, "The message to send"));
 
         commands.put("info", new Command("info", this, (param) -> {
-            printRepl("Heap: " + program);
+            printRepl("Heap: " + program.toString());
             return true;
         }, "Prints the information on the heap", false, ""));
 
