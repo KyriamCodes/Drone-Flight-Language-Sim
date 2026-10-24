@@ -72,78 +72,25 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
-        String nextId = ctx.ID().getText();
-        AeroScriptParser.EventContext ev = ctx.event();
+        String nextID = ctx.ID().getText();
 
-        Event event = null;
-        if (ev.LSQUARE() != null) {
-            String param = ev.ID().getText();
-            event = new Event(EventType.MESSAGE, param);
-        }
-        else if (ev.getText().equals("obstacle")) {
-            event = new Event(EventType.OBSTACLE, null);
-        }
-        else if (ev.getText().equals("lowbattery")) {
+        AeroScriptParser.EventContext eventCtx = ctx.event();
+        Event event;
+
+        if (eventCtx.getText().equals("lowbattery")) {
             event = new Event(EventType.LOW_BATTERY, null);
-        }
-        else throw new IllegalArgumentException(
-            "\nFound no matching reactionCTX.\n" +
-            "CTX: " + ctx + "\nIN TEXT FORMAT: " +
-            ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n"
-            );
-
-        return new Reaction(battery, event, nextId);
-
-//       String[] ctxString = ctx.getText().split("->");
-//       String nextID = ctxString[1];
-//
-//       if (ctx.getText().contains("lowbattery")) {
-//           if(battery.getBatteryLevel() < 20) {
-//               Event event = new Event(EventType.LOW_BATTERY, null);
-//
-//               return new Reaction(battery, event, nextID);
-//           }
-//       }
-
-
-//        if (ctx.getText().contains("obstacle")) {
-//            System.out.print("Input obstacle you run into: " );
-//            String obstacle = userInput.nextLine();
-// REPL COMMAND HER
-
-            //Make some kind of call to battery that input is needed
-            //battery.inputRequest() esc??
-            //battery.setReactionEvent()
-            //while (battery.getRequestStatus())  [checks that we still need a userinput, repl should make it false when inputed]
-            // (mby put a sleep here so it doesn't run too much?)
-/*
-            if(!obstacle.equalsIgnoreCase("")) {
-                Event event = new Event(EventType.OBSTACLE, null);
-
-                return new Reaction(battery, event, nextID);
-            }
+        } else if (eventCtx.getText().equals("obstacle")) {
+            event = new Event(EventType.OBSTACLE, null);
+        } else if (eventCtx.getText().equals("message")) {
+            String message = eventCtx.ID().getText();
+            event = new Event(EventType.MESSAGE, message);
+        } else {
+            throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
+                    "CTX: " + ctx + "\nIN TEXT FORMAT: " +
+                    ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
         }
 
-
-        if (ctx.getText().contains("message")) {
-            System.out.println("Input: " + ctxString[0] + " " + ctxString[1]);
-//            String message = userInput.nextLine()
-
-// REPL COMMAND HER
-
-            if(!message.equalsIgnoreCase("")) {
-                Event event = new Event(EventType.MESSAGE, message);
-
-                return new Reaction(battery, event, nextID);
-            }
-        }
-*/
- //       return null;}
-
-        //move the code below over to the catch-block?
-//        throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
-//                "CTX: " + ctx + "\nIN TEXT FORMAT: " +
-//                ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
+        return new Reaction(battery, event, nextID);
     }
 
 
@@ -189,6 +136,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
 
+    //action statements:
     @Override
     public Statement visitAcAscend(AeroScriptParser.AcAscendContext ctx) {
         return new AcAscend(battery, visitExpression(ctx.expression()), time, speed);
