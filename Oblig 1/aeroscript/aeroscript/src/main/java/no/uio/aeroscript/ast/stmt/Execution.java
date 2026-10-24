@@ -12,7 +12,6 @@ public class Execution extends Statement{
     private final String nextId;
     private final List<Statement> statements;
     private final boolean start;
-    private String messageKeyword = "";
 
     public Execution(Battery battery, String id, String nextId, boolean start) {
         super(battery);
@@ -40,23 +39,6 @@ public class Execution extends Statement{
 
     public boolean isStart() {
         return start;
-    }
-
-    public void setMessageKeyword(String keyword) {
-        this.messageKeyword = keyword;
-    }
-
-    public void receiveMessage(String param) {
-        if (messageKeyword.equals(param)) {
-            // TODO
-            // fakk 
-            // hvordan får jeg den til å gå til nextId og begynne å kjøre?
-        }
-        else {
-            throw new IllegalArgumentException(
-                "Command received: " + param + " does not match the expected command: " + messageKeyword
-            );
-        }
     }
 
     public String reactionList(Event event) {
