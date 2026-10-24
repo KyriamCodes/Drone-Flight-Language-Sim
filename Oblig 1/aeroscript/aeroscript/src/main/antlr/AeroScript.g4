@@ -30,7 +30,7 @@ POINT   : 'point';
 
 // Keywords
 NUMBER: [0-9]+('.'[0-9]+)?;
-ID: [a-zA-Z]+;      //defines ID here to keep it organized
+ID : [a-zA-Z_][a-zA-Z0-9_]*;     //defines ID here to keep it organized
 
 // Entry point
 program : ((expression)+

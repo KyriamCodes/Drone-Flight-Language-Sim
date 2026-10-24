@@ -18,7 +18,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Battery battery;
     Node time = null;
     Node speed = null;
-    List<Execution> executions = new ArrayList<>();
 
 
     public Interpreter(Battery battery) {
@@ -28,6 +27,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
+        List<Execution> executions = new ArrayList<>();
 
         for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
             Execution execution = visitExecution(executionContext);
@@ -73,7 +73,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
         String nextID = ctx.ID().getText();
-
         AeroScriptParser.EventContext eventCtx = ctx.event();
         Event event;
 
@@ -81,7 +80,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             event = new Event(EventType.LOW_BATTERY, null);
         } else if (eventCtx.getText().equals("obstacle")) {
             event = new Event(EventType.OBSTACLE, null);
-        } else if (eventCtx.getText().equals("message")) {
+        } else if (eventCtx.getText().equals("message") && eventCtx.ID() != null) {
             String message = eventCtx.ID().getText();
             event = new Event(EventType.MESSAGE, message);
         } else {

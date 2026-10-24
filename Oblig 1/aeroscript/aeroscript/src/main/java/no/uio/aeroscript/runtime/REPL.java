@@ -1,9 +1,8 @@
 package no.uio.aeroscript.runtime;
 
-import no.uio.aeroscript.ast.stmt.Execution;
-import no.uio.aeroscript.type.Memory;
+import no.uio.aeroscript.ast.event.Event;
+import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
-import no.uio.aeroscript.runtime.Command;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -56,13 +55,13 @@ public class REPL {
     //private final HashMap<Memory, Object> heap;
     private final HashMap<String, Command> commands = new HashMap<>();
     private final Map<String, Runnable> listeners;
-    private final Execution initialExecution;
     private boolean terminating = false;
+    protected ProgramNode program;
 
-    public REPL(Map<String, Runnable> listeners, Execution initialExecution) {
+    public REPL(Map<String, Runnable> listeners, ProgramNode program) {
         //this.heap = heap;
         this.listeners = listeners;
-        this.initialExecution = initialExecution;
+        this.program = program;
         initCommands();
     }
 
@@ -113,30 +112,37 @@ public class REPL {
         commands.put("help", new Command("help", this, (param) -> false, commands.keySet().toString(), false, ""));
         // for command "message" we get the message passed as parameter, we need to add
         // the trigger for the listener
-        commands.put("message", new Command("message", this, (param) -> {
-            Runnable listener = listeners.get(param);
-            if (listener != null) {
-                this.initialExecution.receiveMessage(param);
-            } else {
-                printRepl("No listener for message: " + param);
+        commands.put("message", new Command("message", this, param -> {
+            boolean handled = program.dispatch(new Event(EventType.MESSAGE, param));
+
+            if (!handled) {
+                printRepl("No matching message reaction for: " + param);
+                return false;
             }
             return true;
         }, "Send a message to the listener", true, "The message to send"));
 
-//        commands.put("info", new Command("info", this, (param) -> {
-//            printRepl("Heap: " + program);
-//            return true;
-//        }, "Prints the information on the heap", false, ""));
+        commands.put("info", new Command("info", this, (param) -> {
+            printRepl("Heap: " + program);
+            return true;
+        }, "Prints the information on the heap", false, ""));
 
         commands.put("exit", new Command("exit", this, (param) -> {
             terminate();
             return true;
         }, "Exits the REPL", false, ""));
 
-        commands.put("obstacle", new Command("obstacle", this, (param) -> {
-            printRepl("Obstacle registered in the way");
+        commands.put("obstacle", new Command("obstacle", this, param -> {
+            boolean handled = program.dispatch(new Event(EventType.OBSTACLE, null));
+
+            if (!handled) {
+                printRepl("No obstacle reaction is defined for the current execution.");
+                return false;
+            }
+
+            printRepl("Obstacle registered.");
             return true;
-        }, "Registers an obstacle that is in the drones path", true, ""));
+        }, "Registers an obstacle in the drone's path", false, ""));
     }
 
     public void terminate() {
