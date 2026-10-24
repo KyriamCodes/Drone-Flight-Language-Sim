@@ -1,5 +1,5 @@
 -> MissionControl {
-    on message [starttour] -> TakeOff
+    on message [starttour] -> TakeOffLand
 } -> TakeOffLand
 
 ScanAreaUntilOutOfBattery {

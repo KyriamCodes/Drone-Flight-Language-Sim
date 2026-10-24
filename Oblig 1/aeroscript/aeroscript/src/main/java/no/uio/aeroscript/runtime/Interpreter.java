@@ -80,7 +80,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
             event = new Event(EventType.LOW_BATTERY, null);
         } else if (eventCtx.getText().equals("obstacle")) {
             event = new Event(EventType.OBSTACLE, null);
-        } else if (eventCtx.getText().equals("message") && eventCtx.ID() != null) {
+        } else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
             String message = eventCtx.ID().getText();
             event = new Event(EventType.MESSAGE, message);
         } else {

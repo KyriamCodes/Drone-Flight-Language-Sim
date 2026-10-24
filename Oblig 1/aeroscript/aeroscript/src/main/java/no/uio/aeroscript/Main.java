@@ -39,7 +39,7 @@ public class Main {
 
             HashMap<String, Runnable> listener = new HashMap<>();
             REPL repl = new REPL(listener, program);
-            listener.put("launch", () -> {});
+            //listener.put("launch", () -> {});
 
 
             while(!repl.isTerminating() && userInput.hasNextLine()) {
