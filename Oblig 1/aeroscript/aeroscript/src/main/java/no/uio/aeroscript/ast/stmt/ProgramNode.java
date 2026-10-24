@@ -19,24 +19,30 @@ public class ProgramNode {
 
     public void validate() {
         for (Execution e : executions) {
-            if (e.getNextId() != null && !executionTable.containsKey(e.getNextId()))
-                throw new IllegalStateException("Unknown next execution: " + e.getNextId());
-            throw new IllegalArgumentException(
-                    "Unknown execution: " + e.getNextId());
-        }
-
-        for (Statement statement : executions) {
-            if (statement instanceof Reaction reaction
-                    && !executionTable.containsKey(reaction.getNewNextId())) {
+            if (e.getNextId() != null
+                    && !executionTable.containsKey(e.getNextId())) {
                 throw new IllegalStateException(
-                        "Unknown reaction target: " + reaction.getNewNextId()
+                        "Unknown next execution: " + e.getNextId()
                 );
+            }
+
+            for (Statement statement : e.getStatements()) {
+                if (statement instanceof Reaction reaction
+                        && !executionTable.containsKey(reaction.getNewNextId())) {
+                    throw new IllegalStateException(
+                            "Unknown reaction target: " + reaction.getNewNextId()
+                    );
+                }
             }
         }
     }
 
     public void startExecution() {
-        Execution current = executions.stream()
+        if (executions.isEmpty()) {
+            throw new IllegalStateException("Program has no executions");
+        }
+
+        currentExecution = executions.stream()
                 .filter(Execution::isStart).findFirst()
                 .orElse(executions.getFirst());
     }
@@ -46,21 +52,19 @@ public class ProgramNode {
         startExecution();
 
         while (currentExecution != null) {
-            currentExecution.execute();
-
             EventType eventType = currentExecution.execute();
 
             if (eventType != null) {
                 Event event = new Event(eventType, null);
                 String reactionNextId = currentExecution.reactionList(event);
 
-                if (reactionNextId != null) {
-                    currentExecution = executionTable.get(reactionNextId);
+                if (reactionNextId == null) {
+                    throw new IllegalArgumentException(
+                            "this eventtype does not have an execution to it: " + eventType
+                    );
                 }
 
-                throw new IllegalArgumentException(
-                        "this eventtype does not have an execution to it: " + eventType
-                );
+                currentExecution = executionTable.get(reactionNextId);
             }
 
             if (currentExecution.getNextId() == null) {

@@ -2,7 +2,6 @@ package no.uio.aeroscript;
 
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
-import no.uio.aeroscript.ast.stmt.Execution;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 import no.uio.aeroscript.runtime.Interpreter;
 import no.uio.aeroscript.runtime.REPL;
@@ -14,7 +13,6 @@ import java.util.Scanner;
 
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
-import java.util.concurrent.locks.ReentrantLock;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
@@ -26,7 +24,7 @@ public class Main {
             System.out.println("");
         }
 
-        String filePath = "src/main/resources/oblig 3/randomtour.aero";
+        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
         try {
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
@@ -44,7 +42,7 @@ public class Main {
             listener.put("launch", () -> {});
 
 
-            while(!repl.isTerminating() && !Objects.equals(userInput.nextLine(), "exit")) {
+            while(!repl.isTerminating() && userInput.hasNextLine()) {
                 if(userInput.nextLine().equalsIgnoreCase("exit")){
                     repl.command("exit", "exit");
                 }

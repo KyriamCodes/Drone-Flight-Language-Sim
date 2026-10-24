@@ -132,10 +132,17 @@ public class REPL {
             return true;
         }, "Exits the REPL", false, ""));
 
-        commands.put("obstacle", new Command("obstacle", this, (param) -> {
-            printRepl("Obstacle registered in the way");
+        commands.put("obstacle", new Command("obstacle", this, param -> {
+            boolean handled = program.dispatch(new Event(EventType.OBSTACLE, null));
+
+            if (!handled) {
+                printRepl("No obstacle reaction is defined for the current execution.");
+                return false;
+            }
+
+            printRepl("Obstacle registered.");
             return true;
-        }, "Registers an obstacle that is in the drones path", true, ""));
+        }, "Registers an obstacle in the drone's path", false, ""));
     }
 
     public void terminate() {

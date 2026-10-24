@@ -74,23 +74,14 @@ public class Execution extends Statement{
     @Override
     public EventType execute() {
         for (Statement statement : statements) {
-            if(statement != null) {
-                if (statement instanceof Reaction) {
+            if (statement == null || statement instanceof Reaction) {
+                continue;
+            }
 
-                    System.out.println("--This is a reaction--");
-                    Event event = ((Reaction) statement).getEvent();
+            EventType eventType = statement.execute();
 
-                    if(event.getEvent() == EventType.OBSTACLE){
-
-                    }
-
-                    if(event.getEvent() == EventType.OBSTACLE){
-
-                    }
-
-                } else {
-                    statement.execute();
-                }
+            if (eventType != null) {
+                return eventType;
             }
         }
 
