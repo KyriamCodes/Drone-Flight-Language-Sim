@@ -78,7 +78,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         if (eventCtx.getText().equals("lowbattery")) {
             event = new Event(EventType.LOW_BATTERY, null);
-        } else if (eventCtx.getText().equals("obstacle")) {
+        } else if (eventCtx.getText().contains("obstacle")) {
             event = new Event(EventType.OBSTACLE, null);
         } else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
             String message = eventCtx.ID().getText();
@@ -239,14 +239,14 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Object visitRange(AeroScriptParser.RangeContext ctx) {
         //For no range provided into random
         if (ctx == null) {
-            System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
+//            System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
 
             return new RangeNode();
         }
 
         //For 1 bound provided into random
         if (ctx.expression().size() == 1) {
-            System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.expression(0).getText() + " ---");
+//            System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.expression(0).getText() + " ---");
 
             return new RangeNode(
                     visitExpression(ctx.expression(0)));
@@ -254,8 +254,8 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         //For 2 bounds provided into random
         if (ctx.expression().size() == 2) {
-            System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.expression(0).getText()
-                    + " and UPPER BOUND: " + ctx.expression(1).getText() + " ---");
+//            System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.expression(0).getText()
+//                    + " and UPPER BOUND: " + ctx.expression(1).getText() + " ---");
 
             return new RangeNode(
                     visitExpression(ctx.expression(0)),
