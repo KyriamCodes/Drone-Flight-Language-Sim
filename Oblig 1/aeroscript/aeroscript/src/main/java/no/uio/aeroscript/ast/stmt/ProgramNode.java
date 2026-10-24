@@ -17,6 +17,8 @@ public class ProgramNode {
         for (Execution e : executions) executionTable.put(e.getId(), e);
     }
 
+
+    //checks that all executions were read correctly
     public void validate() {
         for (Execution e : executions) {
             if (e.getNextId() != null
@@ -34,6 +36,7 @@ public class ProgramNode {
                     );
                 }
             }
+            System.out.println(e.toString());
         }
     }
 

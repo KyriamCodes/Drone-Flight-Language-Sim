@@ -20,10 +20,6 @@ public class Main {
         Scanner userInput = new Scanner(System.in);
 
 
-        while(battery.getRequestStatus()){
-            System.out.println("");
-        }
-
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
         try {
@@ -39,7 +35,7 @@ public class Main {
 
             HashMap<String, Runnable> listener = new HashMap<>();
             REPL repl = new REPL(listener, program);
-            listener.put("launch", () -> {});
+//            listener.put("launch", () -> {});
 
             System.out.println("Initiating REPL....\n");
             System.out.println("Here are available inputs:\n");

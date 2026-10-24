@@ -74,8 +74,22 @@ public class Execution extends Statement{
     @Override
     public EventType execute() {
         for (Statement statement : statements) {
-            if (statement == null || statement instanceof Reaction) {
+            if (statement == null){
                 continue;
+            }
+
+            if (statement instanceof Reaction) {
+                if((((Reaction) statement).getEvent()).getEvent().equals(EventType.MESSAGE)){
+
+                }
+
+                if((((Reaction) statement).getEvent()).getEvent().equals(EventType.OBSTACLE)){
+
+                }
+
+                if((((Reaction) statement).getEvent()).getEvent().equals(EventType.LOW_BATTERY)){
+
+                }
             }
 
             EventType eventType = statement.execute();
