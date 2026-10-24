@@ -59,6 +59,17 @@ public class Execution extends Statement{
         }
     }
 
+    public String reactionList(Event event) {
+        for (Statement statement : statements) {
+            if (statement instanceof Reaction reaction
+                    && reaction.matches(event)) {
+                return reaction.getNewNextId();
+            }
+        }
+
+        return null;
+    }
+
 
     @Override
     public EventType execute() {

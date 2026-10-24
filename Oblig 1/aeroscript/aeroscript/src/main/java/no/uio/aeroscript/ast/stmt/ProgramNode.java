@@ -1,11 +1,16 @@
 package no.uio.aeroscript.ast.stmt;
 
+import no.uio.aeroscript.ast.event.Event;
+import no.uio.aeroscript.ast.event.EventType;
+
 import java.util.HashMap;
 import java.util.List;
 
 public class ProgramNode {
     private HashMap<String, Execution> executionTable = new HashMap<>();
     private final List<Execution> executions;
+    protected Execution currentExecution;
+
 
     public ProgramNode(List<Execution> executions) {
         this.executions = executions;
@@ -15,28 +20,78 @@ public class ProgramNode {
     public void validate() {
         for (Execution e : executions) {
             if (e.getNextId() != null && !executionTable.containsKey(e.getNextId()))
-                throw new IllegalStateException("Unkown next execution: " + e.getNextId());
+                throw new IllegalStateException("Unknown next execution: " + e.getNextId());
+            throw new IllegalArgumentException(
+                    "Unknown execution: " + e.getNextId());
+        }
+
+        for (Statement statement : executions) {
+            if (statement instanceof Reaction reaction
+                    && !executionTable.containsKey(reaction.getNewNextId())) {
+                throw new IllegalStateException(
+                        "Unknown reaction target: " + reaction.getNewNextId()
+                );
+            }
         }
     }
 
-    public void execute() {
+    public void startExecution() {
         Execution current = executions.stream()
                 .filter(Execution::isStart).findFirst()
                 .orElse(executions.getFirst());
-        while (current != null) {
-            current.execute();
-            if (current.getNextId() == null) {
-                current = null;
+    }
+
+
+    public void execute() {
+        startExecution();
+
+        while (currentExecution != null) {
+            currentExecution.execute();
+
+            EventType eventType = currentExecution.execute();
+
+            if (eventType != null) {
+                Event event = new Event(eventType, null);
+                String reactionNextId = currentExecution.reactionList(event);
+
+                if (reactionNextId != null) {
+                    currentExecution = executionTable.get(reactionNextId);
+                }
+
+                throw new IllegalArgumentException(
+                        "this eventtype does not have an execution to it: " + eventType
+                );
+            }
+
+            if (currentExecution.getNextId() == null) {
+                currentExecution = null;
             }
             else {
-                current = executionTable.get(current.getNextId());
+                currentExecution = executionTable.get(currentExecution.getNextId());
             }
         }
     }
+
 
     public Execution getInitialExecution() {
         return executions.getFirst();
     }
+
+    public synchronized boolean dispatch(Event event) {
+        if (currentExecution == null) {
+            startExecution();
+        }
+
+        String target = currentExecution.reactionList(event);
+
+        if (target == null) {
+            return false;
+        }
+
+        currentExecution = executionTable.get(target);
+        return true;
+    }
+
 
     @Override
     public String toString() {
