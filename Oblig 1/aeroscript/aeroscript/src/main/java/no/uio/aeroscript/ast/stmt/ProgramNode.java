@@ -2,6 +2,7 @@ package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.ast.event.EventType;
+import no.uio.aeroscript.runtime.REPL;
 
 import java.util.HashMap;
 import java.util.List;
@@ -51,11 +52,11 @@ public class ProgramNode {
     }
 
 
-    public void execute() {
+    public void execute(REPL repl) {
         startExecution();
 
         while (currentExecution != null) {
-            EventType eventType = currentExecution.execute();
+            EventType eventType = currentExecution.execute(repl);
 
             if (eventType != null) {
                 Event event = new Event(eventType, null);
@@ -79,7 +80,8 @@ public class ProgramNode {
         }
     }
 
-
+    //MISSING REACTION FOR MESSAGE!
+    //Maybe also for obstacle
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();
