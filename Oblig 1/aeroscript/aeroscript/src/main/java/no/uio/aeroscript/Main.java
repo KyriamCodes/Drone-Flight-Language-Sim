@@ -49,9 +49,9 @@ public class Main {
                 System.out.println("prompt: ");
                 String line = userInput.nextLine().trim();      //user input we get
 
-//                if (line.isEmpty()) {
-//                    program.execute(repl);
-//                }
+                if (line.isEmpty()) {
+                    program.execute(repl);
+                }
 
                 String[] parts = line.split("\\s+", 2);     //removes whitespace and creates a list w/ 2 elements
                 String command = parts[0];
