@@ -83,18 +83,17 @@ public class Execution extends Statement{
                             + "' to execute: " + newExecute);
 
                     String userInput = scanner.nextLine();
-                    if(userInput.equalsIgnoreCase(newExecute)){
-                        //Idk om vi burde terminate programet her elr ikke
+                    if(!userInput.equalsIgnoreCase(message)){
+                        repl.command("exit","exit");
                     }
 
 
-                    //Needs to be handled through repl by program.dispatch
-                    // TODO:
+
                     repl.command("message", message);
                 }
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.OBSTACLE)){
-                    String message = (((Reaction) statement).getEvent()).getMessage();
+                    String obstacle = (((Reaction) statement).getEvent()).getMessage();
                     String newExecute = ((Reaction) statement).getNewNextId();
 
 
@@ -103,24 +102,20 @@ public class Execution extends Statement{
                             " to execute: " + newExecute + "\n(Type nothing to skip)\n");
 
                     String userInput = scanner.nextLine();
-                    if(userInput.equalsIgnoreCase("")) {
-                        //Needs to be handled through repl by program.dispatch
-                        repl.command("obstacle", message);
+                    if(!userInput.equalsIgnoreCase("")) {
+                        repl.command("obstacle", obstacle);
                     }
                 }
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.LOW_BATTERY)){
-                    String message = (((Reaction) statement).getEvent()).getMessage();
 
                     System.out.println("Encountered lowbattery event!");
 
                     if(battery.getBatteryLevel() < 20){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
-                        battery.dockUsage(0,0);
-
                     }
-                    System.out.println("Battery level is sufficient");
+                    System.out.println("Battery level is sufficient, skipping event...\n");
 
 
                 }
