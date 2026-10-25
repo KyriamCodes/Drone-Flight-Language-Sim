@@ -76,14 +76,21 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         AeroScriptParser.EventContext eventCtx = ctx.event();
         Event event;
 
-        if (eventCtx.getText().equals("lowbattery")) {
+        //removes the space and checks if it says low battery
+        if (eventCtx.getText().replaceAll("\\s+", "").equals("lowbattery")) {
             event = new Event(EventType.LOW_BATTERY, null);
-        } else if (eventCtx.getText().contains("obstacle")) {
+        }
+
+        else if (eventCtx.getText().contains("obstacle")) {
             event = new Event(EventType.OBSTACLE, null);
-        } else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
+        }
+
+        else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
             String message = eventCtx.ID().getText();
             event = new Event(EventType.MESSAGE, message);
-        } else {
+        }
+
+        else {
             throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                     "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                     ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
