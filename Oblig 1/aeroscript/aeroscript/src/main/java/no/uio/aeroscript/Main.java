@@ -38,19 +38,27 @@ public class Main {
 //            listener.put("launch", () -> {});
 
             System.out.println("Initiating REPL....\n");
-            System.out.println("Here are available inputs:\n");
-            repl.command("help","help");
+            System.out.println("Write help for inputs.\n");
             System.out.println("\n");
 
-            while(!repl.isTerminating() && userInput.hasNextLine()) {
-                if(userInput.nextLine().equalsIgnoreCase("exit")){
-                    repl.command("exit", "exit");
-                }
+
+//            userInput.hasNextLine()
+            while(!repl.isTerminating()) {
+//                if(userInput.nextLine().equalsIgnoreCase("exit")){
+//                    repl.command("exit", "exit");
+//                }
+
+
 
                 //READ
+                System.out.println("\n Program read \n");
+
                 interpreter = new Interpreter(battery);
                 program = interpreter.visitProgram(programContext);
                 //EVALUATE
+
+                System.out.println("\n Program validate \n");
+
                 program.validate();
 
                 //PRINT
@@ -62,8 +70,8 @@ public class Main {
 //                if(u != ""){
 //                    repl.command(u, u);
 //                }
-
-                program.execute();
+                System.out.println("\n Program Execute \n");
+                program.execute(repl);
                 System.out.println("Input exit to quit:\n");
             }
 
