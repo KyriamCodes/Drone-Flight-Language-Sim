@@ -44,24 +44,21 @@ public class Main {
 
 //            userInput.hasNextLine()
             while(!repl.isTerminating()) {
-//                if(userInput.nextLine().equalsIgnoreCase("exit")){
-//                    repl.command("exit", "exit");
-//                }
+
 
 
 
                 //READ
                 System.out.println("\n Program read \n");
 
-                interpreter = new Interpreter(battery);
+//                interpreter = new Interpreter(battery);
                 program = interpreter.visitProgram(programContext);
-                //EVALUATE
 
                 System.out.println("\n Program validate \n");
 
                 program.validate();
+                System.out.println(program);
 
-                //PRINT
                 //System.out.println("AST: ");
                 //System.out.println(program + "\n");
 //
@@ -70,9 +67,18 @@ public class Main {
 //                if(u != ""){
 //                    repl.command(u, u);
 //                }
+
+                //Evaluate
                 System.out.println("\n Program Execute \n");
                 program.execute(repl);
+                System.out.println(program);
+
+                //Print
+
                 System.out.println("Input exit to quit:\n");
+                if(userInput.nextLine().equalsIgnoreCase("exit")){
+                    repl.command("exit", "exit");
+                }
             }
 
             userInput.close();
