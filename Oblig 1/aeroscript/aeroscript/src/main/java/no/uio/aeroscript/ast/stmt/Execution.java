@@ -11,11 +11,12 @@ import java.util.Scanner;
 
 public class Execution extends Statement{
     private final String id;
-    private final String nextId;
+    private String nextId;
     private final List<Statement> statements;
     private final boolean start;
     private final Scanner scanner = new Scanner(System.in);
 
+    String newExecute;
 
     public Execution(Battery battery, String id, String nextId, boolean start) {
         super(battery);
@@ -35,6 +36,11 @@ public class Execution extends Statement{
 
     public String getNextId() {
         return nextId;
+    }
+
+
+    public void setNextId(String newId) {
+        this.nextId = newId ;
     }
 
     public List<Statement> getStatements() {
@@ -71,13 +77,13 @@ public class Execution extends Statement{
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.MESSAGE)){
                     String message = (((Reaction) statement).getEvent()).getMessage();
-                    String newExecute = ((Reaction) statement).getNewNextId();
+                    this.newExecute = ((Reaction) statement).getNewNextId();
 
                     System.out.println("Encountered message event!\nType '" + message
                             + "' to execute: " + newExecute);
 
                     String userInput = scanner.nextLine();
-                    if(userInput.equalsIgnoreCase(message)){
+                    if(userInput.equalsIgnoreCase(newExecute)){
                         //Idk om vi burde terminate programet her elr ikke
                     }
 
@@ -119,7 +125,7 @@ public class Execution extends Statement{
 
                 }
             }
-
+            //Alltid null hvis reaction fordi reaction.execute == null
             EventType eventType = statement.execute();
 
             if (eventType != null) {
