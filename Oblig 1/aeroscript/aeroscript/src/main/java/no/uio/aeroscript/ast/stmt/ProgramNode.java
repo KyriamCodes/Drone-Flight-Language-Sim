@@ -93,8 +93,8 @@ public class ProgramNode {
             return false;
         }
 
-//        currentExecution = executionTable.get(target);
-        currentExecution.setNextId(executionTable.get(target).getId());
+        currentExecution = executionTable.get(target);
+//        currentExecution.setNextId(executionTable.get(target).getId());
         return true;
     }
 
