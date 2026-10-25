@@ -18,9 +18,8 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
         Battery battery = new Battery();
         Scanner userInput = new Scanner(System.in);
-
-
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
+
 
         try {
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
@@ -42,37 +41,36 @@ public class Main {
             System.out.println("\n");
 
 
-//            userInput.hasNextLine()
+            program.execute(repl);
+
+
             while(!repl.isTerminating()) {
-//                if(userInput.nextLine().equalsIgnoreCase("exit")){
-//                    repl.command("exit", "exit");
+
+                System.out.println("prompt: ");
+                String line = userInput.nextLine().trim();      //user input we get
+
+//                if (line.isEmpty()) {
+//                    program.execute(repl);
 //                }
 
+                String[] parts = line.split("\\s+", 2);     //removes whitespace and creates a list w/ 2 elements
+                String command = parts[0];
+                String extraCommand = (parts.length > 1 ? parts[1] : "");
+
+                repl.command(command, extraCommand);
 
 
-                //READ
-                System.out.println("\n Program read \n");
-
-                interpreter = new Interpreter(battery);
-                program = interpreter.visitProgram(programContext);
-                //EVALUATE
-
-                System.out.println("\n Program validate \n");
-
-                program.validate();
-
-                //PRINT
-                //System.out.println("AST: ");
-                //System.out.println(program + "\n");
+//                //READ
+//                System.out.println("\n Program read \n");
+//
+//                //EVALUATE
+//
+//                System.out.println("\n Program validate \n");
 //
 //
-//                String u = userInput.nextLine();
-//                if(u != ""){
-//                    repl.command(u, u);
-//                }
-                System.out.println("\n Program Execute \n");
-                program.execute(repl);
-                System.out.println("Input exit to quit:\n");
+//                System.out.println("\n Program Execute \n");
+//                program.execute(repl);
+//                System.out.println("Input exit to quit:\n");
             }
 
             userInput.close();
