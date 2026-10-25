@@ -37,7 +37,7 @@ public class ProgramNode {
                     );
                 }
             }
-            System.out.println(e.toString());
+//            System.out.println(e.toString());
         }
     }
 
@@ -93,7 +93,8 @@ public class ProgramNode {
             return false;
         }
 
-        currentExecution = executionTable.get(target);
+//        currentExecution = executionTable.get(target);
+        currentExecution.setNextId(executionTable.get(target).getId());
         return true;
     }
 
