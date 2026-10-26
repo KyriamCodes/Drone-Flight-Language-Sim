@@ -64,9 +64,9 @@ public class Execution extends Statement{
 
     //just has to be here rn cus i need repl to be passed in, but also want statements extends
     @Override
-    public EventType execute() {return null;}
+    public void execute() {}
 
-//    @Override
+    //@Override
     public EventType execute(REPL repl) {
         for (Statement statement : statements) {
             if (statement == null){
@@ -111,7 +111,7 @@ public class Execution extends Statement{
 
                     System.out.println("Encountered lowbattery event!");
 
-                    if(battery.getBatteryLevel() < 60){
+                    if(battery.getBatteryLevel() < 20){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
 
@@ -127,10 +127,9 @@ public class Execution extends Statement{
                 }
             }
             //Alltid null hvis reaction fordi reaction.execute == null
-            EventType eventType = statement.execute();
 
-            if (eventType != null) {
-                return eventType;
+            if (!(statement instanceof Reaction)){
+                statement.execute();
             }
         }
 

@@ -57,22 +57,24 @@ public class ProgramNode {
 
         while (currentExecution != null) {
             EventType eventType = currentExecution.execute(repl);
-
-            if (eventType != null) {
-                Event event = new Event(eventType, null);
-                String reactionNextId = currentExecution.reactionList(event);
-
-                if (reactionNextId == null) {
-                    throw new IllegalArgumentException(
-                            "this eventtype does not have an execution to it: " + eventType
-                    );
-                }
-
-                currentExecution = executionTable.get(reactionNextId);
-            }
+//
+//            if (eventType != null) {
+//                Event event = new Event(eventType, null);
+//                    String reactionNextId = currentExecution.reactionList(event);
+//
+//                    if (reactionNextId == null) {
+//                        throw new IllegalArgumentException(
+//                                "this eventtype does not have an execution to it: " + eventType
+//                        );
+//                    }
+//
+//
+//                currentExecution = executionTable.get(reactionNextId);
+//
+//            }
 
             if (currentExecution.getNextId() == null) {
-                currentExecution = null;
+                currentExecution.execute();
             }
             else {
                 currentExecution = executionTable.get(currentExecution.getNextId());
@@ -87,13 +89,14 @@ public class ProgramNode {
             startExecution();
         }
 
+        //TODO: DENNE BLE EMERGENCY LANDING (DENNE ENDRER CURRENTLY)
         String target = currentExecution.reactionList(event);
 
         if (target == null) {
             return false;
         }
 
-        currentExecution.setNextId(executionTable.get(target).getId());
+        currentExecution = executionTable.get(target);
         //currentExecution.setNextId(executionTable.get(target).getId());
         return true;
     }

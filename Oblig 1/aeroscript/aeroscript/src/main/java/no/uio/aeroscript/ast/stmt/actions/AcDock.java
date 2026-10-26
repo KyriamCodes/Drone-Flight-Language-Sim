@@ -1,6 +1,5 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
-import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -16,7 +15,7 @@ public class AcDock extends Statement {
     }
 
     @Override
-    public EventType execute() {
+    public void execute() {
         System.out.println("Docking Drone ....");
 
         //turns the nodes into numbers they can read
@@ -31,6 +30,6 @@ public class AcDock extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
-        return battery.dockUsage(timeNumber, speedNumber);
+        battery.dockUsage(timeNumber, speedNumber);
     }
 }

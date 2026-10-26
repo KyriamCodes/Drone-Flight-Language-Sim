@@ -103,7 +103,7 @@ public class REPL {
         }
 
         float time = Duration.between(start, LocalTime.now()).toMillis() / 1000f;
-        printRepl("Command executed in " + time + " seconds");
+        printRepl("Command executed in " + time + " seconds\n");
 
         return result;
     }

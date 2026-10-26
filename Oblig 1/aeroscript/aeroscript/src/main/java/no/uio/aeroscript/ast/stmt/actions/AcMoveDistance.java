@@ -1,6 +1,5 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
-import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -20,7 +19,7 @@ public class AcMoveDistance extends Statement {
 
 
     @Override
-    public EventType execute() {
+    public void execute() {
         float distanceNumber = distance.asNumber(distance.evaluate());
         float timeNumber = 0;
         float speedNumber = 0;
@@ -36,6 +35,6 @@ public class AcMoveDistance extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
-        return battery.moveUsage(distanceNumber, timeNumber, speedNumber);
+        battery.moveUsage(distanceNumber, timeNumber, speedNumber);
     }
 }
