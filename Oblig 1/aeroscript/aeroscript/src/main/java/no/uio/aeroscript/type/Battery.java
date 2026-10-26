@@ -7,7 +7,7 @@ public class Battery {
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
     //everything used will start off with default values which we can manually change if needed (rare tho)
-    protected float batteryLevel = 100;
+    protected float batteryLevel = 70;
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
@@ -40,7 +40,9 @@ public class Battery {
     public EventType depleteBattery(float percent) {
         batteryLevel -= Math.abs(percent);
         if (batteryLevel < 0) {
-            throw new IndexOutOfBoundsException("There is not enough battery to execute this task");
+            batteryLevel = 0;
+            return EventType.LOW_BATTERY;
+
         }
         else if (batteryLevel <= 20) {
             return EventType.LOW_BATTERY;

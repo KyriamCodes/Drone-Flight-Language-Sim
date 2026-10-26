@@ -143,10 +143,24 @@ public class REPL {
             printRepl("Obstacle registered.");
             return true;
         }, "Registers an obstacle in the drone's path", false, ""));
+
+        commands.put("lowbattery", new Command("lowbattery", this, param -> {
+            boolean handled = program.dispatch(new Event(EventType.LOW_BATTERY, null));
+
+            if (!handled) {
+                printRepl("No lowbattery reaction is defined for the current execution.");
+                return false;
+            }
+
+            return true;
+
+        }, "Registers an lowbattery in the drone's path", false, ""));
     }
 
     public void terminate() {
         System.out.println("Terminating the REPL");
         this.terminating = true;
     }
+
+
 }

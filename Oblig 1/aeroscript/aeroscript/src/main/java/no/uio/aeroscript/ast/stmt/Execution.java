@@ -103,7 +103,7 @@ public class Execution extends Statement{
 
                     String userInput = scanner.nextLine();
                     if(!userInput.equalsIgnoreCase("")) {
-                        repl.command("obstacle", obstacle);
+                        repl.command("obstacle", newExecute);
                     }
                 }
 
@@ -111,11 +111,17 @@ public class Execution extends Statement{
 
                     System.out.println("Encountered lowbattery event!");
 
-                    if(battery.getBatteryLevel() < 20){
+                    if(battery.getBatteryLevel() < 60){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
+
+                        repl.command("lowbattery","lowbattery");
+
+                        break;
+
+                    }else{
+                        System.out.println("Battery level is sufficient, skipping event...\n");
                     }
-                    System.out.println("Battery level is sufficient, skipping event...\n");
 
 
                 }
