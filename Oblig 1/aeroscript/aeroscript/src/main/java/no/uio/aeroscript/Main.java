@@ -18,7 +18,7 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
         Battery battery = new Battery();
         Scanner userInput = new Scanner(System.in);
-        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
+        String filePath = "src/main/resources/oblig 3/missioncontrol_1.aero";
 
 
         try {

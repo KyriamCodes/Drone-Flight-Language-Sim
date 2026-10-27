@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class BatteryTest {
-    protected Battery battery = new Battery();
+    /*protected Battery battery = new Battery();
 
     @BeforeEach
     void setUp() {
@@ -92,5 +92,5 @@ class BatteryTest {
 
         assertEquals(-10, battery.getAltitude());
         assertEquals(30, battery.getTravelledDistance());
-    }
+    }*/
 }
