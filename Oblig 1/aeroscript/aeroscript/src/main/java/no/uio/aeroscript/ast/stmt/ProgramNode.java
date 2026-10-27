@@ -1,7 +1,6 @@
 package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.event.Event;
-import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.runtime.REPL;
 
 import java.util.HashMap;
@@ -37,7 +36,6 @@ public class ProgramNode {
                     );
                 }
             }
-//            System.out.println(e.toString());
         }
     }
 
@@ -55,41 +53,24 @@ public class ProgramNode {
     public void execute(REPL repl) {
         startExecution();
 
-        while (currentExecution != null) {
-            EventType eventType = currentExecution.execute(repl);
-//
-//            if (eventType != null) {
-//                Event event = new Event(eventType, null);
-//                    String reactionNextId = currentExecution.reactionList(event);
-//
-//                    if (reactionNextId == null) {
-//                        throw new IllegalArgumentException(
-//                                "this eventtype does not have an execution to it: " + eventType
-//                        );
-//                    }
-//
-//
-//                currentExecution = executionTable.get(reactionNextId);
-//
-//            }
+        int i = 0;
 
-            if (currentExecution.getNextId() == null) {
-                currentExecution.execute();
-            }
-            else {
+        while (currentExecution != null) {
+            System.out.println("Iteration number:" + (i+=1));
+            String executed = currentExecution.getId();
+            currentExecution.execute(repl);
+
+            if((currentExecution.getId().equalsIgnoreCase(executed))){
                 currentExecution = executionTable.get(currentExecution.getNextId());
             }
         }
     }
 
-    //MISSING REACTION FOR MESSAGE!
-    //Maybe also for obstacle
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();
         }
 
-        //TODO: DENNE BLE EMERGENCY LANDING (DENNE ENDRER CURRENTLY)
         String target = currentExecution.reactionList(event);
 
         if (target == null) {
@@ -97,7 +78,6 @@ public class ProgramNode {
         }
 
         currentExecution = executionTable.get(target);
-        //currentExecution.setNextId(executionTable.get(target).getId());
         return true;
     }
 
