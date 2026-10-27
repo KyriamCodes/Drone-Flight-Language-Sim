@@ -7,6 +7,7 @@ import no.uio.aeroscript.type.Battery;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Execution extends Statement{
@@ -83,7 +84,35 @@ public class Execution extends Statement{
                             + "' to execute: " + newExecute);
 
                     String userInput = scanner.nextLine();
-                    if(!userInput.equalsIgnoreCase(message)){
+
+                    while(userInput.equalsIgnoreCase("help") || userInput.equalsIgnoreCase("info")
+                    || !userInput.equalsIgnoreCase(message)){
+
+                        if(userInput.equalsIgnoreCase("help")){
+                            repl.command("help","help");
+
+                            userInput = scanner.nextLine();
+                        }
+
+                        if(userInput.equalsIgnoreCase("info")){
+                            repl.command("info","info");
+
+                            userInput = scanner.nextLine();
+                        }
+
+                        if(!userInput.equalsIgnoreCase(message)){
+                            System.out.println("Input not recognized...\nTry again..\n");
+
+                            System.out.println("Encountered message event!\nType '" + message
+                                    + "' to execute: " + newExecute);
+
+                            userInput = scanner.nextLine();
+
+                        }
+                    }
+
+                    if(userInput.equalsIgnoreCase("exit")){
+                        System.out.println("Exiting...");
                         repl.command("exit","exit");
                         exiting = true;
 
@@ -104,6 +133,25 @@ public class Execution extends Statement{
                             "Type exit to stop the program\n");
 
                     String userInput = scanner.nextLine();
+
+
+                    while(userInput.equalsIgnoreCase("help") || userInput.equalsIgnoreCase("info")){
+
+                        if(userInput.equalsIgnoreCase("help")){
+                            repl.command("help","help");
+
+                            userInput = scanner.nextLine();
+                        }
+
+                        if(userInput.equalsIgnoreCase("info")){
+                            repl.command("info","info");
+
+                            userInput = scanner.nextLine();
+                        }
+
+
+                    }
+
                     if (userInput.equalsIgnoreCase("exit")) {
                         repl.command("exit", "exit");
                         exiting = true;
