@@ -18,7 +18,7 @@ public class AcTurn extends Statement {
         else{this.angle = (float) ((-1) * angleNumber);}
     }
 
-    public AcTurn(Battery battery, Node angle, String leftOrRight, Float time, Float speed) {
+    public AcTurn(Battery battery, String leftOrRight, Node angle, Float time, Float speed) {
         super(battery);
         float angleNumber = angle.asNumber(angle.evaluate());
         if(Objects.equals(leftOrRight, "right")){this.angle = angleNumber;}
