@@ -186,7 +186,7 @@ public class Execution extends Statement{
 
                     System.out.println("Encountered lowbattery event!");
 
-                    if(battery.getBatteryLevel() < 50){
+                    if(battery.getBatteryLevel() < 20){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
 
