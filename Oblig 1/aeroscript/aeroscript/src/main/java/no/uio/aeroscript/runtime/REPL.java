@@ -7,7 +7,6 @@ import no.uio.aeroscript.ast.stmt.ProgramNode;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -52,15 +51,11 @@ class Command {
 }
 
 public class REPL {
-    //private final HashMap<Memory, Object> heap;
     private final HashMap<String, Command> commands = new HashMap<>();
-    private final Map<String, Runnable> listeners;
     private boolean terminating = false;
     protected ProgramNode program;
 
-    public REPL(Map<String, Runnable> listeners, ProgramNode program) {
-        //this.heap = heap;
-        this.listeners = listeners;
+    public REPL(ProgramNode program) {
         this.program = program;
         initCommands();
     }
