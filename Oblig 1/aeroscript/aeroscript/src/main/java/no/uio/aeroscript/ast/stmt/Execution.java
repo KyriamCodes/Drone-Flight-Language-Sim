@@ -109,6 +109,14 @@ public class Execution extends Statement{
                             userInput = scanner.nextLine();
 
                         }
+
+                        if(userInput.equalsIgnoreCase("exit")){
+                            System.out.println("Exiting...");
+                            repl.command("exit","exit");
+                            exiting = true;
+
+                            break;
+                        }
                     }
 
                     if(userInput.equalsIgnoreCase("exit")){
@@ -147,6 +155,14 @@ public class Execution extends Statement{
                             repl.command("info","info");
 
                             userInput = scanner.nextLine();
+                        }
+
+                        if(userInput.equalsIgnoreCase("exit")){
+                            System.out.println("Exiting...");
+                            repl.command("exit","exit");
+                            exiting = true;
+
+                            break;
                         }
 
 

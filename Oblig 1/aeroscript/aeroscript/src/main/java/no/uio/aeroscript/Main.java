@@ -14,7 +14,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         Battery battery = new Battery();
-        String filePath = "src/main/resources/oblig 3/randomtour.aero";
+        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
 
         try {
