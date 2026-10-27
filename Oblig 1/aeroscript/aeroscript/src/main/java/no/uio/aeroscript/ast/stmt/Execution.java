@@ -39,10 +39,6 @@ public class Execution extends Statement{
     }
 
 
-    public void setNextId(String newId) {
-        this.nextId = newId ;
-    }
-
     public List<Statement> getStatements() {
         return statements;
     }
@@ -67,7 +63,7 @@ public class Execution extends Statement{
     public void execute() {}
 
     //@Override
-    public EventType execute(REPL repl) {
+    public Execution execute(REPL repl) {
         for (Statement statement : statements) {
             if (statement == null){
                 continue;
@@ -85,6 +81,8 @@ public class Execution extends Statement{
                     String userInput = scanner.nextLine();
                     if(!userInput.equalsIgnoreCase(message)){
                         repl.command("exit","exit");
+
+                        break;
                     }
 
 
@@ -93,25 +91,32 @@ public class Execution extends Statement{
                 }
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.OBSTACLE)){
-                    String obstacle = (((Reaction) statement).getEvent()).getMessage();
                     String newExecute = ((Reaction) statement).getNewNextId();
 
 
                     System.out.println("Encountered obstacle event!" +
-                            "\nType what obstacle you encountered" +
-                            " to execute: " + newExecute + "\n(Type nothing to skip)\n");
+                            "\nType what obstacle you encountered to execute: " + newExecute +
+                            "\nType no to skip\n" +
+                            "Type exit to stop the program\n");
 
                     String userInput = scanner.nextLine();
-                    if(!userInput.equalsIgnoreCase("")) {
-                        repl.command("obstacle", newExecute);
+                    if (userInput.equalsIgnoreCase("exit")) {
+                        repl.command("exit", "exit");
+                        break;
                     }
+
+                    if (!userInput.equalsIgnoreCase("no")) {
+                        repl.command("obstacle", newExecute);
+
+                    }
+
                 }
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.LOW_BATTERY)){
 
                     System.out.println("Encountered lowbattery event!");
 
-                    if(battery.getBatteryLevel() < 20){
+                    if(battery.getBatteryLevel() < 50){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
 
