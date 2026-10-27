@@ -15,7 +15,9 @@ public class Execution extends Statement{
     private final List<Statement> statements;
     private final boolean start;
     private final Scanner scanner = new Scanner(System.in);
-    protected String newExecute;
+    private boolean exiting = false;
+
+    String newExecute;
 
     public Execution(Battery battery, String id, String nextId, boolean start) {
         super(battery);
@@ -35,6 +37,9 @@ public class Execution extends Statement{
 
     public String getNextId() {
         return nextId;
+    }
+    public boolean getExiting(){
+        return exiting;
     }
 
 
@@ -80,6 +85,7 @@ public class Execution extends Statement{
                     String userInput = scanner.nextLine();
                     if(!userInput.equalsIgnoreCase(message)){
                         repl.command("exit","exit");
+                        exiting = true;
 
                         break;
                     }
@@ -100,6 +106,8 @@ public class Execution extends Statement{
                     String userInput = scanner.nextLine();
                     if (userInput.equalsIgnoreCase("exit")) {
                         repl.command("exit", "exit");
+                        exiting = true;
+
                         break;
                     }
 
