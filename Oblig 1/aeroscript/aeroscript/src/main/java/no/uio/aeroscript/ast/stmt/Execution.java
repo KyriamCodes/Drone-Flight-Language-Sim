@@ -91,7 +91,6 @@ public class Execution extends Statement{
                     }
 
 
-
                     repl.command("message", message);
                 }
 
@@ -138,11 +137,8 @@ public class Execution extends Statement{
 
                 }
             }
-            //Alltid null hvis reaction fordi reaction.execute == null
-
-            if (!(statement instanceof Reaction)){
-                statement.execute();
-            }
+            //this will not be a reaction, and we can execute it like normal
+            statement.execute();
         }
 
         return null;

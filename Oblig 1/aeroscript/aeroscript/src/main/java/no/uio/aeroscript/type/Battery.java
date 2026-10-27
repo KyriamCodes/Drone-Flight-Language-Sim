@@ -1,13 +1,10 @@
 package no.uio.aeroscript.type;
 
-import jdk.jfr.Event;
-import no.uio.aeroscript.ast.event.EventType;
-
 public class Battery {
     //defines the start variables.
     //did not make a constructor for this class as we see no point in having it
     //everything used will start off with default values which we can manually change if needed (rare tho)
-    protected float batteryLevel = 300;
+    protected float batteryLevel = 100;
     protected float altitude = 0;
     protected float travelledDistance = 0;
     protected Point currentPoint = new Point(0,0);
@@ -53,8 +50,6 @@ public class Battery {
     public void dockUsage(float time, float speed) {
         float usage = (float) (altitude + (time * 0.1) + speed);
 
-        //checks for low-battery warnings for reaction
-        //have this here to get the function to return earlier if needed
         depleteBattery(usage);
 
 
