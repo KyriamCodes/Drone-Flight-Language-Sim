@@ -1,7 +1,6 @@
 package no.uio.aeroscript.ast.stmt;
 
 import no.uio.aeroscript.ast.event.Event;
-import no.uio.aeroscript.ast.event.EventType;
 import no.uio.aeroscript.runtime.REPL;
 
 import java.util.HashMap;
@@ -37,7 +36,6 @@ public class ProgramNode {
                     );
                 }
             }
-//            System.out.println(e.toString());
         }
     }
 
@@ -68,14 +66,11 @@ public class ProgramNode {
         }
     }
 
-    //MISSING REACTION FOR MESSAGE!
-    //Maybe also for obstacle
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();
         }
 
-        //TODO: DENNE BLE EMERGENCY LANDING (DENNE ENDRER CURRENTLY)
         String target = currentExecution.reactionList(event);
 
         if (target == null) {
@@ -83,7 +78,6 @@ public class ProgramNode {
         }
 
         currentExecution = executionTable.get(target);
-        //currentExecution.setNextId(executionTable.get(target).getId());
         return true;
     }
 
