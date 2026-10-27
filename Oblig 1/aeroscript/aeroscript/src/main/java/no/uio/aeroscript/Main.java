@@ -44,36 +44,7 @@ public class Main {
             program.execute(repl);
 
 
-            while(!repl.isTerminating()) {
 
-                System.out.println("prompt: ");
-                String line = userInput.nextLine().trim();      //user input we get
-
-                if (line.isEmpty()) {
-                    program.execute(repl);
-                }
-
-                String[] parts = line.split("\\s+", 2);     //removes whitespace and creates a list w/ 2 elements
-                String command = parts[0];
-                String extraCommand = (parts.length > 1 ? parts[1] : "");
-
-                repl.command(command, extraCommand);
-
-
-//                //READ
-//                System.out.println("\n Program read \n");
-//
-//                //EVALUATE
-//
-//                System.out.println("\n Program validate \n");
-//
-//
-//                System.out.println("\n Program Execute \n");
-//                program.execute(repl);
-//                System.out.println("Input exit to quit:\n");
-            }
-
-            userInput.close();
 
         } catch (Exception e) {
             System.err.println("Error while parsing " + filePath);

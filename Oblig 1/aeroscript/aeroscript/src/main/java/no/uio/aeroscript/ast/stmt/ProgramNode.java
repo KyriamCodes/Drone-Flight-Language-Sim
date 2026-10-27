@@ -55,28 +55,14 @@ public class ProgramNode {
     public void execute(REPL repl) {
         startExecution();
 
-        while (currentExecution != null) {
-            EventType eventType = currentExecution.execute(repl);
-//
-//            if (eventType != null) {
-//                Event event = new Event(eventType, null);
-//                    String reactionNextId = currentExecution.reactionList(event);
-//
-//                    if (reactionNextId == null) {
-//                        throw new IllegalArgumentException(
-//                                "this eventtype does not have an execution to it: " + eventType
-//                        );
-//                    }
-//
-//
-//                currentExecution = executionTable.get(reactionNextId);
-//
-//            }
+        int i = 0;
 
-            if (currentExecution.getNextId() == null) {
-                currentExecution.execute();
-            }
-            else {
+        while (currentExecution != null) {
+            System.out.println("Iteration number:" + (i+=1));
+            String executed = currentExecution.getId();
+            currentExecution.execute(repl);
+
+            if((currentExecution.getId().equalsIgnoreCase(executed))){
                 currentExecution = executionTable.get(currentExecution.getNextId());
             }
         }
