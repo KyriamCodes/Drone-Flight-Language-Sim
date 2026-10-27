@@ -14,6 +14,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         Battery battery = new Battery();
+        Scanner userInput = new Scanner(System.in);
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
 
@@ -28,7 +29,8 @@ public class Main {
             ProgramNode program = interpreter.visitProgram(programContext);
             program.validate();
 
-            REPL repl = new REPL(program);
+            HashMap<String, Runnable> listener = new HashMap<>();
+            REPL repl = new REPL(listener, program);
 
             System.out.println("Initiating REPL....\n");
             System.out.println("Write help for inputs.\n");
