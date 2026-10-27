@@ -104,7 +104,8 @@ public class REPL {
     }
 
     private void initCommands() {
-        commands.put("help", new Command("help", this, (param) -> false, commands.keySet().toString(), false, ""));
+        commands.put("help", new Command("help", this, (param) -> false, "Shows commands in program", false, ""));
+
         // for command "message" we get the message passed as parameter, we need to add
         // the trigger for the listener
         commands.put("message", new Command("message", this, param -> {
@@ -115,7 +116,7 @@ public class REPL {
                 return false;
             }
             return true;
-        }, "Send a message to the listener", true, "The message to send"));
+        }, "Only available when Message event encountered!", true, ""));// Send a message to the listener, true, The message to send
 
         commands.put("info", new Command("info", this, (param) -> {
             printRepl("Heap: " + program.toString());
@@ -137,7 +138,7 @@ public class REPL {
 
             printRepl("Obstacle registered.");
             return true;
-        }, "Registers an obstacle in the drone's path", false, ""));
+        }, "Only available when Obstacle event encountered!", false, "")); //Registers an obstacle in the drone's path
 
         commands.put("lowbattery", new Command("lowbattery", this, param -> {
             boolean handled = program.dispatch(new Event(EventType.LOW_BATTERY, null));
@@ -149,7 +150,7 @@ public class REPL {
 
             return true;
 
-        }, "Registers an lowbattery in the drone's path", false, ""));
+        }, "Only available when lowbattery event encountered!", false, "")); //Registers a low-battery in the drone's path
     }
 
     public void terminate() {

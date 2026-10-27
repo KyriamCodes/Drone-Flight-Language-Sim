@@ -57,8 +57,12 @@ public class ProgramNode {
 
         while (currentExecution != null) {
             System.out.println("Iteration number:" + (i+=1));
+            System.out.println("Execution: " + currentExecution);
             String executed = currentExecution.getId();
             currentExecution.execute(repl);
+            if(currentExecution.getExiting()){
+                break;
+            }
 
             if((currentExecution.getId().equalsIgnoreCase(executed))){
                 currentExecution = executionTable.get(currentExecution.getNextId());
