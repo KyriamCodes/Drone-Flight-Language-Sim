@@ -15,13 +15,11 @@ public class Main {
         Battery battery = new Battery();
         String filePath = "src/main/resources/oblig 3/missioncontrol_1.aero";
 
-
         try {
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
             CommonTokenStream tokens = new CommonTokenStream(lexer);
             AeroScriptParser parser = new AeroScriptParser(tokens);
             AeroScriptParser.ProgramContext programContext = parser.program();
-
 
             Interpreter interpreter = new Interpreter(battery);
             ProgramNode program = interpreter.visitProgram(programContext);
@@ -32,7 +30,6 @@ public class Main {
             System.out.println("Initiating REPL....\n");
             System.out.println("Write help for inputs.\n");
             System.out.println("\n");
-
 
             program.execute(repl);
 

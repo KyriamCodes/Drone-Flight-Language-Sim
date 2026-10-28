@@ -7,7 +7,6 @@ import no.uio.aeroscript.type.Battery;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Execution extends Statement{
@@ -17,8 +16,7 @@ public class Execution extends Statement{
     private final boolean start;
     private final Scanner scanner = new Scanner(System.in);
     private boolean exiting = false;
-
-    String newExecute;
+    public String newExecute;
 
     public Execution(Battery battery, String id, String nextId, boolean start) {
         super(battery);
@@ -42,7 +40,6 @@ public class Execution extends Statement{
     public boolean getExiting(){
         return exiting;
     }
-
 
     public List<Statement> getStatements() {
         return statements;
