@@ -43,9 +43,6 @@ public class ActionsTest {
         action = new AcAscend(battery, distance, time, speed);
         assertDoesNotThrow(action::execute);
 
-        //distance = new NumberNode((float) -10);
-        //time = new NumberNode((float) 0);
-        //time = new NumberNode((float) 0);
         action = new AcAscend(battery, null, null, null);
         assertThrows(NullPointerException.class, action::execute);
     }
