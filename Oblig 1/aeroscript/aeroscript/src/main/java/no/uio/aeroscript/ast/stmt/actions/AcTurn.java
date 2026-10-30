@@ -34,22 +34,25 @@ public class AcTurn extends Statement {
         Type angleType = angle.typeCheck();
 
 
-        if(angleType != Type.NUM){
-            throw new TypeError("Distance is not a Number type in AcMoveDistance");
+
+        if(angleType != Type.NUM && angleType != Type.RANGE){
+            throw new TypeError("Angle is not a Number or Range type in AcTurn");
         }
 
         if (time != null) {
             Type timeType = time.typeCheck();
 
-            if(timeType != Type.NUM){
-                throw new TypeError("Time is not a Number type in AcMoveDistance");
+
+            if(timeType != Type.NUM && timeType != Type.RANGE){
+                throw new TypeError("Time is not a Number or Range type in AcTurn");
             }
         }
+
         if (speed != null) {
             Type speedType = speed.typeCheck();
 
-            if(speedType != Type.NUM){
-                throw new TypeError("Speed is not a Number type in AcMoveDistance");
+            if (speedType != Type.NUM && speedType != Type.RANGE) {
+                throw new TypeError("Speed is not a Number or Range type in AcTurn");
             }
         }
 
