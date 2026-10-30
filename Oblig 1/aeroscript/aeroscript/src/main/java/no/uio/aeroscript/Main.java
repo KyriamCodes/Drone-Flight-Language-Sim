@@ -1,5 +1,7 @@
 package no.uio.aeroscript;
 
+import no.uio.aeroscript.Typechecks.TypeChecker;
+import no.uio.aeroscript.Typechecks.TypeError;
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
@@ -26,6 +28,16 @@ public class Main {
 
             Interpreter interpreter = new Interpreter(battery);
             ProgramNode program = interpreter.visitProgram(programContext);
+            TypeChecker typeChecker = new TypeChecker(program);
+
+            try{
+                typeChecker.check();
+            } catch (TypeError e) {
+                System.out.println("TypeError during type checking:\n " +
+                        e.getMessage());
+                return;
+            }
+
             program.validate();
 
             REPL repl = new REPL(program);

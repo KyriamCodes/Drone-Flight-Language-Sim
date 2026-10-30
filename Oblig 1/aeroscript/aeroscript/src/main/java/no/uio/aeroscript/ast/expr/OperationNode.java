@@ -1,5 +1,8 @@
 package no.uio.aeroscript.ast.expr;
 
+import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.Typechecks.TypeError;
+
 public class OperationNode extends Node {
     private final String OPERATION;
     private final Node LEFT;
@@ -17,6 +20,26 @@ public class OperationNode extends Node {
         this.OPERATION = operation;
         this.LEFT = left;
         this.RIGHT = null;
+    }
+
+    @Override
+    public Type typeCheck(){
+        Type leftType = LEFT.typeCheck();
+
+        if (leftType != Type.NUM) {
+            throw new TypeError("Left operand is not a number for operator: " + OPERATION);
+        }
+
+        if(RIGHT != null) {
+            Type rightType = RIGHT.typeCheck();
+
+            if (rightType != Type.NUM) {
+                throw new TypeError("Right operand is not a number for operator: " + OPERATION);
+            }
+        }
+
+        return Type.NUM;
+
     }
 
     @Override
