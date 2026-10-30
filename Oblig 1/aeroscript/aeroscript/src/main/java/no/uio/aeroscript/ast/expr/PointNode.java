@@ -1,5 +1,6 @@
 package no.uio.aeroscript.ast.expr;
 
+import no.uio.aeroscript.Typechecks.Type;
 import no.uio.aeroscript.type.Point;
 
 public class PointNode extends Node {
@@ -13,7 +14,10 @@ public class PointNode extends Node {
         this.RIGHT = right;
     }
 
-
+    @Override
+    public Type typeCheck(){
+        return Type.POINT;
+    }
 
 
     @Override

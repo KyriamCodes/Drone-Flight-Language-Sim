@@ -25,6 +25,12 @@ public class Reaction extends Statement {
         return event.matches(newEvent);
     }
 
+
+    @Override
+    public void typeCheck() {
+        event.getEvent().typeCheck();
+    }
+
     @Override
     public void execute() {
         //since we are not using this as a class that will do the execution, just hold onto the information,

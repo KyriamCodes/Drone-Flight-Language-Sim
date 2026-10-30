@@ -18,13 +18,8 @@ public class Event {
         return message;
     }
 
-
     public Event obstacle() {
         return new Event(EventType.OBSTACLE, null);
-    }
-
-    public Event lowBattery() {
-        return new Event(EventType.LOW_BATTERY, null);
     }
 
     public Event message(String message) {
@@ -42,6 +37,10 @@ public class Event {
         }
 
         return true;
+    }
+
+    public void typeCheck() {
+
     }
 
     @Override

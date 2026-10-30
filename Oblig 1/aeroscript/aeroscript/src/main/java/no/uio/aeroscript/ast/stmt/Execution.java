@@ -7,7 +7,6 @@ import no.uio.aeroscript.type.Battery;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Execution extends Statement{
@@ -61,6 +60,13 @@ public class Execution extends Statement{
         }
 
         return null;
+    }
+
+    @Override
+    public void typeCheck() {
+        for (Statement statement: statements) {
+            statement.typeCheck();
+        }
     }
 
     //just has to be here rn cus i need repl to be passed in, but also want statements extends

@@ -161,7 +161,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitAcTurn(AeroScriptParser.AcTurnContext ctx) {
-        return new AcTurn(battery, ctx.getText(), visitExpression(ctx.expression()));
+        return new AcTurn(battery, visitExpression(ctx.expression()),  ctx.getText(), time, speed);
     }
 
     @Override

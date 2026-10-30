@@ -1,5 +1,7 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.Typechecks.TypeError;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -15,6 +17,22 @@ public class AcDescendAir extends Statement {
         this.distance = distance;
         this.time = time;
         this.speed = speed;
+    }
+
+    @Override
+    public void typeCheck(){
+        Type distanceType = distance.typeCheck();
+        Type timeType = time.typeCheck();
+        Type speedType = speed.typeCheck();
+        if(distanceType != Type.NUM){
+            throw new TypeError("Distance is not a Number type in AcDescendAir");
+        }
+        if(timeType != Type.NUM){
+            throw new TypeError("Time is not a Number type in AcDescendAir");
+        }
+        if(speedType != Type.NUM){
+            throw new TypeError("Speed is not a Number type in AcDescendAir");
+        }
     }
 
     @Override
