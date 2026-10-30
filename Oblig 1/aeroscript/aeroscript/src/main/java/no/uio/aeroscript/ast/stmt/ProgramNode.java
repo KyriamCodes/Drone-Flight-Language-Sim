@@ -1,7 +1,9 @@
 package no.uio.aeroscript.ast.stmt;
 
+import no.uio.aeroscript.Typechecks.TypeChecker;
 import no.uio.aeroscript.ast.event.Event;
 import no.uio.aeroscript.runtime.REPL;
+import no.uio.aeroscript.type.TypeCheck;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,6 +12,7 @@ public class ProgramNode {
     private HashMap<String, Execution> executionTable = new HashMap<>();
     private final List<Execution> executions;
     protected Execution currentExecution;
+    protected TypeChecker typeChecker = new TypeChecker(this);
 
     public ProgramNode(List<Execution> executions) {
         this.executions = executions;
@@ -19,6 +22,7 @@ public class ProgramNode {
     //checks that all executions were read correctly
     public void validate() {
         for (Execution e : executions) {
+
             if (e.getNextId() != null
                     && !executionTable.containsKey(e.getNextId())) {
                 throw new IllegalStateException(
@@ -64,6 +68,12 @@ public class ProgramNode {
             if((currentExecution.getId().equalsIgnoreCase(executed))){
                 currentExecution = executionTable.get(currentExecution.getNextId());
             }
+        }
+    }
+
+    public void typeCheck() {
+        for (Execution execution : executions) {
+            execution.typeCheck();
         }
     }
 

@@ -1,5 +1,7 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.Typechecks.TypeError;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.expr.PointNode;
 import no.uio.aeroscript.ast.stmt.Statement;
@@ -19,6 +21,33 @@ public class AcMovePoint extends Statement {
         this.time = time;
         this.speed = speed;
 
+    }
+
+
+    @Override
+    public void typeCheck(){
+        Type targetPointNodeType = targetPointNode.typeCheck();
+
+        if(targetPointNodeType != Type.POINT){
+            throw new TypeError("Target position is not a Point type in AcMovePoint");
+        }
+
+        if (time != null) {
+            Type timeType = time.typeCheck();
+
+
+            if(timeType != Type.NUM && timeType != Type.RANGE){
+                throw new TypeError("Time is not a Number or Range type in AcMovePoint");
+            }
+        }
+
+        if (speed != null) {
+            Type speedType = speed.typeCheck();
+
+            if (speedType != Type.NUM && speedType != Type.RANGE) {
+                throw new TypeError("Speed is not a Number or Range type in AcMovePoint");
+            }
+        }
     }
 
     @Override

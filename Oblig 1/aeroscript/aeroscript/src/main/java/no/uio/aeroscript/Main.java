@@ -1,5 +1,7 @@
 package no.uio.aeroscript;
 
+import no.uio.aeroscript.Typechecks.TypeChecker;
+import no.uio.aeroscript.Typechecks.TypeError;
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
@@ -13,7 +15,8 @@ import org.antlr.v4.runtime.CommonTokenStream;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         Battery battery = new Battery();
-        String filePath = "src/main/resources/oblig 3/missioncontrol_1.aero";
+        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
+
 
         try {
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
@@ -23,6 +26,16 @@ public class Main {
 
             Interpreter interpreter = new Interpreter(battery);
             ProgramNode program = interpreter.visitProgram(programContext);
+            TypeChecker typeChecker = new TypeChecker(program);
+
+            try{
+                typeChecker.check();
+            } catch (TypeError e) {
+                System.out.println("TypeError during type checking:\n " +
+                        e.getMessage());
+                return;
+            }
+
             program.validate();
 
             REPL repl = new REPL(program);

@@ -1,41 +1,82 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
+import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.Typechecks.TypeError;
+import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
 import java.util.Objects;
 import no.uio.aeroscript.ast.expr.Node;
 
 public class AcTurn extends Statement {
-    private float angle;
-    private float time = 0;
-    private float speed = 0;
+    private Node angle;
+    private Node time;
+    private Node speed;
     private String leftOrRight;
 
-    public AcTurn(Battery battery, String leftOrRight, Node angle) {
-        super(battery);
-        float angleNumber = angle.asNumber(angle.evaluate());
-        if(Objects.equals(leftOrRight, "right")){this.angle = angleNumber;}
-        else{this.angle = (float) ((-1) * angleNumber);}
-    }
 
-    public AcTurn(Battery battery, String leftOrRight, Node angle, Float time, Float speed) {
+    public AcTurn(Battery battery, Node newangle, String leftOrRight, Node time, Node speed) {
         super(battery);
-        float angleNumber = angle.asNumber(angle.evaluate());
-        if(Objects.equals(leftOrRight, "right")){this.angle = angleNumber;}
-        else{this.angle = (-1) * angleNumber;}
-
+        Float newAngleNum = newangle.asNumber(newangle);
         this.time = time;
         this.speed = speed;
+
+        if(Objects.equals(leftOrRight, "left")){
+            newAngleNum *= (-1);
+        }
+
+        this.angle = new NumberNode(newAngleNum);
+
+    }
+
+    @Override
+    public void typeCheck(){
+        Type angleType = angle.typeCheck();
+
+
+
+        if(angleType != Type.NUM && angleType != Type.RANGE){
+            throw new TypeError("Angle is not a Number or Range type in AcTurn");
+        }
+
+        if (time != null) {
+            Type timeType = time.typeCheck();
+
+
+            if(timeType != Type.NUM && timeType != Type.RANGE){
+                throw new TypeError("Time is not a Number or Range type in AcTurn");
+            }
+        }
+
+        if (speed != null) {
+            Type speedType = speed.typeCheck();
+
+            if (speedType != Type.NUM && speedType != Type.RANGE) {
+                throw new TypeError("Speed is not a Number or Range type in AcTurn");
+            }
+        }
+
     }
 
     @Override
     public void execute() {
-        if (angle > 0){leftOrRight = "Left";}
-        else if (angle < 0){leftOrRight = "Right";}
+        if (angle.asNumber(angle) > 0){leftOrRight = "Left";}
+        else if (angle.asNumber(angle) < 0){leftOrRight = "Right";}
 
-        System.out.println("Turning the drone " + Math.abs(angle) + " degrees..."
+        float timeNumber = 0;
+        float speedNumber = 0;
+
+        System.out.println("Turning the drone " + Math.abs(angle.asNumber(angle)) + " degrees..."
                 + leftOrRight);
+
+        if (time != null) {
+            timeNumber = time.asNumber(time.evaluate());
+        }
+
+        if (speed != null) {
+            speedNumber = speed.asNumber(speed.evaluate());
+        }
         
-        battery.turnUsage(angle, time, speed);
+        battery.turnUsage(angle.asNumber(angle), timeNumber, speedNumber);
     }
 }
