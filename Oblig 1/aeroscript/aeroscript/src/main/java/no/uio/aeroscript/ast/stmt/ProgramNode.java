@@ -74,6 +74,12 @@ public class ProgramNode {
         }
     }
 
+    public void typeCheck() {
+        for (Execution execution : executions) {
+            execution.typeCheck();
+        }
+    }
+
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();

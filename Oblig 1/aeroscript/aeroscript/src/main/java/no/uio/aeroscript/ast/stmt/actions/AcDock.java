@@ -18,13 +18,21 @@ public class AcDock extends Statement {
 
     @Override
     public void typeCheck(){
-        Type timeType = time.typeCheck();
-        Type speedType = speed.typeCheck();
-        if(timeType != Type.NUM){
-            throw new TypeError("Time is not a Number type in AcDock");
+        if (time != null) {
+            Type timeType = time.typeCheck();
+
+
+            if(timeType != Type.NUM){
+                throw new TypeError("Time is not a Number type in AcDock");
+            }
         }
-        if(speedType != Type.NUM){
-            throw new TypeError("Speed is not a Number type in AcDock");
+
+        if (speed != null) {
+            Type speedType = speed.typeCheck();
+
+            if (speedType != Type.NUM) {
+                throw new TypeError("Speed is not a Number type in AcDock");
+            }
         }
     }
 

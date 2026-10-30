@@ -27,16 +27,28 @@ public class AcMovePoint extends Statement {
     @Override
     public void typeCheck(){
         Type targetPointNodeType = targetPointNode.typeCheck();
-        Type timeType = time.typeCheck();
-        Type speedType = speed.typeCheck();
+
         if(targetPointNodeType != Type.POINT){
             throw new TypeError("Target position is not a Point type in AcMovePoint");
         }
-        if(timeType != Type.NUM){
-            throw new TypeError("Time is not a Number type in AcMovePoint");
+
+
+        if (time != null) {
+            Type timeType = time.typeCheck();
+
+            if(timeType != Type.NUM){
+                throw new TypeError("Time is not a Number type in AcMovePoint");
+            }
         }
-        if(speedType != Type.NUM){
-            throw new TypeError("Speed is not a Number type in AcMovePoint");
+
+        if (speed != null) {
+            Type speedType = speed.typeCheck();
+
+
+            if(speedType != Type.NUM){
+                throw new TypeError("Speed is not a Number type in AcMovePoint");
+            }
+
         }
     }
 

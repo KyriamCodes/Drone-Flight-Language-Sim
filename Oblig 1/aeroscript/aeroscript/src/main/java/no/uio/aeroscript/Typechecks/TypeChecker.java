@@ -12,6 +12,6 @@ public class TypeChecker {
     }
 
     public void check() {
-        //program.typeCheck();
+        program.typeCheck();
     }
 }

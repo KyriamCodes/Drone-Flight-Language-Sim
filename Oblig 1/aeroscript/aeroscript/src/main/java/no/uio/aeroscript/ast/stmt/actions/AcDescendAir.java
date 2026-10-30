@@ -22,16 +22,26 @@ public class AcDescendAir extends Statement {
     @Override
     public void typeCheck(){
         Type distanceType = distance.typeCheck();
-        Type timeType = time.typeCheck();
-        Type speedType = speed.typeCheck();
+
         if(distanceType != Type.NUM){
             throw new TypeError("Distance is not a Number type in AcDescendAir");
         }
-        if(timeType != Type.NUM){
-            throw new TypeError("Time is not a Number type in AcDescendAir");
+
+        if (time != null) {
+            Type timeType = time.typeCheck();
+
+
+            if(timeType != Type.NUM){
+                throw new TypeError("Time is not a Number type in AcDescendAir");
+            }
         }
-        if(speedType != Type.NUM){
-            throw new TypeError("Speed is not a Number type in AcDescendAir");
+
+        if (speed != null) {
+            Type speedType = speed.typeCheck();
+
+            if (speedType != Type.NUM) {
+                throw new TypeError("Speed is not a Number type in AcDescendAir");
+            }
         }
     }
 

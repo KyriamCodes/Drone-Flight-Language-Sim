@@ -28,7 +28,6 @@ public class Reaction extends Statement {
 
     @Override
     public void typeCheck() {
-        event.getEvent().typeCheck();
     }
 
     @Override
