@@ -16,8 +16,7 @@ public class Execution extends Statement{
     private final boolean start;
     private final Scanner scanner = new Scanner(System.in);
     private boolean exiting = false;
-
-    String newExecute;
+    public String newExecute;
 
     public Execution(Battery battery, String id, String nextId, boolean start) {
         super(battery);
@@ -41,7 +40,6 @@ public class Execution extends Statement{
     public boolean getExiting(){
         return exiting;
     }
-
 
     public List<Statement> getStatements() {
         return statements;
@@ -192,7 +190,7 @@ public class Execution extends Statement{
 
                     System.out.println("Encountered lowbattery event!");
 
-                    if(battery.getBatteryLevel() < 50){
+                    if(battery.getBatteryLevel() < 20){
                         System.out.println("Battery is too low!");
                         //Initiate emergency landing
 

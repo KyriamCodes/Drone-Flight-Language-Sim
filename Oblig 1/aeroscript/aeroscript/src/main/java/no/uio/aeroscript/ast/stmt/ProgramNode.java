@@ -14,12 +14,10 @@ public class ProgramNode {
     protected Execution currentExecution;
     protected TypeChecker typeChecker = new TypeChecker(this);
 
-
     public ProgramNode(List<Execution> executions) {
         this.executions = executions;
         for (Execution e : executions) executionTable.put(e.getId(), e);
     }
-
 
     //checks that all executions were read correctly
     public void validate() {
@@ -52,7 +50,6 @@ public class ProgramNode {
                 .filter(Execution::isStart).findFirst()
                 .orElse(executions.getFirst());
     }
-
 
     public void execute(REPL repl) {
         startExecution();
@@ -94,7 +91,6 @@ public class ProgramNode {
         currentExecution = executionTable.get(target);
         return true;
     }
-
 
     @Override
     public String toString() {
