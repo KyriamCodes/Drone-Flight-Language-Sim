@@ -39,9 +39,13 @@ public class ActionsTest {
     void testAcAscend() {
         AcAscend action = new AcAscend(battery, distance, null, null);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcAscend(battery, distance, time, speed);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcAscend(battery, null, null, null);
         assertThrows(NullPointerException.class, action::execute);
@@ -54,6 +58,8 @@ public class ActionsTest {
 
         action = new AcDescendAir(battery, distance, time, speed);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcDescendAir(battery, null, null, null);
         assertThrows(NullPointerException.class, action::execute);
@@ -63,6 +69,8 @@ public class ActionsTest {
     void testAcDescendToGround() {
         AcDescendGround action = new AcDescendGround(battery, null, null);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcDescendGround(battery, time, speed);
         assertDoesNotThrow(action::execute);
@@ -72,6 +80,8 @@ public class ActionsTest {
     void testAcDock() {
         AcDock action = new AcDock(battery, null, null);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcDock(battery, time, speed);
         assertDoesNotThrow(action::execute);
@@ -84,6 +94,8 @@ public class ActionsTest {
 
         action = new AcMoveDistance(battery, distance, time, speed);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
 
         action = new AcMoveDistance(battery, null, null, null);
         assertThrows(NullPointerException.class, action::execute);
@@ -96,6 +108,7 @@ public class ActionsTest {
 
         action = new AcMovePoint(battery, point, time, speed);
         assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
 
         action = new AcMovePoint(battery, null, null, null);
         assertThrows(NullPointerException.class, action::execute);
@@ -110,6 +123,8 @@ public class ActionsTest {
 //        direction = "right";
 //        action = new AcTurn(battery, angle, direction, null, null);
 //        assertDoesNotThrow(action::execute);
+//        assertDoesNotThrow(action::typeCheck);
+
 //
 //        action = new AcTurn(battery, null, null, null, null);
 //        assertThrows(NullPointerException.class, action::execute);
