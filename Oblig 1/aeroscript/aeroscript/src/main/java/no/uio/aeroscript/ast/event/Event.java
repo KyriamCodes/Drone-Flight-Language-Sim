@@ -39,10 +39,6 @@ public class Event {
         return true;
     }
 
-    public void typeCheck() {
-
-    }
-
     @Override
     public String toString() {
         if (event == EventType.MESSAGE) {
