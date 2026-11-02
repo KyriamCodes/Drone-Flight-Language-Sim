@@ -114,19 +114,19 @@ public class ActionsTest {
         assertThrows(NullPointerException.class, action::execute);
     }
 
-//    @Test
-//    void testAcTurn() {
-//        AcTurn action = new AcTurn(battery, angle, direction, time, speed);
-//        assertDoesNotThrow(action::execute);
-//
-//        angle = new NumberNode((float) 30);
-//        direction = "right";
-//        action = new AcTurn(battery, angle, direction, null, null);
-//        assertDoesNotThrow(action::execute);
-//        assertDoesNotThrow(action::typeCheck);
+    @Test
+    void testAcTurn() {
+        AcTurn action = new AcTurn(battery, angle, direction, time, speed);
+        assertDoesNotThrow(action::execute);
 
-//
-//        action = new AcTurn(battery, null, null, null, null);
-//        assertThrows(NullPointerException.class, action::execute);
-//    }
+        angle = new NumberNode((float) 30);
+        direction = "right";
+        action = new AcTurn(battery, angle, direction, null, null);
+        assertDoesNotThrow(action::execute);
+        assertDoesNotThrow(action::typeCheck);
+
+
+        assertThrows(NullPointerException.class,() -> 
+                new AcTurn(battery, null, null, null, null));
+    }
 }
