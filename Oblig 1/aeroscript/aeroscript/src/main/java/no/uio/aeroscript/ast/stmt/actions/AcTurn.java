@@ -17,7 +17,7 @@ public class AcTurn extends Statement {
 
     public AcTurn(Battery battery, Node newangle, String leftOrRight, Node time, Node speed) {
         super(battery);
-        float newAngleNum = newangle.asNumber(newangle);
+        float newAngleNum = newangle.asNumber(newangle.evaluate());
         this.time = time;
         this.speed = speed;
 
@@ -60,13 +60,13 @@ public class AcTurn extends Statement {
 
     @Override
     public void execute() {
-        if (angle.asNumber(angle) > 0){leftOrRight = "Left";}
-        else if (angle.asNumber(angle) < 0){leftOrRight = "Right";}
+        if (angle.asNumber(angle.evaluate()) > 0){leftOrRight = "Left";}
+        else if (angle.asNumber(angle.evaluate()) < 0){leftOrRight = "Right";}
 
         float timeNumber = 0;
         float speedNumber = 0;
 
-        System.out.println("Turning the drone " + Math.abs(angle.asNumber(angle)) + " degrees..."
+        System.out.println("Turning the drone " + Math.abs(angle.asNumber(angle.evaluate())) + " degrees..."
                 + leftOrRight);
 
         if (time != null) {
@@ -77,6 +77,6 @@ public class AcTurn extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
         
-        battery.turnUsage(angle.asNumber(angle), timeNumber, speedNumber);
+        battery.turnUsage(angle.asNumber(angle.evaluate()), timeNumber, speedNumber);
     }
 }
