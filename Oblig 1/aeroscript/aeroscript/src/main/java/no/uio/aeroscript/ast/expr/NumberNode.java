@@ -14,6 +14,10 @@ public class NumberNode extends Node {
         return Type.NUM;
     }
 
+    public float getNumber(){
+        return NUMBER;
+    }
+
     @Override
     public Float evaluate() {
         return NUMBER;

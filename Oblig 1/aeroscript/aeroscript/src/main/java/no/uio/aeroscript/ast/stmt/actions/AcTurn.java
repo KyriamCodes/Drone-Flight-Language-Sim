@@ -9,15 +9,15 @@ import java.util.Objects;
 import no.uio.aeroscript.ast.expr.Node;
 
 public class AcTurn extends Statement {
-    private Node angle;
-    private Node time;
-    private Node speed;
+    private final Node angle;
+    private final Node time;
+    private final Node speed;
     private String leftOrRight;
 
 
     public AcTurn(Battery battery, Node newangle, String leftOrRight, Node time, Node speed) {
         super(battery);
-        Float newAngleNum = newangle.asNumber(newangle);
+        float newAngleNum = newangle.asNumber(newangle);
         this.time = time;
         this.speed = speed;
 
