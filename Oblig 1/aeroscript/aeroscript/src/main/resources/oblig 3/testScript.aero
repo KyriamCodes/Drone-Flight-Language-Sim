@@ -1,18 +1,22 @@
--> SpecialTour { 
-    on message [start] 
+-> SpecialTour {
+    on message [start]
 } -> TakeOff
+
 GoHome {
     return to base
 }
+
 EmergencyLanding {
     descend to ground 
 }
+
 TakeOff {
     ascend by 20
     move to point (10, 10)
     on low battery -> EmergencyLanding
     on obstacle -> EmergencyLanding
 } -> Investigate
+
 Investigate {
     ascend by 20 for 10 seconds
     move by 10
