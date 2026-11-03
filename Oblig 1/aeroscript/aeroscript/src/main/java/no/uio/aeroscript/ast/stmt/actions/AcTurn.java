@@ -1,7 +1,7 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
-import no.uio.aeroscript.Typechecks.Type;
-import no.uio.aeroscript.Typechecks.TypeError;
+import no.uio.aeroscript.typechecks.Type;
+import no.uio.aeroscript.typechecks.TypeError;
 import no.uio.aeroscript.ast.expr.NumberNode;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -15,9 +15,9 @@ public class AcTurn extends Statement {
     private String leftOrRight;
 
 
-    public AcTurn(Battery battery, Node newangle, String leftOrRight, Node time, Node speed) {
+    public AcTurn(Battery battery, Node newAngle, String leftOrRight, Node time, Node speed) {
         super(battery);
-        float newAngleNum = newangle.asNumber(newangle.evaluate());
+        float newAngleNum = newAngle.asNumber(newAngle.evaluate());
         this.time = time;
         this.speed = speed;
 

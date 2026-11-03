@@ -79,23 +79,18 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         //removes the space and checks if it says low battery
         if (eventCtx.getText().replaceAll("\\s+", "").equals("lowbattery")) {
             event = new Event(EventType.LOW_BATTERY, null);
-        }
-
-        else if (eventCtx.getText().contains("obstacle")) {
+        } else if (eventCtx.getText().contains("obstacle")) {
             event = new Event(EventType.OBSTACLE, null);
-        }
-
-        else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
+        } else if (eventCtx.getText().contains("message") && eventCtx.ID() != null) {
             String message = eventCtx.ID().getText();
             event = new Event(EventType.MESSAGE, message);
         }
-
         else {
+
             throw new IllegalArgumentException("\nFound no matching reactionCTX.\n" +
                     "CTX: " + ctx + "\nIN TEXT FORMAT: " +
                     ctx.getText() + "\nError in: 'Interpreter.java'  visitReaction()\n");
         }
-
         return new Reaction(battery, event, nextID);
     }
 
@@ -116,7 +111,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
             } else if (ctx.acMove() != null) {
                 if (ctx.acMove().point() != null) {
-                    //THisones for point:
+                    //This ones for point:
                     return visitAcMove(ctx.acMove());
 
                 } else if (ctx.acMove().expression() != null) {
@@ -261,9 +256,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
         //For 2 bounds provided into random
         if (ctx.expression().size() == 2) {
-//            System.out.println("--- Has 2 range bounds, LOWER BOUND: " + ctx.expression(0).getText()
-//                    + " and UPPER BOUND: " + ctx.expression(1).getText() + " ---");
-
             return new RangeNode(
                     visitExpression(ctx.expression(0)),
                     visitExpression(ctx.expression(1)));

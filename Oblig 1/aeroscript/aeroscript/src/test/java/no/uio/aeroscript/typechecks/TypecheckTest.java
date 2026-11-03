@@ -1,8 +1,6 @@
 package no.uio.aeroscript.typechecks;
 
-import no.uio.aeroscript.Typechecks.Type;
 import no.uio.aeroscript.ast.expr.*;
-import no.uio.aeroscript.type.Point;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

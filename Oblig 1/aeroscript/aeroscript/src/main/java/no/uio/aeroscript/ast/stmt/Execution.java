@@ -11,7 +11,7 @@ import java.util.Scanner;
 
 public class Execution extends Statement{
     private final String id;
-    private String nextId;
+    private final String nextId;
     private final List<Statement> statements;
     private final boolean start;
     private final Scanner scanner = new Scanner(System.in);
