@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class ProgramNode {
-    private HashMap<String, Execution> executionTable = new HashMap<>();
+    private final HashMap<String, Execution> executionTable = new HashMap<>();
     private final List<Execution> executions;
     protected Execution currentExecution;
 

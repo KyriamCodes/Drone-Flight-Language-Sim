@@ -1,7 +1,7 @@
 package no.uio.aeroscript.ast.stmt.actions;
 
-import no.uio.aeroscript.Typechecks.Type;
-import no.uio.aeroscript.Typechecks.TypeError;
+import no.uio.aeroscript.typechecks.Type;
+import no.uio.aeroscript.typechecks.TypeError;
 import no.uio.aeroscript.ast.expr.Node;
 import no.uio.aeroscript.ast.stmt.Statement;
 import no.uio.aeroscript.type.Battery;
@@ -23,7 +23,7 @@ public class AcAscend extends Statement {
         Type distanceType = distance.typeCheck();
 
         if(distanceType != Type.NUM && distanceType != Type.RANGE){
-            throw new TypeError("Distance is not a Number or Range type in AcAcsend");
+            throw new TypeError("Distance is not a Number or Range type in AcAscend");
         }
 
         if (time != null) {
@@ -31,7 +31,7 @@ public class AcAscend extends Statement {
 
 
             if(timeType != Type.NUM && timeType != Type.RANGE){
-                throw new TypeError("Time is not a Number or Range type in AcAcsend");
+                throw new TypeError("Time is not a Number or Range type in AcAscend");
             }
         }
 
@@ -39,7 +39,7 @@ public class AcAscend extends Statement {
             Type speedType = speed.typeCheck();
 
             if (speedType != Type.NUM && speedType != Type.RANGE) {
-                throw new TypeError("Speed is not a Number or Range type in AcAcsend");
+                throw new TypeError("Speed is not a Number or Range type in AcAscend");
             }
         }
     }

@@ -1,6 +1,6 @@
 package no.uio.aeroscript.ast.expr;
 
-import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.typechecks.Type;
 
 public class NumberNode extends Node {
     private final Float NUMBER;
@@ -12,10 +12,6 @@ public class NumberNode extends Node {
     @Override
     public Type typeCheck() {
         return Type.NUM;
-    }
-
-    public float getNumber(){
-        return NUMBER;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package no.uio.aeroscript.ast.expr;
 
-import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.typechecks.Type;
 import no.uio.aeroscript.type.Range;
 
 public class RangeNode extends Node{

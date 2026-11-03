@@ -1,6 +1,6 @@
 package no.uio.aeroscript.ast.expr;
 
-import no.uio.aeroscript.Typechecks.Type;
+import no.uio.aeroscript.typechecks.Type;
 import no.uio.aeroscript.type.Point;
 
 public class PointNode extends Node {
@@ -30,10 +30,6 @@ public class PointNode extends Node {
             return new Point(asNumber(f1),asNumber(f2));
         }
          else throw new IllegalArgumentException("Invalid arguments to arithmetic operation");
-    }
-
-    public Object getPointObject(){
-        return this.evaluate();
     }
 
 

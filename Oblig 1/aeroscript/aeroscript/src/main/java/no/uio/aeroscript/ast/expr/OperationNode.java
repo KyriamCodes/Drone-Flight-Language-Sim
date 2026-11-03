@@ -1,7 +1,7 @@
 package no.uio.aeroscript.ast.expr;
 
-import no.uio.aeroscript.Typechecks.Type;
-import no.uio.aeroscript.Typechecks.TypeError;
+import no.uio.aeroscript.typechecks.Type;
+import no.uio.aeroscript.typechecks.TypeError;
 
 public class OperationNode extends Node {
     private final String OPERATION;

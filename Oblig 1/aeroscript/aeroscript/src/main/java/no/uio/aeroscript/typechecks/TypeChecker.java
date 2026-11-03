@@ -1,4 +1,4 @@
-package no.uio.aeroscript.Typechecks;
+package no.uio.aeroscript.typechecks;
 
 import no.uio.aeroscript.ast.stmt.ProgramNode;
 

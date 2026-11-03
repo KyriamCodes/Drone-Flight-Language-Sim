@@ -1,7 +1,7 @@
 package no.uio.aeroscript;
 
-import no.uio.aeroscript.Typechecks.TypeChecker;
-import no.uio.aeroscript.Typechecks.TypeError;
+import no.uio.aeroscript.typechecks.TypeChecker;
+import no.uio.aeroscript.typechecks.TypeError;
 import no.uio.aeroscript.antlr.AeroScriptLexer;
 import no.uio.aeroscript.antlr.AeroScriptParser;
 import no.uio.aeroscript.ast.stmt.ProgramNode;
@@ -13,7 +13,7 @@ import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
 public class Main {
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         Battery battery = new Battery();
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 

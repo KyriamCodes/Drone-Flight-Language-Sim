@@ -12,7 +12,7 @@ import java.util.function.Function;
 
 class Command {
     private final String name;
-    private final REPL repl;
+    protected final REPL repl;
     private final Function<String, Boolean> command;
     private final String help;
     private final boolean requiresParameter;

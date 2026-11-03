@@ -1,7 +1,7 @@
 package no.uio.aeroscript.ast.expr;
 
-import no.uio.aeroscript.Typechecks.Type;
-import no.uio.aeroscript.type.TypeCheck;
+import no.uio.aeroscript.typechecks.Type;
+
 
 public abstract class Node {
     public abstract Object evaluate();
