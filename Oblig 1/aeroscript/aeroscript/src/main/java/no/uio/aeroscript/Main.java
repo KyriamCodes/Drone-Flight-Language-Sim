@@ -15,7 +15,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 public class Main {
     public static void main(String[] args) {
         Battery battery = new Battery();
-        String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
+        String filePath = "src/main/resources/oblig 3/testScript.aero";
 
 
         try {

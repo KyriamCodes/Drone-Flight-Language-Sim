@@ -160,10 +160,8 @@ class TypecheckTest {
 
         PointNode point = new PointNode(left, right);
 
-        AcTurn action = new AcTurn(battery, point, "left", point, point );
-
-        assertThrows(TypeError.class, () ->
-                action.typeCheck()
+        assertThrows(IllegalArgumentException.class, () ->
+                new AcTurn(battery, point, "left", point, point)
         );
     }
 
