@@ -2,6 +2,7 @@ package no.uio.aeroscript.ast.expr;
 
 import no.uio.aeroscript.typechecks.Type;
 import no.uio.aeroscript.type.Range;
+import no.uio.aeroscript.typechecks.TypeError;
 
 public class RangeNode extends Node{
     private final Node LEFT;
@@ -28,6 +29,34 @@ public class RangeNode extends Node{
 
     @Override
     public Type typeCheck(){
+
+        //Neither are null, check both:
+        if(this.LEFT != null && this.RIGHT != null) {
+
+            if (!(this.LEFT.typeCheck() == Type.NUM || this.LEFT.typeCheck() == Type.RANGE
+            )) {
+                throw new TypeError("Lower bound of range is not a number or range, but a: "
+                        + LEFT.typeCheck());
+
+            }
+
+            if (!(this.RIGHT.typeCheck() == Type.NUM || this.RIGHT.typeCheck() == Type.RANGE)) {
+                throw new TypeError("Upper bound of range is not a number or range, but a: "
+                        + RIGHT.typeCheck());
+            }
+        }
+
+        //Right is null, check Left:
+        if(this.LEFT != null) {
+            if (!(this.LEFT.typeCheck() == Type.NUM || this.LEFT.typeCheck() == Type.RANGE
+            )) {
+                throw new TypeError("Lower bound of range is not a number or range, but a: "
+                        + LEFT.typeCheck());
+
+            }
+        }
+
+//      Both are null or passed checks, valid input for range:
         return Type.RANGE;
     }
 

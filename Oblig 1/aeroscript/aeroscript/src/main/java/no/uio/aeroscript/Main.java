@@ -28,11 +28,16 @@ public class Main {
             ProgramNode program = interpreter.visitProgram(programContext);
             TypeChecker typeChecker = new TypeChecker(program);
 
+
             try{
                 typeChecker.check();
             } catch (TypeError e) {
-                System.out.println("TypeError during type checking:\n " +
-                        e.getMessage());
+                System.err.println("\n-------------------------------------------" +
+                        "-------------------------------------------" +
+                        "\n  TypeError during type checking:\n  " +
+                        e.getMessage() + "\n\n  TypeCheck Failed, Exiting Program! " + "\n" +
+                        "-------------------------------------------" +
+                        "-------------------------------------------\n");
                 return;
             }
 
@@ -46,7 +51,8 @@ public class Main {
 
             program.execute(repl);
 
-        } catch (Exception e) {
+
+        }catch (Exception e) {
             System.err.println("Error while parsing " + filePath);
             e.printStackTrace();
         }

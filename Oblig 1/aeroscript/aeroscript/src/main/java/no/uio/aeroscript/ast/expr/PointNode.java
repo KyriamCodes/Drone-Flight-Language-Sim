@@ -2,6 +2,7 @@ package no.uio.aeroscript.ast.expr;
 
 import no.uio.aeroscript.typechecks.Type;
 import no.uio.aeroscript.type.Point;
+import no.uio.aeroscript.typechecks.TypeError;
 
 public class PointNode extends Node {
     private final Node LEFT;
@@ -16,6 +17,18 @@ public class PointNode extends Node {
 
     @Override
     public Type typeCheck(){
+
+        if(!(this.LEFT.typeCheck() == Type.NUM || this.LEFT.typeCheck() == Type.RANGE)){
+            throw new TypeError("Left value of point is not a range or number, but a: "
+                    + LEFT.typeCheck() );
+
+        }
+
+         if(!(this.RIGHT.typeCheck() == Type.NUM || this.RIGHT.typeCheck() == Type.RANGE)){
+             throw new TypeError("Right value of point is not a range or number, but a: "
+                     + RIGHT.typeCheck() );
+         }
+
         return Type.POINT;
     }
 

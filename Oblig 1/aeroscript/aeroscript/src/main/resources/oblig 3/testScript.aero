@@ -1,6 +1,6 @@
 -> SpecialTour {
-    on message [start]
-} -> TakeOff
+    on message [start] -> TakeOff
+}
 
 GoHome {
     return to base
@@ -12,7 +12,8 @@ EmergencyLanding {
 
 TakeOff {
     ascend by 20
-    move to point (10, 10)
+    move to point (random[point(10, 10)], 10)
+    move to point (point(10, 10), 10)
     on low battery -> EmergencyLanding
     on obstacle -> EmergencyLanding
 } -> Investigate
