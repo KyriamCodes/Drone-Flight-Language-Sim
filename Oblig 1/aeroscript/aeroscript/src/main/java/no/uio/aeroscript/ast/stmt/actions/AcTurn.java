@@ -21,6 +21,7 @@ public class AcTurn extends Statement {
         this.time = time;
         this.speed = speed;
 
+        //changes the value of the angle depending on whether it is left or right
         if(Objects.equals(leftOrRight, "left")){
             newAngleNum *= (-1);
         }
@@ -31,9 +32,8 @@ public class AcTurn extends Statement {
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         Type angleType = angle.typeCheck();
-
-
 
         if(angleType != Type.NUM && angleType != Type.RANGE){
             throw new TypeError("Angle is not a Number or Range type in AcTurn");
@@ -58,6 +58,7 @@ public class AcTurn extends Statement {
 
     }
 
+
     @Override
     public void execute() {
         if (angle.asNumber(angle.evaluate()) > 0){leftOrRight = "Left";}
@@ -69,6 +70,7 @@ public class AcTurn extends Statement {
         System.out.println("Turning the drone " + Math.abs(angle.asNumber(angle.evaluate())) + " degrees..."
                 + leftOrRight);
 
+        //we add these extra checks here in case time and speed are null, so we don't send null into the battery and get an error
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());
         }
@@ -76,7 +78,8 @@ public class AcTurn extends Statement {
         if (speed != null) {
             speedNumber = speed.asNumber(speed.evaluate());
         }
-        
+
+        //sends the information to the battery
         battery.turnUsage(angle.asNumber(angle.evaluate()), timeNumber, speedNumber);
     }
 }

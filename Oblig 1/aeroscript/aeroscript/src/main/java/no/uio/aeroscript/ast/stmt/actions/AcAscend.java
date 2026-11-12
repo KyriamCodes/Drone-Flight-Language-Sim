@@ -20,6 +20,7 @@ public class AcAscend extends Statement {
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         Type distanceType = distance.typeCheck();
 
         if(distanceType != Type.NUM && distanceType != Type.RANGE){
@@ -28,7 +29,6 @@ public class AcAscend extends Statement {
 
         if (time != null) {
             Type timeType = time.typeCheck();
-
 
             if(timeType != Type.NUM && timeType != Type.RANGE){
                 throw new TypeError("Time is not a Number or Range type in AcAscend");
@@ -51,6 +51,7 @@ public class AcAscend extends Statement {
 
         System.out.println("Ascending drone by " + distanceNumber + " meters...");
 
+        //we add these extra values here in case time and speed are null, so we don't send null into the battery and get an error
         float timeNumber = 0;
         float speedNumber = 0;
 
@@ -62,6 +63,7 @@ public class AcAscend extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
+        //sends the information to battery
         battery.ascendUsage(distanceNumber, timeNumber, speedNumber);
     }
 }

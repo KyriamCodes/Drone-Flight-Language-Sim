@@ -21,6 +21,7 @@ public class AcDescendAir extends Statement {
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         Type distanceType = distance.typeCheck();
 
         if(distanceType != Type.NUM && distanceType != Type.RANGE){
@@ -54,6 +55,7 @@ public class AcDescendAir extends Statement {
 
         System.out.println("Descending by " + distanceNumber + " meters...");
 
+        //we add these extra values here in case time and speed are null, so we don't send null into the battery and get an error
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());
         }
@@ -62,6 +64,7 @@ public class AcDescendAir extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
+        //sends the information to battery
         battery.descendInAir(distanceNumber, timeNumber, speedNumber);
     }
 }

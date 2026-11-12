@@ -20,12 +20,12 @@ public class AcMovePoint extends Statement {
         this.targetPointNode = targetPointNode;
         this.time = time;
         this.speed = speed;
-
     }
 
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         Type targetPointNodeType = targetPointNode.typeCheck();
 
         if(targetPointNodeType != Type.POINT){
@@ -50,6 +50,7 @@ public class AcMovePoint extends Statement {
         }
     }
 
+
     @Override
     public void execute() {
 
@@ -57,6 +58,7 @@ public class AcMovePoint extends Statement {
         float timeNumber = 0;
         float speedNumber = 0;
 
+        //we add these extra values here in case time and speed are null, so we don't send null into the battery and get an error
         if (time != null) {
             timeNumber = time.asNumber(time.evaluate());
         }
@@ -83,7 +85,7 @@ public class AcMovePoint extends Statement {
         battery.setCoordinate(targetPoint);
         System.out.println("Moving drone pointwise " + currentToNew + " meters...");
 
-
+        //sends the information to battery
         battery.moveUsage(currentToNew, angle, timeNumber, speedNumber);
     }
 }
