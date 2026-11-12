@@ -1,6 +1,6 @@
 package no.uio.aeroscript.ast.event;
 
-//making an enum class to enum class to make it easier to check if these have been triggered
+//Making an enum class to make checking for the different eventTypes easier.
 public enum EventType {
     OBSTACLE,
     LOW_BATTERY,
