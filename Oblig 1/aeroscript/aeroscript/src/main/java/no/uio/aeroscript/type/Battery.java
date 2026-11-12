@@ -24,6 +24,7 @@ public class Battery {
         batteryLevel = newLevel;
     }
 
+    //different get- and set- functions
     public float getAltitude() {return altitude;}
 
     public float getTravelledDistance() {return travelledDistance;}
@@ -43,7 +44,6 @@ public class Battery {
             System.out.println("WARNING! LOW BATTERY ON DRONE: " + batteryLevel + "%");
         }
         System.out.println(this);
-
     }
 
 
@@ -52,13 +52,10 @@ public class Battery {
 
         depleteBattery(usage);
 
-
         //resets the variables for the next trip:
         batteryLevel = 100;
         altitude = 0;
         travelledDistance = 0;
-
-
     }
 
     //if distance given, and not a point
@@ -68,10 +65,7 @@ public class Battery {
         travelledDistance += Math.abs(distance);
 
         depleteBattery(usage);
-
-
     }
-
 
     //For point movement
     public void moveUsage(float distance, float angle, float time, float speed) {
@@ -91,7 +85,6 @@ public class Battery {
         lookingTowards %= 360;
 
         depleteBattery(usage);
-
     }
 
 
@@ -102,32 +95,27 @@ public class Battery {
         float usage = (float) ((distance * 0.6) + (time * 0.1) + speed);
 
         depleteBattery(usage);
-
     }
 
 
     public void descendToGround(float time, float speed) {
-
         float usage = (float) ((altitude * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += altitude; //we go from the height to 0, adds this to keep track
         altitude = 0;    //goes to the ground, the alt resets because we are on ground
 
         depleteBattery(usage);
-
     }
 
 
-    //we will (at some point) allow people to descend to heights lower than when they started
+    //we will allow people to descend to heights lower than when they started
     public void descendInAir(float distance, float time, float speed) {
-
         float usage = (float) ((distance * 0.2) + (time * 0.1) + speed);
 
         travelledDistance += distance;
         altitude -= Math.abs(distance);
 
         depleteBattery(usage);
-
     }
 
 

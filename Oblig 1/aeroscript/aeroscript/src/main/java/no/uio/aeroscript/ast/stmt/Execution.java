@@ -26,6 +26,7 @@ public class Execution extends Statement{
         this.start = start;
     }
 
+    //different get-statements
     public void addStatement(Statement statement) {
         statements.add(statement);
     }
@@ -49,6 +50,7 @@ public class Execution extends Statement{
         return start;
     }
 
+    //checks if we have a reaction matching the reaction we get in, and returns the next id of this event
     public String reactionList(Event event) {
         for (Statement statement : statements) {
             if (statement instanceof Reaction reaction
@@ -62,22 +64,24 @@ public class Execution extends Statement{
 
     @Override
     public void typeCheck() {
+        //typechecks every statement
         for (Statement statement: statements) {
             statement.typeCheck();
         }
     }
 
-    //just has to be here rn cus i need repl to be passed in, but also want statements extends
+    //this has to be here because Statement has an abstract function that requires it
     @Override
     public void execute() {}
 
-    //@Override
+    //this is the execute we use, that takes in the repl and acts correspondingly
     public Execution execute(REPL repl) {
         for (Statement statement : statements) {
             if (statement == null){
                 continue;
             }
 
+            //if we get a reaction we check what kind of reaction it is
             if (statement instanceof Reaction) {
 
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.MESSAGE)){
@@ -87,11 +91,14 @@ public class Execution extends Statement{
                     System.out.println("Encountered message event!\nType '" + message
                             + "' to execute: " + newExecute);
 
+                    //checks userInput to see if it corresponds to any keywords we have
                     String userInput = scanner.nextLine();
 
+                    //makes a loop, so if the user types help or info, the program does not stop afterwards
                     while(userInput.equalsIgnoreCase("help") || userInput.equalsIgnoreCase("info")
                     || !userInput.equalsIgnoreCase(message)){
 
+                        //sends the command to the repl
                         if(userInput.equalsIgnoreCase("help")){
                             repl.command("help","help");
 
@@ -104,6 +111,7 @@ public class Execution extends Statement{
                             userInput = scanner.nextLine();
                         }
 
+                        //if the command is not recognized, it asks the user until it gets the right answer
                         if(!userInput.equalsIgnoreCase(message)){
                             System.out.println("Input not recognized...\nTry again..\n");
 
@@ -114,6 +122,7 @@ public class Execution extends Statement{
 
                         }
 
+                        //for if the user types exit after typing "help" or "info"
                         if(userInput.equalsIgnoreCase("exit")){
                             System.out.println("Exiting...");
                             repl.command("exit","exit");
@@ -123,15 +132,16 @@ public class Execution extends Statement{
                         }
                     }
 
+
                     if(userInput.equalsIgnoreCase("exit")){
                         System.out.println("Exiting...");
                         repl.command("exit","exit");
                         exiting = true;
 
-                        break;
+                        break;  //breaks the program-loop, which stops the program
                     }
 
-
+                    //at this point, the message is guaranteed to correspond
                     repl.command("message", message);
                 }
 
@@ -146,7 +156,7 @@ public class Execution extends Statement{
 
                     String userInput = scanner.nextLine();
 
-
+                    //allows the user to type in the repl-commands in obstacle
                     while(userInput.equalsIgnoreCase("help") || userInput.equalsIgnoreCase("info")){
 
                         if(userInput.equalsIgnoreCase("help")){
@@ -179,6 +189,8 @@ public class Execution extends Statement{
                         break;
                     }
 
+                    //checks if there is an obstacle
+                    // if there is, it sends the command to repl. if not, it skips
                     if (!userInput.equalsIgnoreCase("no")) {
                         repl.command("obstacle", newExecute);
 
@@ -186,13 +198,13 @@ public class Execution extends Statement{
 
                 }
 
+                //checks if the low battery is triggered before it decides if it executes reaction or skips it
                 if((((Reaction) statement).getEvent()).getEvent().equals(EventType.LOW_BATTERY)){
 
                     System.out.println("Encountered lowbattery event!");
 
                     if(battery.getBatteryLevel() < 20){
                         System.out.println("Battery is too low!");
-                        //Initiate emergency landing
 
                         repl.command("lowbattery","lowbattery");
 
@@ -208,9 +220,9 @@ public class Execution extends Statement{
             //this will not be a reaction, and we can execute it like normal
             statement.execute();
         }
-
         return null;
     }
+
 
     @Override
     public String toString() {
