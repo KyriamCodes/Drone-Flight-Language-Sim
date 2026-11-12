@@ -18,6 +18,8 @@ class Command {
     private final boolean requiresParameter;
     private final String parameterHelp;
 
+
+    //Builds the command received from user or predetermined by program.
     public Command(String name, REPL repl, Function<String, Boolean> command, String help, boolean requiresParameter,
                    String parameterHelp) {
         this.name = name;
@@ -50,6 +52,7 @@ class Command {
     }
 }
 
+//Handles runtime-events.
 public class REPL {
     private final HashMap<String, Command> commands = new HashMap<>();
     private boolean terminating = false;
@@ -64,10 +67,13 @@ public class REPL {
         return terminating;
     }
 
+    //Prints everytime the repl finishes a command.
     private void printRepl(String str) {
         System.out.println("MO-out> " + str);
     }
 
+
+    //Builds the input passed to the command Class above.
     public boolean command(String str, String param) {
         LocalTime start = LocalTime.now();
         boolean result;
@@ -103,6 +109,8 @@ public class REPL {
         return result;
     }
 
+
+    //All valid system commands repl can call.
     private void initCommands() {
         commands.put("help", new Command("help", this, (param) -> false, "Shows commands in program", false, ""));
 

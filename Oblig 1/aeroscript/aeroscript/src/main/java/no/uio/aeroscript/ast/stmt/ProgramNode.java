@@ -16,7 +16,7 @@ public class ProgramNode {
         for (Execution e : executions) executionTable.put(e.getId(), e);
     }
 
-    //checks that all executions were read correctly
+    //Checks that all executions were read correctly by Interpreter.
     public void validate() {
         for (Execution e : executions) {
 
@@ -38,6 +38,8 @@ public class ProgramNode {
         }
     }
 
+    //Checks list of executions and sets the first execution to whichever
+    //element holds the start-flag, or the first element in the list
     public void startExecution() {
         if (executions.isEmpty()) {
             throw new IllegalStateException("Program has no executions");
@@ -48,6 +50,7 @@ public class ProgramNode {
                 .orElse(executions.getFirst());
     }
 
+    //Executes the executions in order based on their nextID-flag.
     public void execute(REPL repl) {
         startExecution();
 
@@ -68,12 +71,14 @@ public class ProgramNode {
         }
     }
 
+    //Typechecks every execution in the program
     public void typeCheck() {
         for (Execution execution : executions) {
             execution.typeCheck();
         }
     }
 
+    //Used by REPL to get information out of the program. (For reactions)
     public synchronized boolean dispatch(Event event) {
         if (currentExecution == null) {
             startExecution();

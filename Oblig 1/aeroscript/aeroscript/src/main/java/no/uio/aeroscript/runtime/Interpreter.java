@@ -43,7 +43,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         String id = ctx.ID(0).getText();
         String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
 
-        //checks if the execution is called upon
+        //Checks if the execution is called upon by the script.
         boolean start = ctx.getChild(0).getText().equals("->");
 
         Execution exec = new Execution(battery, id, nextId, start);
@@ -55,9 +55,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         return exec;
     }
 
+    //checks if we are working with an action or a reaction
     @Override
     public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
-        //checks if we are working with an action or a reaction
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
@@ -71,8 +71,9 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
                 ctx.getText() + "\nError in: 'Interpreter.java'  visitStatement()\n");
     }
 
+    //checks what kind of reaction we are working with
     @Override
-    public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {  //checks what kind of reaction we are working with
+    public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
         String nextID = ctx.ID().getText();
         AeroScriptParser.EventContext eventCtx = ctx.event();
         Event event;
