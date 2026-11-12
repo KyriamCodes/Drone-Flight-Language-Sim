@@ -29,24 +29,7 @@ public class RangeNode extends Node{
 
     @Override
     public Type typeCheck(){
-
-        //Neither are null, check both:
-        if(this.LEFT != null && this.RIGHT != null) {
-
-            if (!(this.LEFT.typeCheck() == Type.NUM || this.LEFT.typeCheck() == Type.RANGE
-            )) {
-                throw new TypeError("Lower bound of range is not a number or range, but a: "
-                        + LEFT.typeCheck());
-
-            }
-
-            if (!(this.RIGHT.typeCheck() == Type.NUM || this.RIGHT.typeCheck() == Type.RANGE)) {
-                throw new TypeError("Upper bound of range is not a number or range, but a: "
-                        + RIGHT.typeCheck());
-            }
-        }
-
-        //Right is null, check Left:
+        //checks each side seperately in case it is instances of them not being defined
         if(this.LEFT != null) {
             if (!(this.LEFT.typeCheck() == Type.NUM || this.LEFT.typeCheck() == Type.RANGE
             )) {
@@ -56,7 +39,15 @@ public class RangeNode extends Node{
             }
         }
 
-//      Both are null or passed checks, valid input for range:
+        if(this.RIGHT != null) {
+            if (!(this.RIGHT.typeCheck() == Type.NUM || this.RIGHT.typeCheck() == Type.RANGE)) {
+                throw new TypeError("Upper bound of range is not a number or range, but a: "
+                        + RIGHT.typeCheck());
+            }
+        }
+
+        //if both are null, they skip the if-checks
+        //and if both checks pass:
         return Type.RANGE;
     }
 

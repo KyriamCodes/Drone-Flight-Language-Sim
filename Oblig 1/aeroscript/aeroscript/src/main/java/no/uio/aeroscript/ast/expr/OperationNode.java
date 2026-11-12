@@ -24,12 +24,13 @@ public class OperationNode extends Node {
 
     @Override
     public Type typeCheck(){
-        Type leftType = LEFT.typeCheck();
+        Type leftType = LEFT.typeCheck();   //typecheck to see if the value is valid
 
         if (leftType != Type.NUM) {
             throw new TypeError("Left operand is not a number for operator: " + OPERATION);
         }
 
+        //checks right every time, in case we got a negative value with no value for RIGHT
         if(RIGHT != null) {
             Type rightType = RIGHT.typeCheck();
 
@@ -46,7 +47,7 @@ public class OperationNode extends Node {
     public Object evaluate() {
 
 
-        switch (OPERATION) {
+        switch (OPERATION) {    //the operations we get in will be switched with symbols java recognizes
 
             case "NEG":
                 assert LEFT != null;
