@@ -18,6 +18,7 @@ public class AcDock extends Statement {
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         if (time != null) {
             Type timeType = time.typeCheck();
 
@@ -52,6 +53,7 @@ public class AcDock extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
+        //sends the information to battery
         battery.dockUsage(timeNumber, speedNumber);
     }
 }

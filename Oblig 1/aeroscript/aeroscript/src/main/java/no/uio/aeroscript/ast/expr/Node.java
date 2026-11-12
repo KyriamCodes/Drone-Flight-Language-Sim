@@ -9,6 +9,7 @@ public abstract class Node {
     public abstract Type typeCheck();
 
 
+    //checks if the node is a number. If it is, it returns its value
     public float asNumber(Object value) {
         if (!(value instanceof Number)) {
             throw new IllegalArgumentException(

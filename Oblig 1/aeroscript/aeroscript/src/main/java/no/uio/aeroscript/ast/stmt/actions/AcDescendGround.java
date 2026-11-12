@@ -19,6 +19,7 @@ public class AcDescendGround extends Statement {
 
     @Override
     public void typeCheck(){
+        //typecheck to see if all the different values we get in are valid to use
         if (time != null) {
             Type timeType = time.typeCheck();
 
@@ -40,6 +41,8 @@ public class AcDescendGround extends Statement {
     @Override
     public void execute() {
         System.out.println("Descending to ground" + " meters...");
+
+        //we add these extra values here in case time and speed are null, so we don't send null into the battery and get an error
         float timeNumber = 0;
         float speedNumber = 0;
 
@@ -51,7 +54,7 @@ public class AcDescendGround extends Statement {
             speedNumber = speed.asNumber(speed.evaluate());
         }
 
-
+        //Sends the information to battery
         battery.descendToGround(timeNumber, speedNumber);
     }
 }

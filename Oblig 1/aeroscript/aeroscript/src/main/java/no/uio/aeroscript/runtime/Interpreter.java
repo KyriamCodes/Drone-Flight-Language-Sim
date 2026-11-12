@@ -19,7 +19,6 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     Node time = null;
     Node speed = null;
 
-
     public Interpreter(Battery battery) {
         this.battery = battery;
     }
@@ -29,11 +28,13 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public ProgramNode visitProgram(AeroScriptParser.ProgramContext ctx) {
         List<Execution> executions = new ArrayList<>();
 
+        //goes through the list of executions in the ctx to run each statement
         for (AeroScriptParser.ExecutionContext executionContext : ctx.execution()) {
             Execution execution = visitExecution(executionContext);
             executions.add(execution);
         }
 
+        //sends the table of executions to programNode
         return new ProgramNode(executions);
     }
 
@@ -42,7 +43,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
         String id = ctx.ID(0).getText();
         String nextId = ctx.ID().size() > 1 ? ctx.ID(1).getText() : null;
 
-
+        //checks if the execution is called upon
         boolean start = ctx.getChild(0).getText().equals("->");
 
         Execution exec = new Execution(battery, id, nextId, start);
@@ -56,7 +57,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
 
     @Override
     public Statement visitStatement(AeroScriptParser.StatementContext ctx) {
-
+        //checks if we are working with an action or a reaction
         if (ctx.reaction() != null) {
             return visitReaction(ctx.reaction());
         }
@@ -71,7 +72,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     }
 
     @Override
-    public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {
+    public Statement visitReaction(AeroScriptParser.ReactionContext ctx) {  //checks what kind of reaction we are working with
         String nextID = ctx.ID().getText();
         AeroScriptParser.EventContext eventCtx = ctx.event();
         Event event;
@@ -99,13 +100,20 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     @Override
     public Statement visitAction(AeroScriptParser.ActionContext ctx) {
         if (ctx != null) {
+            //resets the time /speed values, so that they don't bleed over
             if (ctx.time != null) {
                 time = visitExpression(ctx.time);
-            }
-            if (ctx.speed != null) {
-                speed = visitExpression(ctx.speed);
+            } else {
+                time = null;
             }
 
+            if (ctx.speed != null) {
+                speed = visitExpression(ctx.speed);
+            } else {
+                speed = null;
+            }
+
+            //checks which action it triggers
             if (ctx.acDock() != null) {
                 return visitAcDock(ctx.acDock());
 
@@ -176,6 +184,7 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     //Expressions:
     @Override
     public Node visitExpression(AeroScriptParser.ExpressionContext ctx) {
+        //checks which expression the ctx triggers for
         if (ctx.RANDOM() != null) {
             return (Node) visitRange(ctx.range());
         }
@@ -241,15 +250,11 @@ public class Interpreter extends AeroScriptBaseVisitor<Object> {
     public Object visitRange(AeroScriptParser.RangeContext ctx) {
         //For no range provided into random
         if (ctx == null) {
-//            System.out.println("--- Has default range bounds, LOWER BOUND: 0 and UPPER BOUND: 120 ---");
-
             return new RangeNode();
         }
 
         //For 1 bound provided into random
         if (ctx.expression().size() == 1) {
-//            System.out.println("--- Has 1 range bound input, LOWER BOUND: 0 and UPPER BOUND: " + ctx.expression(0).getText() + " ---");
-
             return new RangeNode(
                     visitExpression(ctx.expression(0)));
         }
