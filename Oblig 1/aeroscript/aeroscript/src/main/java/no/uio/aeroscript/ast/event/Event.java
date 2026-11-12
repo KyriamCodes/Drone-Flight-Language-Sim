@@ -7,7 +7,6 @@ public class Event {
     public Event(EventType event, String message) {
         this.event = event;
         this.message = message;
-
     }
 
     public EventType getEvent() {
@@ -16,14 +15,6 @@ public class Event {
 
     public String getMessage() {
         return message;
-    }
-
-    public Event obstacle() {
-        return new Event(EventType.OBSTACLE, null);
-    }
-
-    public Event message(String message) {
-        return new Event(EventType.MESSAGE, message);
     }
 
     public boolean matches(Event newEvent) {

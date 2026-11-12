@@ -17,8 +17,8 @@ public class Main {
         Battery battery = new Battery();
         String filePath = "src/main/resources/oblig 3/missioncontrol_2.aero";
 
-
         try {
+            //creates all the variables we need to run the program
             AeroScriptLexer lexer = new AeroScriptLexer (CharStreams.fromFileName(filePath));
             CommonTokenStream tokens = new CommonTokenStream(lexer);
             AeroScriptParser parser = new AeroScriptParser(tokens);
@@ -30,6 +30,7 @@ public class Main {
 
 
             try{
+                //typecheck the program to see if it is valid
                 typeChecker.check();
             } catch (TypeError e) {
                 System.err.println("\n-------------------------------------------" +
@@ -41,6 +42,7 @@ public class Main {
                 return;
             }
 
+            //validate and confirm the program is ok to run
             program.validate();
 
             REPL repl = new REPL(program);
@@ -49,6 +51,7 @@ public class Main {
             System.out.println("Write help for inputs.\n");
             System.out.println("\n");
 
+            //runs the program
             program.execute(repl);
 
 
