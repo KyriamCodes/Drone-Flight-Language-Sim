@@ -105,14 +105,23 @@ public class Execution extends Statement{
                             userInput = scanner.nextLine();
                         }
 
-                        if(userInput.equalsIgnoreCase("info")){
+                        else if(userInput.equalsIgnoreCase("info")){
                             repl.command("info","info");
 
                             userInput = scanner.nextLine();
                         }
 
+                        //for if the user types exit after typing "help" or "info"
+                        else if(userInput.equalsIgnoreCase("exit")){
+                            System.out.println("Exiting...");
+                            repl.command("exit","exit");
+                            exiting = true;
+
+                            break;
+                        }
+
                         //if the command is not recognized, it asks the user until it gets the right answer
-                        if(!userInput.equalsIgnoreCase(message)){
+                        else if(!userInput.equalsIgnoreCase(message)){
                             System.out.println("Input not recognized...\nTry again..\n");
 
                             System.out.println("Encountered message event!\nType '" + message
@@ -121,17 +130,11 @@ public class Execution extends Statement{
                             userInput = scanner.nextLine();
 
                         }
-
-                        //for if the user types exit after typing "help" or "info"
-                        if(userInput.equalsIgnoreCase("exit")){
-                            System.out.println("Exiting...");
-                            repl.command("exit","exit");
-                            exiting = true;
-
-                            break;
-                        }
                     }
 
+                    if (exiting) {
+                        break;
+                    }
 
                     if(userInput.equalsIgnoreCase("exit")){
                         System.out.println("Exiting...");
