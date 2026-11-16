@@ -58,4 +58,8 @@ test {
     useJUnitPlatform()
 }
 
+run {
+    standardInput = System.in
+}
+
 mainClassName = 'no.uio.aeroscript.Main'
