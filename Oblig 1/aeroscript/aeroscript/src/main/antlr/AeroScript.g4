@@ -49,12 +49,12 @@ op : PLUS
 | MODULO
 ;
 
-expression:  NEG expression
+expression: LPAREN expression RPAREN
+| NEG expression
 | expression op expression
 | RANDOM range?
 | point
-| NUMBER
-| LPAREN expression RPAREN;
+| NUMBER;
 
 STARTSIGN: '->';
 
