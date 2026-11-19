@@ -11,6 +11,7 @@ ScanAreaUntilOutOfBattery {
 TakeOffLand {
   ascend by 20
   move to point (50, 50)
+  on obstacle -> EmergencyLanding
 } -> ScanAreaUntilOutOfBattery
 
 EmergencyLanding { descend to ground }

@@ -184,6 +184,10 @@ public class Execution extends Statement{
 
 
                     }
+                    
+                    if (exiting) {
+                        break;
+                    }
 
                     if (userInput.equalsIgnoreCase("exit")) {
                         repl.command("exit", "exit");
